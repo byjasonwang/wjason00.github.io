@@ -132,7 +132,7 @@ test('linked recording supports play, pause, keyboard seeking and offscreen paus
 
 test('legacy scientific hashes reveal the corresponding complete native account', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  for (const [hash, disclosure] of [['fly-visuals', 'fly-study-details'], ['fly-strength-study', 'fly-study-details'], ['fly-timing-title', 'fly-study-details'], ['dpca', 'signal-study-details']]) {
+  for (const [hash, disclosure] of [['fly-visuals', 'fly-study-details'], ['fly-strength-study', 'fly-study-details'], ['fly-timing-title', 'fly-study-details']]) {
     await page.goto(`/work.html#${hash}`);
     await expect(page.locator(`#${disclosure}`)).toHaveAttribute('open', '');
     await expect(page.locator(`#${hash}`)).toBeInViewport();

@@ -7,16 +7,18 @@ import { execFileSync } from 'node:child_process';
 
 const root = realpathSync(resolve(import.meta.dirname, '..'));
 const destination = resolve(root, '_site');
-const shell = ['index.html', 'work.html', 'rare-errors.html', '404.html', 'styles.css', 'theme.js', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'third-party-notices.html', 'THIRD_PARTY_NOTICES.txt', '.nojekyll'];
+const shell = ['index.html', 'work.html', '404.html', 'styles.css', 'theme.js', 'script.js', 'favicon.svg', 'robots.txt', 'sitemap.xml', 'third-party-notices.html', 'THIRD_PARTY_NOTICES.txt', '.nojekyll'];
 const directories = ['assets', 'demos', 'licenses'];
 const files = [];
 function collect(path) {
   const stat = lstatSync(path);
   if (stat.isSymbolicLink()) throw new Error(`Publication source must not be a symlink: ${relative(root, path)}`);
+  const name = relative(root, path).split(sep).join('/');
+  // Rare Errors is retired from the portfolio; retain the source and reproduction scripts.
+  if (/^assets\/portfolio\/(?:rare-errors(?:$|-)|study\.(?:css|js)$)/.test(name)) return;
   if (stat.isDirectory()) {
     for (const child of readdirSync(path).sort()) collect(join(path, child));
   } else if (stat.isFile()) {
-    const name = relative(root, path).split(sep).join('/');
     // Withheld from public promotion at Jason's request, 17 October 2026.
     if (['assets/portfolio/research-20261015/eeg-normalization.png',
          'assets/portfolio/research-20261015/eeg-summary.csv'].includes(name)) return;

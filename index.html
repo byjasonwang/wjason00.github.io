@@ -133,7 +133,7 @@
       }
     </script>
     <link rel="stylesheet" href="./assets/portfolio/spatial/portal.css?v=20261111-years" />
-    <link rel="stylesheet" href="./assets/portfolio/journey/journey.css?v=20261116-motion" />
+    <link rel="stylesheet" href="./assets/portfolio/journey/journey.css?v=20261129-refinement" />
     <link rel="stylesheet" href="./assets/portfolio/polish.css?v=20261112" />
     <link rel="stylesheet" href="./assets/portfolio/project-exhibit.css?v=20261116" />
     <link rel="stylesheet" href="./assets/portfolio/instrument.css?v=20261126" />
@@ -354,16 +354,16 @@
     <h2 id="portal-title"><span>Selected work</span></h2>
     <ul class="portal-index" aria-label="Projects on this page">
       <li><a href="#work-model-morpher"><span class="portal-index-media"><img src="/assets/portfolio/journey/morpher/f001.webp" alt="" width="1080" height="810" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>Model Morpher</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">Geometry / Python</span><span class="portal-index-line">A Python tool that generates the shapes in between two meshes.</span></span></a></li>
-      <li><a href="#work-morphliner"><span class="portal-index-media"><img src="/assets/portfolio/journey/morphliner/f025.webp" alt="" width="1200" height="676" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>Morphliner</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">3D editor / browser</span><span class="portal-index-line">You place camera keyframes on a scene, and it exports the move as a video file.</span></span></a></li>
+      <li><a href="#work-morphliner"><span class="portal-index-media"><img src="/assets/portfolio/journey/morphliner/f001.webp" alt="" width="1200" height="676" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>Morphliner</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">3D editor / browser</span><span class="portal-index-line">You place camera keyframes on a scene, and it exports the move as a video file.</span></span></a></li>
       <li><a href="#work-g27"><span class="portal-index-media"><img src="/assets/portfolio/g27-peek.svg" alt="" width="640" height="480" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>EEG decoding</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">EEG / team BCI project</span><span class="portal-index-line">When does EEG imagery become decodable?</span></span></a></li>
-      <li><a href="#work-fly"><span class="portal-index-media"><img src="/assets/portfolio/fly-preview-20261020.webp" alt="" width="1280" height="720" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>Fly circuit</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">Whole-brain model</span><span class="portal-index-line">Does disconnecting Roundup, a circuit neuron, reduce activity in motor neuron MN9?</span></span></a></li>
-      <li><a href="#work-morphbrain"><span class="portal-index-media"><img src="/assets/portfolio/morphbrain-feature.svg" alt="" width="1000" height="760" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>MorphBrain</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">Patterning / interactive model</span><span class="portal-index-line">A patterning model that runs in the browser.</span></span></a></li>
+      <li><a href="#work-fly"><span class="portal-index-media"><img src="/assets/portfolio/spatial/fly-media/neuron-portrait-web.svg" alt="" width="570" height="480" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>Fly circuit</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">Whole-brain model</span><span class="portal-index-line">Does disconnecting Roundup, a circuit neuron, reduce activity in motor neuron MN9?</span></span></a></li>
+      <li><a href="#work-morphbrain"><span class="portal-index-media"><img src="/assets/portfolio/morphbrain-field.svg" alt="" width="480" height="720" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>MorphBrain</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">Patterning / interactive model</span><span class="portal-index-line">A patterning model that runs in the browser.</span></span></a></li>
     </ul>
     <div class="portal-opening-foot"><p>Pick a project, or scroll to go through all five in order.</p><a href="#work-model-morpher">Start with Model Morpher</a></div>
   </header>
 
   <nav class="portal-wayfinder" aria-label="Selected projects">
-    <a href="#work-model-morpher">Morpher</a><a href="#work-morphliner">Morphliner</a><a href="#work-g27">EEG</a><a href="#work-fly">Fly circuit</a><a href="#work-morphbrain">MorphBrain</a>
+    <a href="#work-model-morpher">Morpher</a><a href="#work-morphliner">Morphliner</a><a href="#work-g27">EEG</a><a href="#work-fly" aria-label="Fly circuit">Fly</a><a href="#work-morphbrain">MorphBrain</a>
   </nav>
 
   <article class="portal-scene portal-morpher" id="work-model-morpher" aria-labelledby="portal-morpher-title">
@@ -446,7 +446,7 @@
       <p class="portal-kicker">Whole-brain model / fly circuit</p>
       <h3 class="portal-title fly-title" id="portal-fly-title">Fly <br>circuit</h3>
       <div class="fly-claim">
-        <p>In a published whole-brain fly model implementation, cutting Roundup's outputs reduced MN9 spiking in all 15 paired comparisons, 30 simulations in total.</p>
+        <p>In a 127,400-neuron implementation of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/">Shiu et al.’s 2024 fly model</a>, cutting Roundup’s outputs reduced MN9 spiking in all 15 paired comparisons.</p>
         <p class="portal-limit fly-limit">A model simulation, not feeding behaviour and not an animal experiment.</p>
       </div>
     </header>
@@ -576,9 +576,7 @@
             in Parkinson’s disease.
           </p>
           <p>
-            Also on the full work page: a synthetic study of
-            <a href="./rare-errors.html">separating stimulus and choice signals when errors are rare</a>,
-            and <a href="./work.html#fly-circuit">the fly input-timing comparison</a>.
+            The <a href="./work.html#fly-circuit">fly circuit study</a> includes a comparison of input timing.
           </p>
           <p class="about__open">
             I’m interested in paid internships, scientific software work and
@@ -598,7 +596,7 @@
       </nav>
     </footer>
     <script type="module" src="./assets/portfolio/spatial/portal.js?v=20261116-inspection"></script>
-    <script type="module" src="./assets/portfolio/journey/journey.js?v=20261116-exhibits"></script>
+    <script type="module" src="./assets/portfolio/journey/journey.js?v=20261129-refinement"></script>
     <script type="module" src="./assets/portfolio/project-index.js?v=20261126"></script>
   </body>
 </html>

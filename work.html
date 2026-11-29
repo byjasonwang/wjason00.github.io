@@ -68,7 +68,7 @@
     <link rel="stylesheet" href="./styles.css?v=20261109-index" />
     <link rel="stylesheet" href="./assets/portfolio/gallery-home.css?v=20261030-workstage" />
     <link rel="stylesheet" href="./assets/portfolio/g27-explainer.css?v=20261030-morpher-eeg" />
-    <link rel="stylesheet" href="./assets/portfolio/work-polish.css?v=20261126" />
+    <link rel="stylesheet" href="./assets/portfolio/work-polish.css?v=20261129-refinement" />
     <!--
       Self-hosted under font-src 'self'; nothing is fetched from a CDN. crossorigin
       is required even same-origin — fonts are always fetched in CORS mode, and a
@@ -737,22 +737,21 @@
           <h2 id="experience-title">Study notes</h2>
           <nav class="research-index" aria-label="Research areas">
             <a href="#fly-circuit">Fly circuit</a>
-            <a href="#dpca">Neural signals</a>
           </nav>
         </div>
         <details class="study-reading" id="fly-study-details">
           <summary>Fly feeding circuit: study, figures &amp; replay</summary>
         <article class="research-feature research-feature--result" id="fly-circuit" aria-labelledby="fly-title">
           <header class="fly-project-heading"><h3 id="fly-title">Fly feeding circuit</h3><p>Does disconnecting Roundup, a circuit neuron, reduce activity in motor neuron MN9?</p></header>
-          <div class="fly-media" id="fly-visuals" aria-label="Circuit intervention and paired simulation result">
+          <div class="fly-media" id="fly-visuals" aria-label="Neuron reconstructions and paired simulation result">
             <figure class="fly-circuit">
-              <h4>The circuit intervention</h4>
-              <a href="./demos/fly/?v=20261020-network#connections" aria-label="Explore the circuit connections">
-                <img src="./assets/portfolio/fly-network-focus.svg" width="600" height="430"
-                  alt="Selected model connections around Roundup and motor neuron MN9. Roundup's outgoing connections are marked as cut; its incoming connections remain."
+              <h4>Roundup and MN9</h4>
+              <a href="./assets/portfolio/spatial/fly-media/neuron-portrait.svg" aria-label="Open the labelled neuron reconstruction">
+                <img src="./assets/portfolio/spatial/fly-media/neuron-portrait-web.svg" width="570" height="480"
+                  alt="FlyWire reconstructions of Roundup in violet and MN9 in teal, in their shared source projection."
                   aria-describedby="fly-network-caption" />
               </a>
-              <figcaption id="fly-network-caption">Selected model connections; schematic layout. The experiment cuts all Roundup outputs; only selected links are shown. Incoming connections remain. This is wiring, not activity flow.</figcaption>
+              <figcaption id="fly-network-caption">Roundup (violet) and MN9 (teal) reconstructed from FlyWire v630. The labelled figure shows the source axes and scale.</figcaption>
             </figure>
             <figure class="research-result-figure fly-comparison">
               <h4>Fewer MN9 spikes in all 15 simulated pairs</h4>
@@ -770,6 +769,7 @@
           <details class="project-notes research-evidence">
               <summary>Methods &amp; sources</summary>
               <p>Thirty one-second simulations compare Roundup’s outgoing connections kept or cut at three recurrent gains and five matched input seeds.</p>
+              <p><a href="./assets/portfolio/fly-network-focus.svg">Circuit intervention schematic</a>. It shows selected wiring around Roundup. Incoming connections remain in the cut condition.</p>
               <p>Within each seed, both conditions at all three gains shared candidate and accepted sensory inputs. A refractory-eligibility filter rejected some candidates; accepted inputs matched across these runs. The shared-input design and an execution correction were adopted after initial failures; the design was not preregistered.</p>
               <p>The five seeds represent alternative model inputs, not animals. The comparison covers one neuron intervention, motor output and input regime. The source paper corrects left–right labels in its dataset; genetic-driver coverage and historical cell-ID lineage are not established here.</p>
               <p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/" target="_blank" rel="noreferrer">Shiu et al. (2024), source paper</a> · <a href="https://github.com/philshiu/Drosophila_brain_model/tree/91bdd1e7dcf193f3e7ca5a8933497fcef63b7960" target="_blank" rel="noreferrer">Pinned source model</a></p>
@@ -790,28 +790,6 @@
             <p class="research-result-limit">No consistent direction across these five templates. This is a simulation result from one fixed model and measurement window.</p>
             <a class="research-study-link" href="./demos/fly/timing/">Explore the input-timing study <span aria-hidden="true">↗</span></a>
           </section>
-        </article>
-        </details>
-        <details class="study-reading" id="signal-study-details">
-          <summary>Separating neural signals: study preview</summary>
-        <article class="research-feature research-feature--supporting" id="dpca" aria-labelledby="dpca-title">
-          <div class="research-feature__copy">
-            <p class="eyebrow">Separating neural signals</p>
-            <h3 id="dpca-title">Can stimulus and choice be separated when errors are rare?</h3>
-            <p>
-              When stimulus and choice usually agree, can the analysis tell their signals apart?
-              In this synthetic study, a component can be strongly labelled as choice-related while reconstructing the known choice signal poorly.
-              With no error trials, stimulus and choice cannot be separated by this fit.
-            </p>
-            <p class="research-item__scope">Six trial mixes · five noise seeds · synthetic neural activity</p>
-            <p class="research-item__scope">Supporting synthetic methods exploration developed with AI assistance.</p>
-            <a class="research-study-link" href="./rare-errors.html">Explore the rare-error experiment <span aria-hidden="true">↗</span></a>
-          </div>
-          <a class="research-feature__preview research-feature__preview--results" href="./rare-errors.html" aria-label="Open the interactive rare-error study">
-            <img src="./assets/portfolio/rare-errors-results-preview.png" width="600" height="720" loading="lazy"
-              alt="Five synthetic noise-seed results at one error per stimulus: mean choice attribution 97.63%, with mean normalized reconstruction error 0.1000. Each plot shows all five seeds, on separate scales; ranges are not confidence intervals." />
-            <span>One error per stimulus. Explore the other trial mixes. <span aria-hidden="true">↗</span></span>
-          </a>
         </article>
         </details>
 </section>

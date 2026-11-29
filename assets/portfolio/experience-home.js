@@ -6,7 +6,7 @@ const root = document.documentElement;
 
 /* Old single-page hashes now live on the full work page. */
 const LEGACY_IDS = new Set([
-  'compare-input', 'contact-title', 'demo-dialog-title', 'dpca', 'dpca-title',
+  'compare-input', 'contact-title', 'demo-dialog-title',
   'experience', 'experience-title', 'fly-circuit', 'fly-network-caption',
   'fly-preview', 'fly-replay-caption', 'fly-replay-title', 'fly-strength-study',
   'fly-study-details', 'fly-timing-title', 'fly-title', 'fly-visuals', 'g27',
@@ -18,7 +18,7 @@ const LEGACY_IDS = new Set([
   'opening-morpher-limit', 'preview-fly', 'preview-model-morpher',
   'preview-morphbrain', 'preview-morphliner', 'projects-title', 'select-fly',
   'select-model-morpher', 'select-morphbrain', 'select-morphliner',
-  'selected-work', 'selected-work-title', 'signal-study-details',
+  'selected-work', 'selected-work-title',
   'supervised-title', 'supervised-work',
 ]);
 const LOCAL_IDS = new Set(['top', 'main', 'projects', 'about', 'contact']);

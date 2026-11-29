@@ -69,13 +69,32 @@ html.lenis,html.lenis body{height:auto}
 .jr-dive .portal-opening-foot{margin-top:clamp(1rem,3svh,1.6rem)}
 .has-journey .portal-opening + article{margin-top:-100svh;position:relative;z-index:2}
 
-/* Model Morpher */
-.jr-morpher{--len:200;--stage-ink:#10372f;--stage-ground:#f1f6f2}
-.jr-morpher .jr-pin{background:#f1f6f2;color:#10372f}
-.jr-morpher .jr-film{z-index:3;pointer-events:none}
-.jr-morpher .jr-copy{top:clamp(5rem,13svh,8rem);max-width:none;width:auto}
+/* Continue the atlas's ground and reading type into the individual artefacts. */
+:is(.jr-morpher,.jr-morphliner,.jr-fly,.jr-brain){--stage-ink:#edf3ed;--stage-ground:#0e211c}
+:is(.jr-morpher,.jr-morphliner,.jr-fly,.jr-brain) .jr-pin{color:var(--stage-ink)}
+:root.has-journey :is(.jr-morpher,.jr-morphliner,.jr-fly,.jr-brain) .portal-title{
+  color:var(--stage-ink);font:600 clamp(3.75rem,7.6vw,8.4rem)/.9 var(--sans);letter-spacing:-.064em;margin:0 0 .9rem
+}
+.has-journey :is(.jr-morpher,.jr-fly,.jr-brain) .portal-kicker{display:none}
+:root.has-journey :is(.jr-morpher,.jr-brain) .portal-project-name,
+:root.has-journey .jr-fly .fly-claim p,
+.jr-limit{
+  color:#cad9d1;font-family:var(--sans)
+}
+.has-journey .jr-fly .fly-limit{color:#a9beb3}
+:root.has-journey .jr-way .portal-wayfinder a{font:600 .94rem/1.1 var(--sans);letter-spacing:0;text-transform:none}
+:root.has-journey :is(.jr-morpher,.jr-morphliner,.jr-fly,.jr-brain) .jr-clock{font:400 .92rem/1.3 var(--sans);letter-spacing:0}
+.jr-dive .portal-index a:is([href="#work-fly"],[href="#work-morphbrain"]) img{object-fit:contain}
+.jr-dive .portal-index a[href="#work-fly"] img{filter:brightness(1.55)}
+
+/* Model Morpher: a centered saved mesh with room for both ends of the recording. */
+.jr-morpher{--len:180}
+.jr-morpher .jr-pin{background:radial-gradient(ellipse at 68% 46%,#26443b 0%,var(--deep) 65%)}
+.jr-morpher .jr-copy{top:clamp(6rem,24svh,15rem);width:min(32vw,28rem)}
+.jr-morpher .jr-slot{position:absolute;inset:8% 3.3% 10% 34%;display:block}
+.jr-morpher :is(.jr-film,.jr-film-poster){filter:brightness(1.25) saturate(.84)}
 .has-journey .portal-morpher-head{max-width:none;padding:0;pointer-events:auto}
-.has-journey .portal-morpher-head .portal-title{margin:0 0 1.1rem;font-size:clamp(4rem,11vw,13.5rem);line-height:.88;letter-spacing:-.05em}
+.has-journey .portal-morpher-head .portal-project-name{font:400 clamp(1.05rem,1.45vw,1.4rem)/1.32 var(--sans);max-width:31ch}
 .has-journey .portal-morpher .jr-sheet{background:#dce3de;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(2rem,5vw,6rem);align-items:start}
 .has-journey .portal-morpher .portal-project-foot{grid-column:1;grid-row:1;display:block;margin:0}
 .has-journey .portal-morpher .portal-project-foot .portal-links{margin-top:1.4rem;justify-self:start}
@@ -83,13 +102,20 @@ html.lenis,html.lenis body{height:auto}
 .has-journey .portal-surface{grid-column:2;grid-row:1/span 2;margin:0;min-height:clamp(28rem,44vw,44rem)}
 .has-journey .portal-morpher .portal-film-details{grid-column:1/-1}
 
-/* Morphliner */
-.jr-morphliner{--len:210;--stage-ink:#1c2326;--stage-ground:#f3efe7}
-.jr-morphliner .jr-pin{background:#b4a998;color:#1c2326}
-.jr-morphliner .jr-copy{inset:clamp(4.6rem,10svh,6rem) clamp(1.25rem,5vw,6rem) calc(clamp(3.4rem,8svh,4.6rem) + var(--bar));pointer-events:none}
-.has-journey .morphliner-head{display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-start;height:100%;margin:0;padding:0;border:0;background:none}
-.has-journey .morphliner-head .portal-title{color:#1c2326;font-size:clamp(3.2rem,8.4vw,9.4rem);line-height:.9;letter-spacing:-.05em;margin:0}
-.has-journey .morphliner-intro{color:#1c2326;max-width:27ch;font-size:clamp(1.05rem,1.3vw,1.2rem);line-height:1.4;margin:0}
+/* Morphliner: the exported camera shot retains its authored framing. */
+.jr-morphliner{--len:175}
+.jr-morphliner .jr-pin{background:radial-gradient(ellipse at 50% 41%,#354138,var(--deep) 67%)}
+.jr-morphliner .jr-slot{
+  position:absolute;display:block;top:44%;left:50%;width:min(86vw,calc(55svh * 16 / 9),72rem);
+  aspect-ratio:16/9;transform:translate(-50%,-50%) scale(var(--screen-scale,1))
+}
+.jr-morphliner :is(.jr-film,.jr-film-poster){
+  mask-image:radial-gradient(ellipse closest-side,#000 65%,transparent 100%)
+}
+.jr-morphliner .jr-copy{inset:auto clamp(1.25rem,5vw,6rem) calc(4.7rem + var(--bar))}
+.has-journey .jr-morphliner .morphliner-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:.55rem 2rem;margin:0;padding:0;border:0;background:none}
+:root.has-journey .jr-morphliner .portal-title{font-size:clamp(3.05rem,5.6vw,6rem);margin:0}
+:root.has-journey .jr-morphliner .morphliner-intro{color:#cad9d1;max-width:37ch;font:400 clamp(1.04rem,1.25vw,1.22rem)/1.37 var(--sans);margin:0}
 .has-journey .portal-cinema .jr-sheet{background:#eeece6;color:#20282a}
 
 /* EEG */
@@ -109,27 +135,30 @@ html.lenis,html.lenis body{height:auto}
 .jr-edge{position:absolute;display:block;background:#7f96ff}
 .jr-reveal .jr-edge{top:0;bottom:0;width:2px}
 
-/* Fly */
-.jr-fly{--len:190;--stage-ink:#20282a;--stage-ground:#f7f6f2}
-.jr-fly .jr-pin{background:#f7f6f2;color:#20282a}
-.jr-fly .jr-copy{top:clamp(5rem,12svh,8rem);width:min(34vw,31rem)}
-.has-journey .fly-head{grid-template-columns:minmax(0,1fr) minmax(0,26rem);grid-template-areas:"kicker kicker" "title title" "claim claim";margin:0;padding:0;display:block}
-.has-journey .fly-study .fly-title{font-size:clamp(2.4rem,4.4vw,5rem);line-height:.94;margin:.5rem 0 0}
-.has-journey .fly-claim{max-width:26rem;margin-top:1.2rem}
-.jr-neurons{position:absolute;right:clamp(-2rem,-1vw,0rem);top:50%;width:min(58vw,calc(100svh * 1.02));aspect-ratio:570/480;transform:translateY(-46%)}
-.jr-neuron{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+/* Fly: the original reconstruction is the exhibit. The pairing stays in the study. */
+.jr-fly{--len:150}
+.jr-fly .jr-pin{background:radial-gradient(ellipse at 74% 48%,#1b3530,var(--deep) 64%)}
+.jr-fly .jr-copy{top:clamp(5.5rem,21svh,12rem);width:min(32vw,28rem)}
+.has-journey .jr-fly .fly-head{margin:0;padding:0;display:block}
+.has-journey .jr-fly .fly-claim{max-width:27rem;margin-top:1.2rem}
+.has-journey .jr-fly .fly-claim a{color:var(--stage-ink);text-decoration:underline;text-underline-offset:.18em}
+.has-journey .jr-fly .fly-claim a:focus-visible{outline-color:var(--stage-ink)}
+.has-journey .jr-fly .jr-neuron-key{color:var(--stage-ink);display:flex;flex-wrap:wrap;gap:.15rem .8rem}
+.jr-neuron-key li{gap:.35rem}
+.jr-neuron-key .fly-stroke{width:1rem;filter:brightness(1.56)}
+.jr-neurons{position:absolute;right:5%;top:50%;width:min(58vw,calc(77svh * 570 / 480));aspect-ratio:570/480;transform:translateY(-50%)}
+.jr-neuron-portrait{display:block;width:100%;height:auto;filter:brightness(1.56)}
 .has-journey .portal-fly .jr-sheet{background:#eeece6}
 
 /* MorphBrain */
-.jr-brain{--len:180;--stage-ink:#f2f6f2;--stage-ground:#14332d}
-.jr-brain .jr-pin{background:#14332d;color:#f2f6f2}
-.jr-brain .jr-copy{top:clamp(5rem,12svh,8rem);max-width:min(50vw,44rem)}
-.has-journey .portal-brain header{padding:0;margin:0}
-.has-journey .portal-brain .portal-title{color:#f2f6f2;font-size:clamp(2.8rem,5.4vw,6rem);line-height:.94;letter-spacing:-.045em}
-.has-journey .portal-brain .portal-kicker,.has-journey .portal-brain .portal-project-name{color:#d3e0d9}
-.jr-fields{position:absolute;right:clamp(1.25rem,7vw,8rem);top:calc(50% - 1rem);height:min(80svh,58vw);aspect-ratio:2/3;transform:translateY(-50%);background:#eef3ef;border-radius:8px;overflow:hidden}
-.jr-fields img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
-.jr-fields .jr-edge{left:0;right:0;height:2px;background:#c4562e}
+.jr-brain{--len:160}
+.jr-brain .jr-pin{background:radial-gradient(ellipse at 73% 48%,#29423b,var(--deep) 63%)}
+.jr-brain .jr-copy{top:clamp(6rem,26svh,15rem);width:min(39vw,35rem)}
+.has-journey .jr-brain header{padding:0;margin:0}
+:root.has-journey .jr-brain .portal-title{font-size:clamp(3.25rem,6.6vw,7.2rem)}
+.jr-fields{position:absolute;right:clamp(1.25rem,12vw,13rem);top:50%;height:min(74svh,60vw);aspect-ratio:2/3;transform:translateY(-50%)}
+.jr-fields img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.jr-fields .jr-edge{top:0;bottom:0;width:1px;background:#c9e0d4;box-shadow:0 0 7px #b8daca99}
 .has-journey .portal-brain .jr-sheet{background:#dfeae3}
 
 /* Close */
@@ -148,27 +177,30 @@ html.lenis,html.lenis body{height:auto}
   .has-journey .portal-morpher .jr-sheet{display:block}
   .has-journey .portal-surface{margin-top:1.6rem}
 
-  /* Phone stages stack in three rows: the words, the visual in the space left over, then the
-     clock and the skip button side by side. Nothing is placed on top of anything else, so a short
-     screen shrinks the visual instead of covering the text. Morphliner keeps its full-bleed film. */
-  :is(.jr-morpher,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;gap:.85rem 1rem;padding:4.4rem 1.25rem calc(.8rem + var(--bar))}
-  :is(.jr-morpher,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-copy{position:relative;inset:auto;grid-column:1/-1;grid-row:1;width:auto;max-width:none}
-  :is(.jr-morpher,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-slot{display:flex;align-items:center;justify-content:center;grid-column:1/-1;grid-row:2;min-height:0;container-type:size}
-  :is(.jr-morpher,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-clock{position:static;grid-column:1;grid-row:3;align-self:center;font-size:.85rem;line-height:1.3}
-  :is(.jr-morpher,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-skip{position:static;grid-column:2;grid-row:3;align-self:center}
+  /* Use reserved rows for copy, the full artefact and controls on short screens. */
+  :is(.jr-morpher,.jr-morphliner,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto minmax(0,1fr) auto;align-items:stretch;gap:.85rem 1rem;padding:4.4rem 1.25rem calc(.8rem + var(--bar))}
+  :is(.jr-morpher,.jr-morphliner,.jr-fly,.jr-brain)>.jr-pin{padding-top:5.15rem}
+  :is(.jr-morpher,.jr-morphliner,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-copy{position:relative;inset:auto;grid-column:1/-1;grid-row:1;width:auto;max-width:none}
+  :is(.jr-morpher,.jr-morphliner,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-slot{position:relative;inset:auto;display:flex;align-items:center;justify-content:center;grid-column:1/-1;grid-row:2;min-height:0;container-type:size}
+  :is(.jr-morpher,.jr-morphliner,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-clock{position:static;grid-column:1;grid-row:3;align-self:center;font-size:.85rem;line-height:1.3}
+  :is(.jr-morpher,.jr-morphliner,.jr-eeg,.jr-fly,.jr-brain)>.jr-pin>.jr-skip{position:static;grid-column:2;grid-row:3;align-self:center}
+  .jr-morphliner .jr-slot{width:100%;transform:none;aspect-ratio:auto}
+  .jr-morphliner .jr-slot>.jr-film-wrap{width:min(100cqw,calc(100cqh * 16 / 9));height:auto;aspect-ratio:16/9;transform:scale(var(--screen-scale,1))}
   .jr-slot>.jr-film{position:static;width:100%;height:100%}
   .jr-slot>.jr-neurons{position:relative;inset:auto;transform:none;width:min(100cqw,calc(100cqh * 570 / 480));height:auto}
   .jr-slot>.jr-fields{position:relative;inset:auto;transform:none;height:min(100cqh,calc(100cqw * 1.5));width:auto}
   .jr-slot>.portal-eeg-figure{width:min(100cqw,calc((100cqh - 2.6rem) * 1720 / 980))}
 
-  .has-journey .portal-morpher-head .portal-title{font-size:min(15vw,9svh);margin-bottom:.7rem}
+  :root.has-journey :is(.jr-morpher,.jr-morphliner,.jr-fly,.jr-brain) .portal-title{font-size:clamp(2.2rem,min(10.5vw,7svh),4.35rem);margin-bottom:.45rem}
+  .jr-fly .portal-title br,.jr-morpher .portal-title br{display:none}
   .has-journey .portal-morpher-head .portal-project-name{font-size:1.15rem}
   .jr-eeg .jr-clock{display:none}
-  .has-journey .fly-study .fly-title{font-size:min(2.3rem,5.6svh)}
-  .has-journey .fly-claim{max-width:none;margin-top:.7rem;gap:.55rem}
-  .has-journey .fly-claim>p:first-child{font-size:1.02rem;line-height:1.36}
-  .has-journey .fly-limit{font-size:.92rem;line-height:1.36}
-  .has-journey .portal-brain .portal-title{font-size:clamp(2rem,8.6vw,3.4rem)}
+  .has-journey .jr-fly .fly-claim{max-width:none;margin-top:.7rem;gap:.55rem}
+  .has-journey .jr-fly .fly-claim>p:first-child{font-size:1.02rem;line-height:1.36}
+  .has-journey .jr-fly .fly-limit{font-size:.92rem;line-height:1.36}
+  :root.has-journey .jr-way .portal-wayfinder{justify-content:space-between;gap:0;mask-image:none}
+  :root.has-journey .jr-way .portal-wayfinder a{padding-inline:.34rem;font-size:.84rem}
+  :root.has-journey .jr-dive .exhibit-preview[data-project="work-fly"] .exhibit-preview-frame{aspect-ratio:16/9}
   .has-journey .portal-eeg .portal-title{font-size:min(clamp(2.2rem,9vw,3.4rem),6svh)}
   /* Opening on phones: a compact list that fits above the toolbar on short screens. */
   .jr-dive .jr-copy{bottom:calc(6svh + var(--bar))}
