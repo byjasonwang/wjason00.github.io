@@ -21,7 +21,7 @@ test('project navigation follows ordinary scrolling and can jump back to a proje
 test('phone layout keeps headings, project links and the index within the page', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/demos/portfolio-draft/');
-  for (const id of ['fly', 'rare-errors', 'morphbrain', 'model-morpher', 'morphliner']) {
+  for (const id of ['fly', 'morphbrain', 'model-morpher', 'morphliner']) {
     const chapter = page.locator(`#${id}`);
     await chapter.scrollIntoViewIfNeeded();
     const box = await chapter.locator('.project-title').boundingBox();

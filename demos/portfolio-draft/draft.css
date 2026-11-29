@@ -221,7 +221,6 @@ body[data-enhanced] .project-stage { position: fixed; }
   mask-position: center;
   mask-size: contain;
 }
-.project-visual[data-visual="rare-errors"] { inset: 9% 3% 11% 14%; }
 .project-visual[data-visual="morphbrain"] { inset: 3% 0 5% 1%; }
 .project-visual[data-visual="model-morpher"] { inset: 5% 0 5% -2%; }
 .project-visual[data-visual="morphliner"] { inset: 5% 2% 8% 1%; }
@@ -309,9 +308,7 @@ body[data-direction="night"] .project-visual[data-visual="fly"].is-active { opac
 body[data-direction="night"] .project-visual:not([data-visual="fly"]) { mix-blend-mode: normal; }
 body[data-direction="night"] .project-visual:not([data-visual="fly"]) img { mix-blend-mode: normal; opacity: .7; }
 body[data-direction="night"] .project-visual[data-visual="morphbrain"] img { opacity: .55; }
-body[data-direction="night"] .project-visual[data-visual="rare-errors"],
 body[data-direction="night"] .project-visual[data-visual="model-morpher"] { mix-blend-mode: screen; }
-body[data-direction="night"] .project-visual[data-visual="rare-errors"] img,
 body[data-direction="night"] .project-visual[data-visual="model-morpher"] img {
   filter: invert(1) hue-rotate(180deg);
   opacity: .45;
@@ -394,7 +391,6 @@ body[data-direction="editorial"] .project-description { max-width: 33ch; }
   }
   body[data-direction="editorial"] .project-stage { left: 9%; right: -7%; }
   .project-visual[data-visual="fly"] { inset: -8% -3% -8% -9%; }
-  .project-visual[data-visual="rare-errors"] { inset: 4% 6%; }
   .project-visual[data-visual="morphbrain"],
   .project-visual[data-visual="model-morpher"],
   .project-visual[data-visual="morphliner"] { inset: 1% 0; }

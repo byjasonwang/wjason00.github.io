@@ -129,6 +129,17 @@
 .portfolio-home .contact__body p+p{margin-top:1rem}
 .portfolio-home .site-footer a{font:400 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
 
+.portfolio-home .fly-circuit > a{
+  background:radial-gradient(ellipse at center,#1f3c34,#0e211c 74%);border-radius:2px
+}
+.portfolio-home .fly-circuit img{background:none;filter:brightness(1.56)}
+.portfolio-home #morphbrain-demo{
+  background:radial-gradient(ellipse at 51% 45%,#243e36,#0e211c 74%);color:#e5efe9
+}
+.portfolio-home #morphbrain-demo :is(.comparison,.field-reference){background:transparent;box-shadow:none;border-color:#567069}
+.portfolio-home #morphbrain-demo :is(.compare-stage__labels,.compare-stage__hint,.compare-stage__scope,.region-legend){color:#d4e3da}
+.portfolio-home #morphbrain-demo .comparison__seam{background:#d4e3da}
+
 @media (max-width:760px){
   .portfolio-home .supervised-work{grid-template-columns:minmax(0,1fr)}
   .portfolio-home .study-reading>summary{padding-inline:16px}

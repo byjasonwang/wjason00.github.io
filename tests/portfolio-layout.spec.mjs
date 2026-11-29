@@ -76,15 +76,6 @@ test('project selection keeps contributions, results and critical limits outside
   await expect(timing.locator('.research-result-limit')).toContainText(/no consistent direction/i);
   await expect(timing.locator('.research-result-limit')).toContainText(/one fixed model and measurement window/);
   await expect(timing.getByRole('link', { name: /Explore the input-timing study/ })).toHaveAttribute('href', './demos/fly/timing/');
-  const rareErrors = page.locator('#dpca');
-  await page.locator('#signal-study-details > summary').click();
-  await expect(rareErrors.getByRole('heading', { name: /Can stimulus and choice be separated/ })).toBeVisible();
-  await expect(rareErrors.locator('.research-feature__copy > p').filter({ hasText: /With no error trials/ })).toBeVisible();
-  await expect(rareErrors.locator('.research-feature__copy > p').filter({ hasText: /With no error trials/ })).toContainText(/stimulus and choice cannot be separated/);
-  await expect(rareErrors.getByRole('link', { name: /Explore the rare-error experiment/ })).toHaveAttribute('href', './rare-errors.html');
-  await expect(rareErrors.locator('.research-feature__preview img')).toHaveAttribute('src', './assets/portfolio/rare-errors-results-preview.png');
-  await expect(rareErrors.locator('.research-feature__preview img')).toHaveAttribute('alt', /one error per stimulus.*all five seeds.*not confidence intervals/);
-
   const projects = [
     { id: 'morphbrain', purpose: /molecular patterning could affect\s+brain growth and folding/, limit: /not calibrated to biological/, visibleLimit: /Illustrative patterning; the folding aim remains open/ },
     { id: 'model-morpher', purpose: /distance fields/, limit: /does not track corresponding\s+anatomy or model biological development/, visibleLimit: /Geometric interpolation, not anatomical correspondence or development/ },
@@ -124,7 +115,7 @@ test('project selection keeps contributions, results and critical limits outside
       await expect(page.locator(`#preview-${other.id}`)).toBeHidden();
   }
 
-  for (const id of ['experience', 'fly-circuit', 'fly-timing-title', 'dpca', 'projects',
+  for (const id of ['experience', 'fly-circuit', 'fly-timing-title', 'projects',
     'preview-morphbrain', 'preview-model-morpher', 'preview-morphliner',
     'morphbrain', 'morphbrain-notes', 'morphbrain-synthetic-study', 'model-morpher', 'morphliner', 'about']) {
     await expect(page.locator(`[id="${id}"]`)).toHaveCount(1);
@@ -148,19 +139,17 @@ for (const width of [1366, 390]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto('/work.html');
     const index = page.getByRole('navigation', { name: 'Research areas' });
-    for (const [name, target] of [['Neural signals', '#dpca'], ['Fly circuit', '#fly-circuit']]) {
-      const link = index.getByRole('link', { name, exact: true });
-      await link.scrollIntoViewIfNeeded();
-      await link.focus();
-      await link.press('Enter');
-      await expect(page).toHaveURL(new RegExp(`${target}$`));
-      await expect(page.locator(target)).toBeInViewport();
-      await expect.poll(async () => {
-        const top = await page.locator(target).evaluate(element => element.getBoundingClientRect().top);
-        const headerBottom = await page.locator('.site-header').evaluate(element => element.getBoundingClientRect().bottom);
-        return Math.abs(top - headerBottom - 20) <= 2;
-      }).toBe(true);
-    }
+    const link = index.getByRole('link', { name: 'Fly circuit', exact: true });
+    await link.scrollIntoViewIfNeeded();
+    await link.focus();
+    await link.press('Enter');
+    await expect(page).toHaveURL(/#fly-circuit$/);
+    await expect(page.locator('#fly-circuit')).toBeInViewport();
+    await expect.poll(async () => {
+      const top = await page.locator('#fly-circuit').evaluate(element => element.getBoundingClientRect().top);
+      const headerBottom = await page.locator('.site-header').evaluate(element => element.getBoundingClientRect().bottom);
+      return Math.abs(top - headerBottom - 20) <= 2;
+    }).toBe(true);
     await expect(page.locator('.fly-comparison h4')).toHaveText('Fewer MN9 spikes in all 15 simulated pairs');
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   });
@@ -172,11 +161,11 @@ for (const viewport of [{ width: 1366, height: 900 }, { width: 390, height: 844 
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/work.html#fly-circuit');
     await page.evaluate(() => document.fonts.ready);
-    const network = page.locator('#fly-visuals .fly-circuit img');
+    const portrait = page.locator('#fly-visuals .fly-circuit img');
     const chart = page.locator('#fly-visuals .fly-comparison img');
-    await expect(network).toBeVisible();
-    await expect(network).toHaveAttribute('src', './assets/portfolio/fly-network-focus.svg');
-    const networkBox = await network.boundingBox();
+    await expect(portrait).toBeVisible();
+    await expect(portrait).toHaveAttribute('src', './assets/portfolio/spatial/fly-media/neuron-portrait-web.svg');
+    const networkBox = await portrait.boundingBox();
     const chartBox = await chart.boundingBox();
     expect(networkBox.width).toBeGreaterThanOrEqual(viewport.width > 1000 ? 500 : 310);
     expect(networkBox.height).toBeGreaterThanOrEqual(viewport.width > 1000 ? 350 : 220);
@@ -233,16 +222,17 @@ for (const width of [1366, 820, 390]) {
     await expect(video).toHaveAttribute('preload', 'none');
     await page.getByRole('navigation', { name: 'Research areas' }).getByRole('link', { name: 'Fly circuit', exact: true }).click();
     const chart = page.locator('.fly-comparison img');
-    const network = page.locator('#fly-visuals .fly-circuit img');
+    const portrait = page.locator('#fly-visuals .fly-circuit img');
     const replay = page.locator('#preview-fly');
     await expect(page.locator('#fly-visuals video')).toHaveCount(0);
     await expect(replay.locator('#fly-preview')).toHaveCount(1);
-    await expect(page.locator('#fly-visuals .fly-circuit h4')).toHaveText('The circuit intervention');
-    await expect(page.locator('#fly-visuals .fly-circuit figcaption')).toContainText('Selected model connections; schematic layout.');
-    await expect(page.locator('#fly-visuals .fly-circuit > a')).toHaveAttribute('href', /\/demos\/fly\/\?[^#]*#connections$/);
+    await expect(page.locator('#fly-visuals .fly-circuit h4')).toHaveText('Roundup and MN9');
+    await expect(page.locator('#fly-visuals .fly-circuit figcaption')).toContainText('reconstructed from FlyWire v630');
+    await expect(page.locator('#fly-visuals .fly-circuit > a')).toHaveAttribute('href', /neuron-portrait\.svg$/);
+    await expect(page.locator('#fly-circuit details.research-evidence a[href$="fly-network-focus.svg"]')).toHaveCount(1);
     await expect(chart).toHaveAttribute('src', './assets/portfolio/fly-paired-comparison.svg');
     const chartBox = await chart.boundingBox();
-    const networkBox = await network.boundingBox();
+    const networkBox = await portrait.boundingBox();
     if (width > 1000) {
       expect(Math.abs(networkBox.y - chartBox.y)).toBeLessThan(3);
       expect(chartBox.x).toBeGreaterThan(networkBox.x + networkBox.width);

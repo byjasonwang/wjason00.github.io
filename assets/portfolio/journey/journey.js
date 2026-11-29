@@ -45,11 +45,22 @@ function gsapReady() {
   });
 }
 
-// A real film as an image sequence. Scrolling picks the frame; nothing is interpolated.
+// Vertical offsets from the visible bounds of the 66 saved mesh mattes, smoothed
+// over three adjacent frames. They centre the artwork without changing its scale.
+const morpherCenterY = [
+  -.020, -.020, -.020, -.020, -.020, -.020, -.020, -.020, -.020, -.020, -.020,
+  -.020, -.020, -.020, -.020, -.020, -.020, -.020, -.019, -.016, -.009, .003,
+  .017, .038, .060, .086, .109, .138, .160, .177, .184, .188, .186,
+  .179, .166, .151, .137, .128, .119, .107, .092, .077, .065, .054,
+  .045, .037, .030, .026, .023, .023, .023, .023, .023, .023, .023,
+  .023, .023, .023, .023, .023, .023, .023, .023, .023, .023, .023,
+];
+
+// A real film as an image sequence. Scrolling picks the frame.
 class Film {
-  constructor(canvas, { dir, count, fit, poster, details, anchor = .5, shift = 0, alpha = false, zoom = 1, extend = false }) {
-    Object.assign(this, { canvas, dir, count, fit, anchor, shift, alpha, zoom, extend });
-    this.ctx = canvas.getContext('2d', { alpha });
+  constructor(canvas, { dir, count, poster, details, centerY }) {
+    Object.assign(this, { canvas, dir, count, centerY });
+    this.ctx = canvas.getContext('2d');
     this.frames = new Array(count).fill(null);
     this.last = -1;
     this.started = false;
@@ -125,8 +136,8 @@ class Film {
     return null;
   }
   size() {
-    const r = this.canvas.getBoundingClientRect(), dpr = Math.min(1.5, devicePixelRatio || 1);
-    const w = Math.round(r.width * dpr), h = Math.round(r.height * dpr);
+    const dpr = Math.min(1.5, devicePixelRatio || 1);
+    const w = Math.round(this.canvas.clientWidth * dpr), h = Math.round(this.canvas.clientHeight * dpr);
     if (this.canvas.width !== w || this.canvas.height !== h) { this.canvas.width = w; this.canvas.height = h; this.last = -1; }
   }
   draw(p) {
@@ -137,21 +148,14 @@ class Film {
     if (i === this.last) return;
     const img = this.nearest(i);
     if (!img || !this.canvas.width || !this.canvas.height) return;
-    const { width: W, height: H } = this.canvas, s = (this.fit === 'cover' ? Math.max : Math.min)(W / img.naturalWidth, H / img.naturalHeight) * this.zoom;
+    const { width: W, height: H } = this.canvas, s = Math.min(W / img.naturalWidth, H / img.naturalHeight);
     const w = img.naturalWidth * s, h = img.naturalHeight * s;
-    if (this.alpha) this.ctx.clearRect(0, 0, W, H);
-    else if (this.bg) { this.ctx.fillStyle = this.bg; this.ctx.fillRect(0, 0, W, H); }
-    // On a tall phone the film's own top and bottom rows extend to fill the screen.
-    if (this.extend && H > h) {
-      const y = (H - h) / 2, n = img.naturalHeight;
-      this.ctx.filter = 'blur(24px)';
-      this.ctx.drawImage(img, 0, 0, img.naturalWidth, 2, -40, -40, W + 80, y + 60);
-      this.ctx.drawImage(img, 0, n - 2, img.naturalWidth, 2, -40, y + h - 20, W + 80, y + 60);
-      this.ctx.filter = 'none';
-    }
-    this.ctx.drawImage(img, (W - w) * this.anchor + this.shift * W, (H - h) / 2, w, h);
+    const index = this.frames.indexOf(img);
+    const y = (H - h) / 2 + (this.centerY?.[index] ?? 0) * h;
+    this.ctx.clearRect(0, 0, W, H);
+    this.ctx.drawImage(img, (W - w) / 2, y, w, h);
     this.last = this.frames[i] ? i : -1;
-    this.displayedIndex = this.frames.indexOf(img);
+    this.displayedIndex = index;
     this.canvas.style.visibility = 'visible';
     this.poster.hidden = true;
     if (this.state !== 'ready') this.setState('ready');
@@ -263,25 +267,6 @@ function diveLayer(canvas, onFailure) {
   };
 }
 
-// Same-origin SVG: split the two neurons by colour so each can approach the other.
-async function splitNeurons(src) {
-  const img = new Image(); img.src = src; await img.decode();
-  const W = 1140, H = 960, base = document.createElement('canvas');
-  base.width = W; base.height = H;
-  const ctx = base.getContext('2d', { willReadFrequently: true });
-  ctx.drawImage(img, 0, 0, W, H);
-  const data = ctx.getImageData(0, 0, W, H), a = new ImageData(W, H), b = new ImageData(W, H);
-  for (let i = 0; i < data.data.length; i += 4) {
-    if (!data.data[i + 3]) continue;
-    const violet = data.data[i + 2] - data.data[i + 1] > 40, target = violet ? a : b;
-    for (let k = 0; k < 4; k++) target.data[i + k] = data.data[i + k];
-  }
-  return [a, b].map(image => {
-    const c = el('canvas', 'jr-neuron'); c.width = W; c.height = H;
-    c.getContext('2d').putImageData(image, 0, 0); return c;
-  });
-}
-
 function buildStage(article, { key, head, label, limit }) {
   const stage = el('div', `jr-stage jr-${key}`), pin = el('div', 'jr-pin'), copy = el('div', 'jr-copy');
   head.forEach(node => node && copy.append(node));
@@ -355,42 +340,39 @@ async function boot() {
 
   // Model Morpher: the 5.5 s recording, dentate gyrus to whole brain.
   {
-    const s = buildStage(scenes.morpher, { key: 'morpher', limit: '.portal-limit', head: [scenes.morpher.querySelector('.portal-morpher-head')] });
+    const s = buildStage(scenes.morpher, { key: 'morpher', label: 'Inspect the mesh', limit: '.portal-limit', head: [scenes.morpher.querySelector('.portal-morpher-head')] });
     const canvas = el('canvas', 'jr-film', { 'aria-hidden': 'true' }); s.pin.prepend(slot(canvas));
-    const wide = innerWidth > 800;
     const film = new Film(canvas, {
-      dir: 'morpher', count: 66, fit: 'contain', alpha: true, anchor: wide ? 1 : .5, shift: wide ? .12 : 0,
+      dir: 'morpher', count: 66, centerY: morpherCenterY,
       poster: '/assets/portfolio/spatial/portal-media/morpher-middle.jpg', details: `#${s.sheet.id}`
     });
     film.onChange = () => {
       s.clock.textContent = film.displayedIndex === null ? 'Poster preview · 5.5 s recording' : `${(film.displayedIndex / (film.count - 1) * 5.5).toFixed(1)} / 5.5 s of the recording`;
     };
+    film.onChange();
     s.load = () => film.load();
-    s.render = p => {
-      film.draw(p);
-      film.onChange();
-    };
+    s.render = p => film.draw(span(p, .06, .94));
     stages.push(s);
   }
 
-  // Morphliner: the camera move from the exported film, under the visitor's control.
+  // Morphliner: the camera move before the title card. The sheet has the full export.
   {
-    const s = buildStage(scenes.morphliner, { key: 'morphliner', head: [scenes.morphliner.querySelector('.morphliner-head')] });
-    const canvas = el('canvas', 'jr-film', { 'aria-hidden': 'true' }); s.pin.prepend(canvas);
-    const tall = innerHeight > innerWidth;
+    const s = buildStage(scenes.morphliner, { key: 'morphliner', label: 'Editor and film', head: [scenes.morphliner.querySelector('.morphliner-head')] });
+    const canvas = el('canvas', 'jr-film', { 'aria-hidden': 'true' });
+    const screen = slot(canvas); s.pin.prepend(screen);
+    const secondsPerFrame = 4 / 30; // The saved sequence samples every fourth frame of the 30fps export.
     const film = new Film(canvas, {
-      dir: 'morphliner', count: 49, poster: '/assets/portfolio/spatial/studio-media/morphliner-export.jpg', details: `#${s.sheet.id}`,
-      ...(tall ? { fit: 'contain', zoom: 1.3, extend: true } : { fit: 'cover' })
+      dir: 'morphliner', count: 33, poster: '/assets/portfolio/spatial/studio-media/morphliner-export.jpg', details: `#${s.sheet.id}`
     });
-    film.bg = '#b4a998';
+    const excerpt = `${((film.count - 1) * secondsPerFrame).toFixed(1)} s camera excerpt`;
     film.onChange = () => {
-      s.clock.textContent = film.displayedIndex === null ? 'Poster preview · 6.5 s exported film' : `${(film.displayedIndex / (film.count - 1) * 6.5).toFixed(1)} / 6.5 s of the exported film`;
+      s.clock.textContent = film.displayedIndex === null ? `Poster preview · ${excerpt}` : `${(film.displayedIndex * secondsPerFrame).toFixed(1)} / ${excerpt}`;
     };
+    film.onChange();
     s.load = () => film.load();
     s.render = p => {
-      film.draw(p);
-      film.onChange();
-      s.copy.style.opacity = (1 - span(p, .72, .86)).toFixed(3);
+      screen.style.setProperty('--screen-scale', (.94 + .06 * ease(span(p, 0, .16))).toFixed(4));
+      film.draw(span(p, .13, .93));
     };
     stages.push(s);
   }
@@ -411,39 +393,36 @@ async function boot() {
     stages.push(s);
   }
 
-  // Fly: two reconstructed neurons approach their saved positions.
+  // Fly: illuminate the original projection while keeping the two neurons fixed.
   {
-    const s = buildStage(scenes.fly, { key: 'fly', head: [scenes.fly.querySelector('.fly-head')] });
-    const wrap = el('div', 'jr-neurons'); s.pin.prepend(slot(wrap));
-    let parts = null;
-    s.load = async () => {
-      if (parts) return;
-      parts = await splitNeurons('/assets/portfolio/spatial/fly-media/neuron-portrait-web.svg');
-      wrap.append(...parts); s.render(s.cur);
-    };
+    const s = buildStage(scenes.fly, { key: 'fly', label: 'See paired results', head: [scenes.fly.querySelector('.fly-head')] });
+    const portrait = el('img', 'jr-neuron-portrait', {
+      src: '/assets/portfolio/spatial/fly-media/neuron-portrait-web.svg', width: '570', height: '480',
+      alt: 'Roundup in violet and MN9 in teal, shown in their shared FlyWire source projection.', loading: 'lazy', decoding: 'async'
+    });
+    const wrap = el('div', 'jr-neurons'); wrap.append(portrait); s.pin.prepend(slot(wrap));
+    const legend = s.sheet.querySelector('.fly-neuron-key').cloneNode(true);
+    legend.classList.add('jr-clock', 'jr-neuron-key');
+    s.clock.replaceWith(legend);
     s.render = p => {
-      s.clock.textContent = 'The approach is illustrative. The final frame shows the saved positions.';
-      if (!parts) return;
-      const t = ease(span(p, 0, .86)), far = (1 - t) * Math.min(38, innerWidth / 26);
-      parts[0].style.transform = `translate3d(${-far * .22}%,${(1 - t) * 5}%,0)`;
-      parts[1].style.transform = `translate3d(${far * 1.1}%,${(t - 1) * 5}%,0)`;
+      portrait.style.opacity = (.82 + .18 * ease(span(p, .08, .65))).toFixed(3);
     };
     stages.push(s);
   }
 
   // MorphBrain: the saved field gives way to the identities computed from it.
   {
-    const s = buildStage(scenes.brain, { key: 'brain', limit: '.portal-limit', head: [scenes.brain.querySelector('header')] });
-    const wrap = el('div', 'jr-fields');
-    const field = el('img', 'is-field', { src: '/assets/portfolio/morphbrain-field.png', alt: '', decoding: 'async' });
-    const regions = el('img', 'is-regions', { src: '/assets/portfolio/morphbrain-regions.png', alt: '', decoding: 'async' });
+    const s = buildStage(scenes.brain, { key: 'brain', label: 'Explore the model', limit: '.portal-limit', head: [scenes.brain.querySelector('header')] });
+    const wrap = el('div', 'jr-fields', { role: 'img', 'aria-label': 'Signal fields and assigned regions on the same saved model grid.' });
+    const field = el('img', 'is-field', { src: '/assets/portfolio/morphbrain-field.svg', alt: '', loading: 'lazy', decoding: 'async' });
+    const regions = el('img', 'is-regions', { src: '/assets/portfolio/morphbrain-regions.svg', alt: '', loading: 'lazy', decoding: 'async' });
     const edge = el('i', 'jr-edge'); wrap.append(field, regions, edge); s.pin.prepend(slot(wrap));
     s.render = p => {
-      const y = 100 * clamp((p - .1) / .74);
-      regions.style.clipPath = `inset(${(100 - y).toFixed(2)}% 0 0 0)`;
-      edge.style.top = `${(100 - y).toFixed(2)}%`;
-      edge.style.opacity = y > 1 && y < 99 ? 1 : 0;
-      s.clock.textContent = y < 50 ? 'Signal field' : 'Regional identities';
+      const x = 100 * span(p, .15, .8);
+      regions.style.clipPath = `inset(0 ${(100 - x).toFixed(2)}% 0 0)`;
+      edge.style.left = `${x.toFixed(2)}%`;
+      edge.style.opacity = x > 1 && x < 99 ? 1 : 0;
+      s.clock.textContent = x < 1 ? 'Signal fields on the saved grid' : x > 99 ? 'Assigned regions on the saved grid' : 'Regions and fields on one grid';
     };
     stages.push(s);
   }
