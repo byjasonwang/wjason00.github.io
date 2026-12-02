@@ -80,6 +80,28 @@
 .portal-morpher-caption{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;margin-top:1rem}
 .portal-morpher-caption>[data-surface-cap]{font-size:.95rem;color:#40544d;max-width:48ch;line-height:1.5}
 .portal-morpher .portal-project-foot{margin-top:3rem}
+/* Give the static exhibit real columns. The animated journey builds its own stage. */
+@media (min-width: 701px) {
+  :root:not(.has-journey) .portal-morpher {
+    display: grid;
+    grid-template-columns: minmax(min-content, .9fr) minmax(0, 1.1fr);
+    column-gap: clamp(1rem, 2.5vw, 3rem);
+  }
+  :root:not(.has-journey) .portal-morpher > .portal-morpher-head {
+    max-width: none;
+  }
+  :root:not(.has-journey) .portal-morpher > .portal-surface {
+    margin: 0;
+    min-height: clamp(25rem, 40vw, 40rem);
+  }
+  :root:not(.has-journey) .portal-morpher .portal-inspect-controls {
+    top: 0;
+    left: 6%; /* Align with the specimen poster's inset. */
+  }
+  :root:not(.has-journey) .portal-morpher > :is(.portal-morpher-caption, .portal-project-foot, .portal-film-details) {
+    grid-column: 1 / -1;
+  }
+}
 .portal:not(.has-js) .portal-surface canvas{display:none}
 
 /* Morphliner: a movie, with the typography stretched around its frame. */
