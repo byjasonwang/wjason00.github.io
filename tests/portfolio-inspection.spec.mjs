@@ -4,29 +4,29 @@ const surfaceModule = /\/surface-(?:viewer|data)\.js(?:\?|$)/;
 
 for (const javaScriptEnabled of [true, false]) {
   test.describe(javaScriptEnabled ? 'Reduced-motion exhibit' : 'Script-free exhibit', () => {
-    test.use({ javaScriptEnabled, reducedMotion: 'reduce' });
+    test.use({ javaScriptEnabled });
 
     test('keeps the Model Morpher specimen clear of its introduction', async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
       await page.goto('/');
       const exhibit = page.locator('#work-model-morpher');
-      const heading = exhibit.locator('.portal-morpher-head');
       const specimen = exhibit.locator('.portal-surface');
 
       for (const width of [360, 700, 701, 820, 1000, 1280]) {
         await page.setViewportSize({ width, height: 850 });
         await exhibit.scrollIntoViewIfNeeded();
         await page.evaluate(() => document.fonts.ready);
-        const title = await heading.boundingBox();
-        const image = await specimen.boundingBox();
-        if (width > 700) {
-          expect(image.x, `side-by-side at ${width}px`).toBeGreaterThanOrEqual(title.x + title.width - 1);
-          expect(image.y).toBeLessThan(title.y + title.height);
-        } else {
-          expect(image.y, `stacked at ${width}px`).toBeGreaterThanOrEqual(title.y + title.height - 1);
-        }
+        await expect(exhibit).toHaveCSS('display', width > 700 ? 'grid' : 'block');
+        await expect.poll(() => exhibit.evaluate((el, wide) => {
+          const title = el.querySelector('.portal-morpher-head').getBoundingClientRect();
+          const image = el.querySelector('.portal-surface').getBoundingClientRect();
+          return wide ? image.left >= title.right - 1 && image.top < title.bottom
+            : image.top >= title.bottom - 1;
+        }, width > 700), { message: `specimen placement at ${width}px` }).toBe(true);
         if (javaScriptEnabled) {
           const trigger = exhibit.getByRole('button', { name: 'Inspect in 3D' });
           await expect(trigger).toBeVisible();
+          const image = await specimen.boundingBox();
           const button = await trigger.boundingBox();
           expect(button.x).toBeGreaterThanOrEqual(image.x);
           expect(button.x + button.width).toBeLessThanOrEqual(image.x + image.width + 1);
