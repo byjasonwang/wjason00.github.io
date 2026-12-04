@@ -16,7 +16,7 @@ test.describe('published writing', () => {
         await page.setViewportSize({ width, height: 800 });
         expect((await page.goto('/' + path)).ok()).toBe(true);
         await expect(page.getByRole('heading', { level: 1 })).toHaveText(title);
-        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://wjason00.github.io/' + path);
+        await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://jasonwang.uk/' + path);
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
         await page.screenshot({ path: testInfo.outputPath(path.replaceAll('/', '-') + width + '.png'), fullPage: true });
       });

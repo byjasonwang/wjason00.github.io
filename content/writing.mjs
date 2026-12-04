@@ -41,5 +41,6 @@ export const posts = [
       <p>In the <a href="/#work-model-morpher">interactive recording</a>, try stopping halfway and comparing the silhouette with the two endpoints. The camera stays fixed. The two input shapes were centred and scaled independently, so the difference in their original physical sizes has been removed.</p>
       <p>The intermediate frame answers a geometric question about two distance fields. It cannot tell you where a piece of tissue moved or how a brain developed. You can inspect the <a href="/assets/portfolio/model-morpher-capture.json">capture settings</a> and the <a href="https://github.com/wjason00/model-morpher">Model Morpher source</a> to see how the sequence was made.</p>
     </section>`,
+    rssGuid: 'https://wjason00.github.io/blog/morphing-brain-meshes/',
   },
 ];
