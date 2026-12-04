@@ -26,14 +26,17 @@ test.describe('published writing', () => {
       await page.goto('/work.html#supervised-title');
       const role = page.getByRole('link', { name: 'DBS tractography review' });
       await expect(role).toHaveAttribute('href', './research/oxford-dbs-tractography/');
-      await role.scrollIntoViewIfNeeded();
+      await page.locator('#supervised-work').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('work-' + width + '.png') });
+      await role.press('Enter');
+      await expect(page).toHaveURL(/\/research\/oxford-dbs-tractography\/$/);
       await page.goto('/#about');
+      await page.locator('.about__body').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('home-' + width + '.png') });
-      await page.getByRole('link', { name: /NAACL 2027/ }).click();
+      await page.getByRole('link', { name: /NAACL 2027/ }).press('Enter');
       await expect(page).toHaveURL(/\/research\/naacl-mentorship\/$/);
-      await page.getByRole('link', { name: 'Research blog', exact: true }).click();
-      await page.getByRole('link', { name: pages[3][1] }).click();
+      await page.getByRole('link', { name: 'Research blog', exact: true }).press('Enter');
+      await page.getByRole('link', { name: pages[3][1] }).press('Enter');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(pages[3][1]);
     });
   }
