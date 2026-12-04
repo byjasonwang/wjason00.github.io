@@ -78,6 +78,55 @@ test('four project choices support keyboard selection, real playback and pause o
   expect(await video.evaluate(element => element.paused)).toBe(true);
 });
 
+for (const width of [360, 1280]) {
+  test(`Morphliner trainer comparison opens from Home at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/#work-morphliner');
+    const link = page.locator('#work-morphliner').getByRole('link', { name: 'Compare the trainer shapes' });
+    if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
+      await link.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: testInfo.outputPath(`home-${width}.png`) });
+    }
+    await link.click();
+    await expect(page).toHaveURL(/work\.html#morphliner-shape-study$/);
+    await expect(page.locator('#select-morphliner')).toHaveAttribute('aria-selected', 'true');
+    const study = page.locator('#morphliner-shape-study');
+    const comparison = study.locator('.morphliner-shape-study__pair');
+    await expect(comparison).toBeVisible();
+    await expect(comparison.getByRole('img')).toHaveCount(2);
+    await expect.poll(() => comparison.locator('img').evaluateAll(images =>
+      images.every(image => image.complete && image.naturalWidth === 1000 && image.alt.trim()),
+    )).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+
+    const summary = study.locator('summary');
+    await summary.focus();
+    await summary.press('Enter');
+    await expect(comparison).toBeHidden();
+    await summary.press('Enter');
+    await expect(comparison).toBeVisible();
+    if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
+      await study.screenshot({ path: testInfo.outputPath(`work-${width}.png`) });
+    }
+  });
+}
+
+test('the Morphliner trainer comparison is usable without JavaScript', async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, reducedMotion: 'reduce' });
+  try {
+    await page.goto('/work.html#morphliner-shape-study');
+    const study = page.locator('#morphliner-shape-study');
+    const summary = study.locator('summary');
+    await summary.focus();
+    await summary.press('Enter');
+    await expect(study.getByRole('img')).toHaveCount(2);
+    await expect(study.getByText('Meshy original', { exact: true })).toBeVisible();
+    await expect(study.getByText('Flexed copy', { exact: true })).toBeVisible();
+  } finally {
+    await page.close();
+  }
+});
+
 test('actual MorphBrain interface clears the loading status and supports Escape from its frame', async ({ page }) => {
   await page.goto('/work.html');
   await page.locator('#select-morphbrain').click();
