@@ -271,7 +271,7 @@ directions below. Next action: see T-210.
 ## Specific-reference correction - 20 October 2026
 
 Jason rejected the slate-panel composition and clarified that the direction must
-come from specific rendered sites. The 20 October [portfolio release](https://wjason00.github.io/?v=20261020-reference)
+come from specific rendered sites. The 20 October [portfolio release](https://jasonwang.uk/?v=20261020-reference)
 used [ISOMORPH.LAB](https://isomorph-lab.framer.website/) for a specimen-led opening,
 [Lusion Projects](https://lusion.co/projects) for an image-first work index, and
 [Lovable's artist portfolio](https://parallax-artist-portfolio-037d6adf.lovable.app/)
@@ -297,7 +297,7 @@ Next action: see T-173.
 
 ## MotionSites-inspired composition - 20 October 2026
 
-The [portfolio](https://wjason00.github.io/?v=20261020-motion) adopts the stronger
+The [portfolio](https://jasonwang.uk/?v=20261020-motion) adopts the stronger
 composition discussed with Astra: a large research question, one continuous
 light scientific canvas inside a slate Fly section, and a distinct software
 presentation. It draws on the subject-led scale and layered compositions in
@@ -328,7 +328,7 @@ are in the existing review folder. Next action: see T-173.
 
 ## Reader orientation and previews - 20 October 2026
 
-The [portfolio](https://wjason00.github.io/?v=20261020-refinement) now provides
+The [portfolio](https://jasonwang.uk/?v=20261020-refinement) now provides
 direct research-area links before the long Fly account. A supported result
 heading explains the paired chart immediately. The neural-signal preview shows
 the existing attribution and reconstruction plots at one error per stimulus,
@@ -354,7 +354,7 @@ are in the existing review folder. T-173 owns this portfolio pass.
 
 ## Focused circuit figure - 20 October 2026
 
-The [Fly project](https://wjason00.github.io/?v=20261020-network#fly-circuit)
+The [Fly project](https://jasonwang.uk/work.html#fly-circuit)
 now pairs a focused network diagram with the unchanged 15-pair result chart.
 The diagram opens the interactive Connections view. The 3D movie remains in a
 separate, named preview below the scientific account, with its native playback
@@ -390,7 +390,7 @@ Next action: see T-173.
 
 ## Public-facing copy - 20 October 2026
 
-The [portfolio](https://wjason00.github.io/?v=20261020-public) now leads with
+The [portfolio](https://jasonwang.uk/?v=20261020-public) now leads with
 research questions, contributions and findings. The homepage explains the Fly
 intervention before its media and introduces the rare-error question before
 analysis terminology. Software descriptions explain what visitors can explore.
@@ -420,7 +420,7 @@ Next action: see T-173.
 
 ## Coherent project layout ? 20 October 2026
 
-The [portfolio](https://wjason00.github.io/?v=20261020-hierarchy) opens with
+The [portfolio](https://jasonwang.uk/?v=20261020-hierarchy) opens with
 Jason's name, factual UCL description and personally revised interests, followed
 immediately by the Fly film and paired evidence. The replay and result are
 labelled above their media; Roundup and MN9 are defined before them. The
@@ -478,7 +478,7 @@ The build and 15 affected browser cases passed. Next action: see T-173.
 
 ## Fly film and compact evidence — 20 October 2026
 
-The [Fly project](https://wjason00.github.io/?v=20261020-fly-media#fly-visuals)
+The [Fly project](https://jasonwang.uk/work.html#fly-visuals)
 now pairs a playable 9.6-second whole-fly/mouth-detail recording with a compact
 vector comparison of all 15 saved pairs. The media share one desktop row and
 stack on phones/tablets. Native controls work without the page script; recordings
@@ -514,7 +514,7 @@ evidence alongside motion. Next action: see T-173.
 
 ## Homepage disclosure — 20 October 2026
 
-The [portfolio](https://wjason00.github.io/?v=20261020-portfolio) now has a
+The [portfolio](https://jasonwang.uk/?v=20261020-portfolio) now has a
 shorter introduction and compact software accounts. Each project keeps its
 purpose, main action and critical limit visible, with one native **Methods &
 sources** disclosure for supporting detail. MorphBrain's synthetic study keeps
@@ -571,7 +571,7 @@ Next action: see T-173.
 
 ## Fly explorer UX — 20 October 2026
 
-The [Fly explorer](https://wjason00.github.io/demos/fly/?v=20261020-simple#body)
+The [Fly explorer](https://jasonwang.uk/demos/fly/?v=20261020-simple#body)
 keeps the principal visual and saved output together, with one Advanced control
 per active view. Advanced reveals specialised settings and audit detail; current
 settings and critical limits remain visible when it closes. The body defaults to
@@ -588,8 +588,8 @@ Next action: see T-168.
 
 ## Scroll-driven design draft — 19 October 2026
 
-The separate [design draft](https://wjason00.github.io/demos/portfolio-draft/)
-and [contact sheet](https://wjason00.github.io/demos/portfolio-draft/contact-sheet.html)
+The separate [design draft](https://jasonwang.uk/demos/portfolio-draft/)
+and [contact sheet](https://jasonwang.uk/demos/portfolio-draft/contact-sheet.html)
 explore translucent project imagery, expressive project titles and a fixed project
 index. This concept remains separate from the research-first homepage above.
 Mist, Night and Editorial are selectable appearances of the same scroll layout.
@@ -664,9 +664,9 @@ camera motion and captions around one model. Full Morphliner release remains in
 development. No unpublished Fabrizi results or restricted research assets are shipped.
 
 The implementation commit `98b3849` was pushed on 12 October 2026 to
-[`codex/portfolio-publishable-20261012`](https://github.com/wjason00/wjason00.github.io/tree/codex/portfolio-publishable-20261012).
+[`codex/portfolio-publishable-20261012`](https://github.com/byjasonwang/wjason00.github.io/tree/codex/portfolio-publishable-20261012).
 Publication was authorised on 12 October 2026. The live URL is
-[wjason00.github.io](https://wjason00.github.io/); GitHub Pages deploys `main` through
+[jasonwang.uk](https://jasonwang.uk/); GitHub Pages deploys `main` through
 the checked workflow below. T-065 and the local release receipts record deployment verification.
 
 ## Explore
