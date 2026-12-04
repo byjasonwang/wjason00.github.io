@@ -46,6 +46,48 @@ test('project previews follow real hover, keyboard focus and View clicks, with a
   expect(errors).toEqual([]);
 });
 
+const outputPreviews = [
+  { id: 'work-model-morpher', name: 'Model Morpher', src: '/assets/portfolio/morpher-intermediate-preview.webp', alt: /intermediate surface/ },
+  { id: 'work-g27', name: 'EEG decoding', src: '/assets/portfolio/g27/timing-original.png', alt: /team’s scoring curve/, fullFigure: true },
+  { id: 'work-fly', name: 'Fly circuit', src: '/assets/portfolio/fly-paired-comparison.svg', alt: /Paired MN9 spike counts/, fullFigure: true },
+  { id: 'work-morphbrain', name: 'MorphBrain', src: '/assets/portfolio/morphbrain-feature.svg', alt: /regions assigned by the default simulation/, fullFigure: true },
+];
+
+for (const viewport of [{ width: 360, height: 800 }, { width: 1280, height: 900 }]) {
+  test(`Selected Work previews use saved project outputs at ${viewport.width}px`, async ({ page }, testInfo) => {
+    await openIndex(page, viewport);
+    const image = page.locator('.exhibit-preview-img');
+    const figureLink = page.locator('.exhibit-preview-source');
+    for (const project of outputPreviews) {
+      await page.getByRole('button', { name: `View ${project.name} preview`, exact: true }).click();
+      await expectSelected(page, project.id, project.name);
+      await expect(image).toHaveAttribute('src', project.src);
+      await expect(image).toHaveAttribute('alt', project.alt);
+      if (project.fullFigure) {
+        await expect(figureLink).toBeVisible();
+        await expect(figureLink).toHaveAttribute('href', project.src);
+      } else {
+        await expect(figureLink).toBeHidden();
+      }
+      if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
+        await page.screenshot({ path: testInfo.outputPath(`${project.id}-${viewport.width}.png`), animations: 'disabled' });
+      }
+    }
+    await page.getByRole('button', { name: 'View Morphliner preview', exact: true }).click();
+    await expectSelected(page, 'work-morphliner', 'Morphliner');
+    await expect(image).toHaveAttribute('alt', '');
+    await expect(figureLink).toBeHidden();
+    if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
+      await page.screenshot({ path: testInfo.outputPath(`work-morphliner-${viewport.width}.png`), animations: 'disabled' });
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    await page.getByRole('button', { name: 'View Fly circuit preview', exact: true }).click();
+    await figureLink.click();
+    await expect(page).toHaveURL(/\/fly-paired-comparison\.svg$/);
+    await expect(page.locator('svg')).toBeVisible();
+  });
+}
+
 for (const viewport of [{ width: 360, height: 800 }, { width: 844, height: 390 }]) {
   test(`all five index anchors and preview actions fit at ${viewport.width} by ${viewport.height}`, async ({ page }) => {
     const errors = captureErrors(page);

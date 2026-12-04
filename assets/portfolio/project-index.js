@@ -24,6 +24,8 @@ function init(list) {
       field: text('.portal-index-field'),
       line: text('.portal-index-line'),
       src: img ? img.getAttribute('src') : '',
+      alt: img?.dataset.previewAlt || '',
+      fullFigure: img?.hasAttribute('data-preview-figure'),
       w: img ? img.getAttribute('width') : '',
       h: img ? img.getAttribute('height') : ''
     };
@@ -47,7 +49,8 @@ function init(list) {
     '</div>' +
     '<figcaption class="exhibit-preview-text">' +
       '<strong class="exhibit-preview-name" data-x="name"></strong>' +
-      '<span class="exhibit-preview-line" data-x="line"></span>' +
+      '<span class="exhibit-preview-line"><span data-x="line"></span> ' +
+        '<a class="exhibit-preview-source" hidden>Full figure</a></span>' +
       '<a class="exhibit-preview-open" href="#projects"></a>' +
     '</figcaption>';
   wrap.appendChild(preview);
@@ -56,6 +59,7 @@ function init(list) {
   const pImg = preview.querySelector('.exhibit-preview-img');
   const fallback = preview.querySelector('.exhibit-preview-fallback');
   const open = preview.querySelector('.exhibit-preview-open');
+  const source = preview.querySelector('.exhibit-preview-source');
   const slot = key => preview.querySelector(`[data-x="${key}"]`);
 
   let current = -1;
@@ -88,6 +92,7 @@ function init(list) {
       pImg.width = +r.w; pImg.height = +r.h;
       frame.style.setProperty('--preview-aspect', `${r.w} / ${r.h}`);
     }
+    pImg.alt = r.alt;
     if (r.src) pImg.src = r.src; else pImg.dispatchEvent(new Event('error'));
     const pad = n => String(n).padStart(2, '0');
     slot('index').textContent = `${pad(i + 1)} / ${pad(rows.length)}`;
@@ -95,6 +100,8 @@ function init(list) {
     slot('year').textContent = r.year;
     slot('name').textContent = r.name;
     slot('line').textContent = r.line;
+    source.hidden = !r.fullFigure;
+    if (r.fullFigure) source.href = r.src;
     open.href = r.href;
     open.textContent = `Open ${r.name}`;
     preview.dataset.project = r.href.replace(/^#/, '');
