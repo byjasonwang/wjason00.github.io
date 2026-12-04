@@ -4,6 +4,10 @@ A static portfolio about brain modelling, simulation, machine learning and scien
 software, with routes for paid internships and research opportunities. Research
 questions, personal contributions and evidence lead each account.
 
+## Research pages and blog
+
+Add publication-ready entries to `content/writing.mjs`. Each blog post has a stable slug, a date, a title, a description, an opening paragraph and an HTML body. Run `npm run build` and serve `_site` to preview the exact release. The build creates static research and article pages, lists posts newest first at `/blog/`, updates the RSS feed and adds the pages to the sitemap. The existing Pages workflow publishes the reviewed entries when the pull request is merged.
+
 ## Journey layer - 4 November 2026
 
 Released at Jason's request as a one-time exception to the writer and merge policy, recorded in the shared decisions log. `assets/portfolio/journey/` adds a full-screen stage to each project on the homepage, driven by scrolling through its real artefact. It is progressive: without JavaScript, with reduced motion, or if GSAP or ScrollTrigger fails to load, the published page stands. The accepted hero is unchanged.
@@ -729,7 +733,7 @@ the separate MorphBrain runtime are served locally. Source and data credits are 
 - Videos do not autoplay. Hidden or offscreen videos pause, and only one video plays at a time.
 - The inline JSON-LD is covered by a CSP hash. After changing it, run `node scripts/csp-hash.mjs index.html`
   and update the `script-src` hash. Do not weaken the CSP.
-- Only the named shell files and `assets/`, `demos/`, `licenses/` enter `_site`. Private notes, local captures,
+- The build publishes the named shell files, the approved writing pages and feed, and the allowlisted contents of `assets/`, `demos/` and `licenses/`. Private notes, local captures,
   build scripts and source maps are excluded. Keep restricted data and CV/resume PDFs out of the artifact.
 
 ## Local verification record
