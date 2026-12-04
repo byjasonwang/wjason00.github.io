@@ -1,6 +1,6 @@
 import { posts, research } from '../content/writing.mjs';
 
-const origin = 'https://wjason00.github.io';
+const origin = 'https://jasonwang.uk';
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
@@ -85,7 +85,7 @@ export function buildWriting(baseSitemap, researchPages = research, blogPosts = 
     addPage(path, post, 'Jason Wang · ' + time);
     links.push(`<section><p class="page-context">${time}</p><h2><a href="${path}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></section>`);
     const url = origin + path;
-    items.push(`<item><title>${escape(post.title)}</title><link>${url}</link><guid>${url}</guid><pubDate>${date.toUTCString()}</pubDate><description>${escape(post.description)}</description></item>`);
+    items.push(`<item><title>${escape(post.title)}</title><link>${url}</link><guid>${escape(post.rssGuid ?? url)}</guid><pubDate>${date.toUTCString()}</pubDate><description>${escape(post.description)}</description></item>`);
   }
 
   const blog = {

@@ -3,8 +3,8 @@
   "file": "assets/og-portfolio.png",
   "width": 1200,
   "height": 630,
-  "bytes": 142843,
-  "sha256": "123c23ab551785319c7d070cb7e8d3210efad0b27bc4efb5d45ca04b834fc040",
+  "bytes": 141603,
+  "sha256": "45c06833f933c0e803eb0a02c616ab8c84794a0d4840fa4a7709b34203e8b68e",
   "generator": "scripts/portfolio-social-preview.mjs",
   "source": {
     "text": "index.html (home hero sentence)",

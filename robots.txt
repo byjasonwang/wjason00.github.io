@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://wjason00.github.io/sitemap.xml
+Sitemap: https://jasonwang.uk/sitemap.xml

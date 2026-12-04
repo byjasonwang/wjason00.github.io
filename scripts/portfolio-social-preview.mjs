@@ -32,7 +32,7 @@ const markup = `<!doctype html>
     <div>
       <h1>Jason Wang</h1>
       <p class="lede">${lede}</p>
-      <p class="url">wjason00.github.io</p>
+      <p class="url">jasonwang.uk</p>
     </div>
     <canvas role="img" aria-label="Point-cloud rendering of a fetal brain atlas surface"></canvas>
   </main>
