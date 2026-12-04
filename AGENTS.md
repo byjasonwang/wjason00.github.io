@@ -1,6 +1,6 @@
 # Agent rules for wjason00.github.io
 
-Jason Wang's public portfolio, deployed by GitHub Pages at https://wjason00.github.io.
+Jason Wang's public portfolio, deployed by GitHub Pages at https://jasonwang.uk/.
 Google Antigravity, Claude and Codex may write to this repository. Jason reviews and merges
 every pull request.
 
