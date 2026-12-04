@@ -89,6 +89,47 @@
 .portfolio-home .work-stage .morphliner-editor-still img,.portfolio-home .work-stage .morphliner-render{display:block;width:100%;height:var(--stage-media-h);object-fit:contain;background:#000}
 .portfolio-home .work-stage .morphliner-editor-still span,.portfolio-home .work-stage .morphliner-render-view figcaption{display:block;padding:10px 16px;background:var(--stage);color:#e4dafa;font-size:15px}
 
+.morphliner-shape-study {
+  padding: 0 16px;
+  background: var(--stage);
+  color: var(--stage-ink);
+  border-block-start: 1px solid rgba(238, 244, 239, .35);
+  scroll-margin-top: calc(var(--header-height) + 12px);
+}
+.morphliner-shape-study summary {
+  min-height: 44px;
+  padding-block: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.morphliner-shape-study summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.morphliner-shape-study__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 2vw, 16px);
+}
+.morphliner-shape-study__pair figure { margin: 0; }
+.morphliner-shape-study__pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.morphliner-shape-study__pair figcaption {
+  margin-top: 6px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.morphliner-shape-study p {
+  margin: 10px 0 0;
+  padding-bottom: 14px;
+  color: var(--stage-muted);
+  font-size: .875rem;
+}
+
 /* Full accounts: a native disclosure that opens onto paper, not dark */
 .portfolio-home .work-stage .stage-account{margin:0;border-top:1px solid var(--stage-rule)}
 .portfolio-home .work-stage .stage-account>summary{min-height:48px;padding:12px 20px;color:var(--stage-muted);font-size:15px;cursor:pointer}
