@@ -14,6 +14,13 @@
 }
 .morph-article math mtd:first-child { text-align: right; }
 .morph-article math mtd:last-child { text-align: left; }
+.morph-samples { width: 100%; margin-block: 22px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.morph-samples caption { padding-bottom: 8px; color: var(--muted); font-size: 14px; text-align: start; }
+.morph-samples :is(th, td) { border-block-end: 1px solid var(--line); padding: 7px 6px; text-align: center; }
+.morph-samples :is(th, td):first-child { padding-inline-start: 0; text-align: start; }
+.morph-check { margin-block: 22px; padding: 10px 14px; border-inline-start: 2px solid var(--line); }
+.morph-check summary { cursor: pointer; font-weight: 600; }
+.morph-check > p:last-child { margin-bottom: 0; }
 .morph-article h3 { font: 600 19px/1.25 var(--sans); margin: 22px 0 8px; }
 .morph-article figure { margin: 0; }
 .morph-article figcaption { color: var(--muted); font-size: 14px; line-height: 1.5; margin-top: 10px; }
