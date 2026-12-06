@@ -1,3 +1,5 @@
+import { modelMorpherBody } from './model-morpher-post.mjs';
+
 // Entries here are the public selection. Keep unpublished manuscripts outside the repository.
 export const research = [
   {
@@ -30,17 +32,8 @@ export const posts = [
     date: '2026-12-04',
     title: 'How do you morph two brain meshes with no matching vertices?',
     description: 'How Jason Wang’s Model Morpher builds intermediate surfaces from two distance fields, and why a smooth transition can be misleading.',
-    intro: 'One end of the recording is a mouse dentate gyrus. The other is a whole mouse brain. A vertex on the first mesh has no obvious partner on the second. Model Morpher gets around that problem by working on a grid.',
-    body: `<section>
-      <h2>Represent each surface as a signed distance field</h2>
-      <p>Imagine placing the same grid over each shape. At every grid point, measure the distance to the nearest surface and use its sign to distinguish inside from outside. The surface itself lies where the signed distance crosses zero.</p>
-      <p>Consider an equal blend. Average the two values at each grid point, then extract the new zero surface. Changing the weight moves the surface from one shape towards the other. The grid gives the two inputs a shared set of sample points, so their meshes can have different vertex counts.</p>
-    </section>
-    <section>
-      <h2>What the recording preserves</h2>
-      <p>In the <a href="/#work-model-morpher">interactive recording</a>, try stopping halfway and comparing the silhouette with the two endpoints. The camera stays fixed. The two input shapes were centred and scaled independently, so the difference in their original physical sizes has been removed.</p>
-      <p>The intermediate frame answers a geometric question about two distance fields. It cannot tell you where a piece of tissue moved or how a brain developed. You can inspect the <a href="/assets/portfolio/model-morpher-capture.json">capture settings</a> and the <a href="https://github.com/wjason00/model-morpher">Model Morpher source</a> to see how the sequence was made.</p>
-    </section>`,
+    intro: 'I built Model Morpher to see what happens between two 3D shapes. Here I start with a mouse dentate gyrus and end with a whole mouse brain. Their vertices don’t line up, so what exactly am I blending?',
+    body: modelMorpherBody,
     rssGuid: 'https://wjason00.github.io/blog/morphing-brain-meshes/',
   },
 ];
