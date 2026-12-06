@@ -1,4 +1,4 @@
-export const modelMorpherBody = `
+export const modelMorpherBody = String.raw`
   <link rel="stylesheet" href="/assets/portfolio/morph-article.css">
   <div class="morph-article">
     <p class="morph-reading-time">About 10 minutes</p>
@@ -13,8 +13,8 @@ export const modelMorpherBody = `
 
     <section id="saved-surfaces">
       <h2>Follow the saved surfaces</h2>
-      <p>A triangle mesh gives you points and a list of faces connecting them. To interpolate its vertices directly, you would first have to decide which point in the dentate gyrus should travel to which point on the whole brain. The files give you no such mapping. Even if you resampled both meshes to give them the same vertex count, pairing points by their order in the file would make the result depend on an arbitrary numbering.</p>
-      <p>Model Morpher asks a different question. At a fixed point in space, how far away is each surface, and which side of it are we on? The answer is a number for each mesh. Once both meshes are represented in those terms, the numbers can be blended at the same locations. The viewer shows a geometric blend between independently centred and scaled shapes. Each frame supplies a fresh sample of vertices.</p>
+      <p>Model Morpher started as a small Python prototype for a neuroscience timeline. I wanted to load two meshes and scroll through the shapes in between. The awkward bit is deciding what to do with the vertices. Take a point on one of the curved arms of the dentate gyrus. Where should it end up on the whole brain? You could give both files the same number of vertices and pair them in order, but changing the order in one file would change the entire morph.</p>
+      <p>I use a grid instead. Pick a spot in the box around the two meshes. For each shape, ask how far the spot is from the surface and whether it’s inside or outside. That gives me two numbers I can actually compare. Do the same at every spot on the grid and you can look for the surface at any blend weight. The viewer below shows the saved output after I centred and scaled each shape independently. Each frame has a fresh sample of vertices.</p>
       <figure class="morph-story" data-morph-story>
         <div class="morph-story__stage">
           <div class="morph-story__plate">
@@ -33,15 +33,15 @@ export const modelMorpherBody = `
         <div class="morph-story__notes">
           <div class="morph-story__step" data-morph-step>
             <h3>The dentate gyrus</h3>
-            <p>At <var>t</var> = 0, the field comes entirely from the dentate gyrus. Notice the two curved arms. This endpoint is already a reconstruction from grid samples of the prepared mesh.</p>
+            <p>Look for the two curved arms at the start. The field here comes entirely from the dentate gyrus. Even this first frame went through the grid and back to a mesh.</p>
           </div>
           <div class="morph-story__step" data-morph-step>
             <h3>The intermediate shapes</h3>
-            <p>Near <var>t</var> = 0.5, both fields have nearly equal weight. Watch the changing silhouette. Every displayed frame has its own extracted mesh and its own vertex sample.</p>
+            <p>Near halfway, the two fields have almost equal weight. I’d look at the silhouette here. The points themselves come from a new mesh at every step.</p>
           </div>
           <div class="morph-story__step" data-morph-step>
             <h3>The whole mouse brain</h3>
-            <p>At <var>t</var> = 1, the field comes entirely from the whole brain. Both endpoints have been centred and scaled. Their apparent sizes here reflect that preparation.</p>
+            <p>At the end, the whole brain supplies the entire field. If the two endpoints look surprisingly similar in size, that comes from the centring and scaling.</p>
           </div>
         </div>
         <figcaption>The starting still and the point clouds come from the same saved sequence. Atlas inputs from the Allen Mouse CCF via BrainGlobe. <a href="/assets/model-morpher/dentate-to-brain.mp4">Watch the recording</a>.</figcaption>
@@ -50,63 +50,153 @@ export const modelMorpherBody = `
 
     <section id="signed-distance">
       <h2>Turn each mesh into a signed distance field</h2>
-      <p>Take one closed mesh with surface <var>S</var> and choose a point <var>x</var> in 3D. The ordinary distance to the surface is the shortest distance from <var>x</var> to any point on <var>S</var>. The closest point can lie in a triangle’s interior or on an edge. Measuring only to the vertices would make the answer depend on how densely the surface was triangulated.</p>
-      <p>Give the distance a negative sign inside the mesh and a positive sign outside. On the surface the distance is zero. This defines a <strong>signed distance field</strong>, one number for every point in space. For a sphere of radius <var>R</var> centred at <var>c</var>, the expression is <var>d</var>(<var>x</var>) = ‖<var>x</var> − <var>c</var>‖ − <var>R</var>. At the centre the value is −<var>R</var>. At a point twice the radius from the centre it is +<var>R</var>. The surface is the set of points whose field value is zero, also called the <strong>zero level set</strong>.</p>
-      <p>For a mesh, the nearest point calculation gives the magnitude. The sign also needs a well-defined interior. One way to classify a point is to cast a ray from it and count how many times the ray crosses a closed shell. An odd number of crossings puts the point inside, for an ordinary ray that avoids degeneracies. A hole can change the parity of the count. Mesh preparation and repair help, but a patch that closes a hole may itself change the surface being sampled.</p>
+      <p>I start with a closed mesh whose surface is <var>S</var>. Take a point <var>x</var> anywhere in the box. Find the closest point <var>y</var> on that surface and measure the distance between the two. The closest point might be in the middle of a triangle or on an edge. If I only checked vertices, a mesh with larger triangles could give me a different answer for the same surface.</p>
+      <math display="block">
+        <semantics>
+          <mrow><mi mathvariant="normal">dist</mi><mo>(</mo><mi>x</mi><mo>,</mo><mi>S</mi><mo>)</mo><mo>=</mo><munder><mo>min</mo><mrow><mi>y</mi><mo>∈</mo><mi>S</mi></mrow></munder><mo>‖</mo><mi>x</mi><mo>−</mo><mi>y</mi><mo>‖</mo></mrow>
+          <annotation encoding="application/x-tex">\operatorname{dist}(x,S)=\min_{y\in S}\lVert x-y\rVert</annotation>
+        </semantics>
+      </math>
+      <p>I also need to know which side of the surface I’m on. In this convention, inside is negative, outside is positive, and the surface itself is zero. That gives a <strong>signed distance field</strong>, which is one number for every point in space. A sphere is the easiest case. Measure the distance to its centre <var>c</var> and subtract its radius <var>R</var>.</p>
+      <math display="block">
+        <semantics>
+          <mrow><mi>d</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mo>‖</mo><mi>x</mi><mo>−</mo><mi>c</mi><mo>‖</mo><mo>−</mo><mi>R</mi></mrow>
+          <annotation encoding="application/x-tex">d(x)=\lVert x-c\rVert-R</annotation>
+        </semantics>
+      </math>
+      <p>You can check all three cases from the formula. At the centre you get minus the radius. One radius out you get zero, and two radii out you get plus the radius. The points where the field equals zero make up the surface. That set is usually called the <strong>zero level set</strong>.</p>
+      <p>Finding the sign is messier for a triangle mesh. One approach is to shoot a ray from the point and count how many times it crosses the shell. An odd count means the point started inside, as long as the ray avoids ambiguous intersections such as hitting a vertex. A hole can give you the wrong count, which is one reason to repair the input mesh first. A repair can also change the boundary you’re about to measure.</p>
       <h3>Put both fields on the same grid</h3>
-      <p>The implementation prepares the meshes, centres them and scales them to comparable sizes. It then puts a single padded box around the prepared inputs and samples both fields at the same coordinates. The analogous point in the two arrays is the same location in the box. No triangle or vertex index enters that pairing.</p>
-      <p>The recorded run used 128 samples on each axis, or 2,097,152 positions per field. The spacing along each axis is the length of that side of the box divided by 127, because 128 samples span 127 gaps. The box can have different lengths along different axes. This numerical grid is in the prepared geometry’s coordinates. The source atlas’s 25 µm spacing describes a different grid, before mesh preparation. Doubling the number of samples along all three axes takes eight times as many samples and still cannot recover detail that was lost upstream.</p>
+      <p>Once I’ve cleaned and scaled the meshes, I put one padded box around both. I use the same grid for each mesh, so entry 42 in one array is exactly the same spot as entry 42 in the other. The mesh files can use completely different vertices and triangles.</p>
+      <p>For this run I used 128 samples on each axis. Across the whole box that is a little over two million distance queries per mesh.</p>
+      <math display="block">
+        <semantics>
+          <mrow><msup><mn>128</mn><mn>3</mn></msup><mo>=</mo><mn>2,097,152</mn></mrow>
+          <annotation encoding="application/x-tex">128^3=2{,}097{,}152</annotation>
+        </semantics>
+      </math>
+      <p>There are 127 gaps between those 128 samples, so the spacing is the box length along that axis divided by 127. The box can have a different length in each direction. These are coordinates of the prepared meshes. The 25 µm figure belongs to the original atlas grid. If I double the number of samples in all three directions, I have eight times as many distances to compute. That can pick up more of the detail still present in the prepared mesh.</p>
     </section>
 
     <section id="field-blend">
       <h2>Blend fields at fixed positions</h2>
-      <p>Let <var>d</var><sub>A</sub>(<var>x</var>) and <var>d</var><sub>B</sub>(<var>x</var>) be the signed distances to the prepared meshes at location <var>x</var>. The weight <var>t</var> goes from 0 to 1 and changes the contribution of B.</p>
+      <p>This is the bit the slider actually controls. At a fixed location <var>x</var>, I already have a signed distance for mesh A and a signed distance for mesh B. The weight <var>t</var> goes from 0 to 1. The closer it gets to 1, the more I use the value from B.</p>
       <math display="block">
-        <mrow>
-          <msub><mi>f</mi><mi>t</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
-          <mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>)</mo><msub><mi>d</mi><mi>A</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo>
-          <mo>+</mo><mi>t</mi><msub><mi>d</mi><mi>B</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo>
-        </mrow>
+        <semantics>
+          <mrow>
+            <msub><mi>f</mi><mi>t</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+            <mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>)</mo><msub><mi>d</mi><mi>A</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+            <mo>+</mo><mi>t</mi><msub><mi>d</mi><mi>B</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo>
+          </mrow>
+          <annotation encoding="application/x-tex">f_t(x)=(1-t)d_A(x)+td_B(x)</annotation>
+        </semantics>
       </math>
-      <p>Follow one fixed point that sits two units inside A and two units outside B. Its value is −2 + 4<var>t</var>. At <var>t</var> = 0.25 it is −1 and the point is inside. At 0.5 the value is zero and the intermediate surface passes through it. At 0.75 it is +1 and the point is outside. The location never moved. We changed the weight and asked which side of the new surface that location falls on.</p>
-      <p>For a point that is <var>a</var> units inside A and <var>b</var> units outside B, the equation for crossing is −(1 − <var>t</var>)<var>a</var> + <var>t</var><var>b</var> = 0. Solving gives <var>t</var> = <var>a</var> / (<var>a</var> + <var>b</var>). A point that is one unit inside A and three units outside B crosses at 0.25. Different positions can cross at different weights. A point that is strictly inside both shapes remains negative at every weight, while one strictly outside both stays positive.</p>
-      <p>One case behaves exactly as intuition suggests. Take two spheres with the same centre and radii 1 and 3. Each field is distance to the centre minus its radius. Averaging the two fields subtracts 2, so the halfway surface is exactly a sphere of radius 2. The fields have the same gradient direction wherever the gradient is defined. For arbitrary shapes those directions can differ. Even where each input field changes at unit speed in its own steepest direction, averaging two different unit gradient vectors can give a vector shorter than one. The blend still defines a zero surface, but its value elsewhere need not be a distance to that surface.</p>
+      <p>Say the point is two units inside A and two units outside B. The calculation for that point turns into</p>
+      <math display="block">
+        <semantics>
+          <mtable displaystyle="true" columnalign="right left" columnspacing="0">
+            <mtr><mtd><msub><mi>f</mi><mi>t</mi></msub><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mo form="infix">=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>)</mo><mo>(</mo><mn>−2</mn><mo>)</mo><mo>+</mo><mn>2</mn><mi>t</mi></mtd></mtr>
+            <mtr><mtd></mtd><mtd><mo form="infix">=</mo><mn>−2</mn><mo>+</mo><mn>4</mn><mi>t</mi></mtd></mtr>
+          </mtable>
+          <annotation encoding="application/x-tex">\begin{aligned} f_t(x)&amp;=(1-t)(-2)+2t\\ &amp;=-2+4t\end{aligned}</annotation>
+        </semantics>
+      </math>
+      <p>A quarter of the way through, the value is −1 and the point is inside. Halfway through, the value is zero and the surface passes through it. Three quarters of the way through, the value is +1 and the point is outside. All three numbers are for the same location in the box. That’s what I find useful about thinking in fields. The boundary moves across the grid without me having to tell a vertex where to go.</p>
+      <p>The crossing won’t always happen halfway. Put the point <var>a</var> units inside A and <var>b</var> units outside B. The values at the two ends of the blend are then minus <var>a</var> and plus <var>b</var>. Set the weighted sum to zero and solve for <var>t</var>.</p>
+      <math display="block">
+        <semantics>
+          <mrow><mo form="prefix">−</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo>)</mo><mi>a</mi><mo>+</mo><mi>t</mi><mi>b</mi><mo>=</mo><mn>0</mn><mo>⟹</mo><mi>t</mi><mo>=</mo><mfrac><mi>a</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></mfrac></mrow>
+          <annotation encoding="application/x-tex">-(1-t)a+tb=0\quad\Longrightarrow\quad t=\frac{a}{a+b}</annotation>
+        </semantics>
+      </math>
+      <p>One unit inside A and three units outside B gives a crossing a quarter of the way through. Different parts of the shape can cross at different weights. If a point starts inside both shapes, both distances are negative, so the blend stays negative. The same logic keeps points that are outside both shapes positive.</p>
       <h3>Which quantity changes linearly?</h3>
-      <p>In the concentric example the radius is 1 + 2<var>t</var>, so it grows by equal amounts per frame. Volume goes as the cube of the radius. After dividing each volume by 4π/3, the starting, halfway and final volumes are 1, 8 and 27. The mean of the endpoint volumes on that scale is 14. Even in the simplest case, averaging the fields and averaging the enclosed volumes give different answers.</p>
-      <p>For a locally smooth boundary the same point can be made about speed. Along a straight line through the boundary, call its current coordinate <var>s</var>(<var>t</var>). It satisfies <var>f</var><sub>t</sub>(<var>s</var>(<var>t</var>)) = 0. Differentiating in <var>t</var> gives the crossing’s speed along that line as −(<var>d</var><sub>B</sub> − <var>d</var><sub>A</sub>) divided by the spatial slope of the blended field along the line, provided that slope is nonzero. The distances and slope are evaluated at the current crossing. Both can change as the crossing moves, so a constant change in weight can move different parts of the outline at different speeds.</p>
-      <p>In the saved sequence the weights are equally spaced, including 0 and 1. With 30 frames that gives 29 intervals, so the two central weights are 14/29 and 15/29. The exact weight 0.5 in the worked example falls between them. The frames are indexed by blend weight, which tells you how the fields were combined.</p>
+      <p>Try two spheres with the same centre and radii 1 and 3. When I blend their fields, the distance to the shared centre stays the same. Only the radius I subtract changes. The halfway sphere has radius 2, so that example does what you might expect. But look at the volume.</p>
+      <math display="block">
+        <semantics>
+          <mtable displaystyle="true" columnalign="right left" columnspacing="0">
+            <mtr><mtd><mi>R</mi><mo>(</mo><mi>t</mi><mo>)</mo></mtd><mtd><mo form="infix">=</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi></mtd></mtr>
+            <mtr><mtd><mi>V</mi><mo>(</mo><mi>t</mi><mo>)</mo></mtd><mtd><mo form="infix">=</mo><mfrac><mrow><mn>4</mn><mi>π</mi></mrow><mn>3</mn></mfrac><msup><mrow><mo>(</mo><mn>1</mn><mo>+</mo><mn>2</mn><mi>t</mi><mo>)</mo></mrow><mn>3</mn></msup></mtd></mtr>
+          </mtable>
+          <annotation encoding="application/x-tex">\begin{aligned}R(t)&amp;=1+2t\\V(t)&amp;=\frac{4\pi}{3}(1+2t)^3\end{aligned}</annotation>
+        </semantics>
+      </math>
+      <p>Divide out the common sphere factor and the volumes are 1, 8 and 27 at the start, middle and end. The average of the first and last volumes is 14. So even in this simple case, an equal blend of the fields gives you something different from an equal blend of the volumes.</p>
+      <p>The two sphere fields point in the same direction at every location where their gradients are defined. Other shapes can have gradients pointing in different directions. Averaging two unit vectors can make a shorter vector. The result can still have a perfectly good zero surface, but the field away from that surface doesn’t have to measure distance.</p>
+      <p>There’s a similar point about speed. Take a line through a smooth part of the boundary and call the blended field on that line <var>F</var>(<var>s</var>, <var>t</var>). The crossing sits at coordinate <var>s</var>(<var>t</var>), where the field is zero. Differentiating that zero condition gives the following, as long as the spatial slope is nonzero.</p>
+      <math display="block">
+        <semantics>
+          <mrow><mfrac><mrow><mi>d</mi><mi>s</mi></mrow><mrow><mi>d</mi><mi>t</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mfrac><mrow><mo>∂</mo><mi>F</mi><mo>/</mo><mo>∂</mo><mi>t</mi></mrow><mrow><mo>∂</mo><mi>F</mi><mo>/</mo><mo>∂</mo><mi>s</mi></mrow></mfrac></mrow>
+          <annotation encoding="application/x-tex">\frac{ds}{dt}=-\frac{\partial F/\partial t}{\partial F/\partial s}</annotation>
+        </semantics>
+      </math>
+      <p>On top is how fast the field changes when I turn the slider. That is the difference between the two input fields at the crossing. Underneath is how fast it changes as I move along the line. Both can change as the boundary moves. Equal steps of the slider can give very different amounts of movement on different parts of the same shape.</p>
+      <p>I saved 30 frames, including both endpoints. That leaves 29 equal intervals. Start counting at zero and the weight for frame <var>k</var> is</p>
+      <math display="block">
+        <semantics>
+          <mrow><msub><mi>t</mi><mi>k</mi></msub><mo>=</mo><mfrac><mi>k</mi><mn>29</mn></mfrac><mo>,</mo><mspace width="0.75em"></mspace><mi>k</mi><mo>=</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mo>…</mo><mo>,</mo><mn>29</mn></mrow>
+          <annotation encoding="application/x-tex">t_k=\frac{k}{29},\qquad k=0,1,\ldots,29</annotation>
+        </semantics>
+      </math>
+      <p>So the two central weights are 14/29 and 15/29. The exact halfway case I used in the maths sits between the two frames you can actually select.</p>
     </section>
 
     <section id="marching-cubes">
       <h2>Reconstruct a surface between samples</h2>
-      <p>The grid gives a table of values, and most entries are away from zero. To turn that table back into triangles, Marching Cubes uses cells with eight corner samples. If two adjacent corners have opposite signs, the method estimates where the field crosses zero along the edge joining them. A lookup table for the signs at the corners tells it how to join crossings into triangles in the cell.</p>
+      <p>At this point I have a grid of values and I still need a mesh. Almost none of those numbers will be exactly zero, so I have to find the surface in between. Marching Cubes looks at the eight corners of a cell. If two corners on an edge have opposite signs, it estimates where the field crosses zero along that edge. It uses the pattern of signs at the corners to work out which crossings to join into triangles.</p>
       <figure class="morph-diagram">
         <img src="/assets/portfolio/morph-article/edge-crossing.webp" width="960" height="540" loading="lazy" alt="A line runs from value minus one at the start of a grid edge to plus three at its end. It crosses zero at one quarter of the edge length.">
         <figcaption>Worked example along one grid edge. The line is the interpolation between the two solid sample points. The open marker is the estimated crossing.</figcaption>
       </figure>
-      <p>Suppose one end of an edge has a value of −1 and the other +3. At fraction <var>s</var> along that edge, the linear estimate is −1 + 4<var>s</var>. Setting that to zero gives <var>s</var> = 1/4. Earlier we varied <var>t</var> at one position to blend two fields. Here we fix <var>t</var> and vary <var>s</var> to estimate where the resulting surface cuts an edge. The two calculations use the same form of interpolation for different quantities.</p>
-      <p>This estimate is limited by what the samples can see. A narrow piece of a surface can fall between grid points so that the nearby corners all look outside. There is then no observed sign change for the algorithm to follow. A finer grid can help reveal features that were present in the field, at the cost of more distance queries and memory. After extraction, Model Morpher cleans and smooths the triangles. The surface can change during input preparation, sampling, reconstruction and final mesh processing.</p>
+      <p>Take the edge in the figure. The first end gives −1 and the other gives +3. Let <var>s</var> be the fraction of the way from the first to the second. The estimated value on the edge is</p>
+      <math display="block">
+        <semantics>
+          <mtable displaystyle="true" columnalign="right left" columnspacing="0">
+            <mtr><mtd><mi>g</mi><mo>(</mo><mi>s</mi><mo>)</mo></mtd><mtd><mo form="infix">=</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>s</mi><mo>)</mo><mo>(</mo><mn>−1</mn><mo>)</mo><mo>+</mo><mn>3</mn><mi>s</mi></mtd></mtr>
+            <mtr><mtd></mtd><mtd><mo form="infix">=</mo><mn>−1</mn><mo>+</mo><mn>4</mn><mi>s</mi></mtd></mtr>
+          </mtable>
+          <annotation encoding="application/x-tex">\begin{aligned}g(s)&amp;=(1-s)(-1)+3s\\&amp;=-1+4s\end{aligned}</annotation>
+        </semantics>
+      </math>
+      <math display="block">
+        <semantics>
+          <mrow><mi>g</mi><mo>(</mo><mi>s</mi><mo>)</mo><mo>=</mo><mn>0</mn><mo>⟹</mo><mi>s</mi><mo>=</mo><mfrac><mn>1</mn><mn>4</mn></mfrac></mrow>
+          <annotation encoding="application/x-tex">g(s)=0\quad\Longrightarrow\quad s=\frac14</annotation>
+        </semantics>
+      </math>
+      <p>So the zero is a quarter of the way along the edge. There are two blends here and it’s easy to mix them up. Turning the slider changes <var>t</var> at a fixed point in space. Finding the triangle changes <var>s</var> along an edge with <var>t</var> fixed. Same calculation, different thing moving.</p>
+      <p>The calculation can only use what I sampled. A thin piece of the shape can sit between grid points with all nearby corners outside it. With no sign change in the samples, there’s nothing for Marching Cubes to follow. A finer grid can help, at the cost of more queries and memory. Then I clean and smooth the triangles, which can change a thin feature again. If a branch disappears, I’d check those stages before assuming it was the blend itself.</p>
       <h3>Why the endpoint is a reconstruction too</h3>
-      <p>At <var>t</var> = 0 the formula returns the field for A exactly. The continuous field has its zero set on the surface from which it was measured. In the code, the sampled values are rescaled by a positive factor before extraction. That preserves their signs, and the factor cancels in the linear formula for the edge crossing. What limits the endpoint is the finite grid and the steps that come before and after it. In particular, the reconstructed mesh can use entirely different triangles from those in the input file. It is a useful picture of the prepared shape at the chosen resolution.</p>
+      <p>At the start of the slider the blend gives me A’s field. The continuous version of that field is zero on the prepared input surface. In the code I multiply the sampled values by a positive factor before extraction. The sign stays the same and the factor cancels when I solve for the position of a zero crossing. Even at this endpoint, the shape has still been through sampling, triangle extraction and cleanup. I can recognise the same outline even though the triangles are different from the ones in the file.</p>
       <p><a href="https://github.com/byjasonwang/model-morpher/blob/f14ee067ae183318c033a88ad313b0e36b03d445/morphing/framer.py">See the capture’s interpolation code</a> · <a href="https://academy.cba.mit.edu/classes/scanning_printing/MarchingCubes.pdf">Read the original Marching Cubes paper (PDF)</a>.</p>
     </section>
 
     <section id="missing-midpoint">
       <h2>Two spheres can have no halfway surface</h2>
-      <p>Imagine using this field blend to move a sphere from left to right. Place two radius-one spheres four units apart, with centres at −2 and +2 along one axis. If you interpolate the centre, the halfway result is another radius-one sphere, centred at zero. Now try averaging the two signed distance fields at fixed positions, as Model Morpher does.</p>
+      <p>Here’s the example I’d use to check what this method actually promises. Take a sphere of radius 1 on the left and an identical sphere on the right, with their centres four units apart. If I move the centre from left to right, there’s an obvious halfway result. It’s the same sphere in the middle. What happens if I average the two fields instead?</p>
       <figure class="morph-diagram">
         <img src="/assets/portfolio/morph-article/disjoint-spheres.webp" width="960" height="660" loading="lazy" alt="An axial slice shows unit spheres centred at minus two and plus two. The averaged signed distance along the axis is at least plus one everywhere, so the curve never touches the zero line.">
         <figcaption>Analytic example in arbitrary units. The circles are axial slices through the two input spheres. The lower plot evaluates their equal-weight blend along the line through their centres.</figcaption>
       </figure>
-      <p>For any point <var>x</var>, let <var>r</var><sub>A</sub> and <var>r</var><sub>B</sub> be its distances from the two centres. The average of the signed distance fields is (<var>r</var><sub>A</sub> + <var>r</var><sub>B</sub>)/2 − 1. By the triangle inequality, going from the first centre to <var>x</var> and then to the second centre takes at least four units. So the average field is at least 4/2 − 1 = 1 everywhere in 3D, including away from the slice shown above. It has no zero anywhere, even with an infinitely fine grid.</p>
-      <p>This example is about the interpolation rule itself. Finer sampling can reveal a sign change that the grid missed. Here there is no sign change to reveal. Centring the inputs independently would remove this particular difference in position, so the example describes the mathematical operator and is separate from the recorded atlas run. The same reasoning explains why the method gives no general guarantee that the number of connected pieces or holes survives a blend.</p>
+      <p>Pick any point <var>x</var>. Call its distances from the two centres <var>r</var><sub>A</sub> and <var>r</var><sub>B</sub>. Going from one centre via <var>x</var> to the other centre takes at least four units, by the triangle inequality. Each sphere’s signed distance is its centre distance minus 1. Put those facts together and the halfway field is</p>
+      <math display="block">
+        <semantics>
+          <mtable displaystyle="true" columnalign="right left" columnspacing="0">
+            <mtr><mtd><msub><mi>f</mi><mrow><mn>1</mn><mo lspace="0em" rspace="0em">/</mo><mn>2</mn></mrow></msub><mo>(</mo><mi>x</mi><mo>)</mo></mtd><mtd><mo form="infix">=</mo><mfrac><mrow><msub><mi>r</mi><mi>A</mi></msub><mo>+</mo><msub><mi>r</mi><mi>B</mi></msub></mrow><mn>2</mn></mfrac><mo>−</mo><mn>1</mn></mtd></mtr>
+            <mtr><mtd></mtd><mtd><mo form="infix">≥</mo><mfrac><mn>4</mn><mn>2</mn></mfrac><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mtd></mtr>
+          </mtable>
+          <annotation encoding="application/x-tex">\begin{aligned}f_{1/2}(x)&amp;=\frac{r_A+r_B}{2}-1\\&amp;\geq\frac42-1=1\end{aligned}</annotation>
+        </semantics>
+      </math>
+      <p>That applies everywhere in 3D, including points away from the line in the figure. The field never gets to zero. I could make the grid as fine as I like and there would still be no halfway surface to extract.</p>
+      <p>I’ve kept the two spheres apart on purpose. Centring the inputs independently, as I did for the atlas recording, would remove that particular difference. The point of the example is that the blend itself can change which pieces and holes survive. Resampling would help if I’d just missed a sign change. Here the sign change never existed.</p>
     </section>
 
     <section id="reading-the-recording">
       <h2>What to look for in the recording</h2>
-      <p>The saved atlas sequence is useful for seeing what the method does when the endpoints differ substantially. Use the slider to compare a frame near the middle with both endpoints. Look at the outline first, then rotate the cloud to see which gaps in the view came from looking at a 3D surface from one angle. The camera starts from the same view and scale for every frame. Each cloud shows 2,048 vertex samples from its own mesh, so point density reflects the display sampling as well as the surface. A dot in one frame has no assigned partner in the next.</p>
-      <p>If you wanted to test whether a narrow branch is robust, the first comparison would keep the inputs, alignment and blend weight fixed and change only the grid spacing. You could compare the reconstructed surface to a finer reference and count connected components before and after smoothing. That would tell you about numerical sensitivity. To measure growth or locate corresponding tissue, you would need anatomical evidence and a way to align or track it across observations.</p>
-      <p>The recording shows intermediate geometry between two independently centred and scaled atlas shapes. Its sequence records which input field has more weight at each step. The <a href="/assets/portfolio/model-morpher-capture.json">capture settings</a> and <a href="/assets/model-morpher/morph-cloud-source.json">point-cloud source record</a> give the sampling details. <a href="https://github.com/wjason00/model-morpher">Explore the Model Morpher repository</a>.</p>
+      <p>Pick a frame near the middle and compare the outline with the two ends. Then rotate it. A gap you can see from the front might look different from the side. The initial camera and scale are shared across all the frames. I’m showing 2,048 sampled vertices per mesh, so how tightly the dots bunch up depends partly on which vertices were sampled. There’s no dot you can follow from the first cloud to the last.</p>
+      <p>If I wanted to see whether a thin branch was really stable under this method, I’d keep the inputs, alignment and blend weight fixed and change the grid spacing. Then I’d check the surface against a finer reference and count the connected pieces before and after smoothing. That would tell me how sensitive the output is to those choices. Following the same tissue through development would require anatomical data and a way to match it across observations.</p>
+      <p>What I have here is a geometric transition I can inspect frame by frame. The <a href="/assets/portfolio/model-morpher-capture.json">capture settings</a> and <a href="/assets/model-morpher/morph-cloud-source.json">point-cloud source record</a> show what went into it. The <a href="https://github.com/byjasonwang/model-morpher">Model Morpher repository</a> has the full pipeline.</p>
     </section>
   </div>
   <script type="module" src="/assets/portfolio/morph-article.js"></script>

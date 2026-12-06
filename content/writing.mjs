@@ -32,7 +32,7 @@ export const posts = [
     date: '2026-12-04',
     title: 'How do you morph two brain meshes with no matching vertices?',
     description: 'How Jason Wang’s Model Morpher builds intermediate surfaces from two distance fields, and why a smooth transition can be misleading.',
-    intro: 'One end of the recording is a mouse dentate gyrus. The other is a whole mouse brain. A vertex on the first mesh has no obvious partner on the second. Model Morpher gets around that problem by working on a grid.',
+    intro: 'I built Model Morpher to see what happens between two 3D shapes. Here I start with a mouse dentate gyrus and end with a whole mouse brain. Their vertices don’t line up, so what exactly am I blending?',
     body: modelMorpherBody,
     rssGuid: 'https://wjason00.github.io/blog/morphing-brain-meshes/',
   },
