@@ -1,11 +1,14 @@
 // Journey: an optional layer over the published homepage.
 // Each project opens as a full-screen stage driven by scrolling through its real
-// artefact. Without JavaScript, with reduced motion, or if a library fails to load,
-// this file does nothing and the published page stands unchanged.
+// artefact. Without JavaScript, with reduced motion, on a phone-sized screen, or if a library
+// fails to load, this file does nothing and the published page stands unchanged.
 import { positions } from '../brain-surface-data.js';
 
 const root = document.querySelector('.portal');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+// Phones, including landscape, read the page as an ordinary scroll: pinned stages that scrub a film
+// turn a flick into minutes of swiping. Checked once at load, so rotating never reloads the page.
+const phone = matchMedia('(max-width: 800px), (max-height: 500px)').matches;
 const finePointer = matchMedia('(pointer: fine)').matches;
 const here = new URL('./', import.meta.url).href;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -513,7 +516,8 @@ async function boot() {
   document.documentElement.dataset.journey = 'ready';
 }
 
-if (root && !reduce.matches) boot().catch(error => {
+if (root && phone) document.documentElement.dataset.journey = 'flow';
+else if (root && !reduce.matches) boot().catch(error => {
   document.documentElement.classList.remove('has-journey');
   document.documentElement.dataset.journey = 'failed';
   console.warn('Journey layer did not start; the published page remains.', error);

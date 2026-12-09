@@ -64,7 +64,8 @@ async function withBrowserPage(playwright, baseURL, viewport, args, check) {
   }
 }
 
-for (const viewport of [{ width: 1280, height: 900 }, { width: 360, height: 800 }]) {
+// Phones have no opening dive, so the narrowest screen that runs it stands in for them here.
+for (const viewport of [{ width: 1280, height: 900 }, { width: 1024, height: 700 }]) {
   test.describe(`opening without WebGL at ${viewport.width}px`, () => {
     // A real browser capability failure, rather than replacing the application's canvas methods.
     test('the brain stays visible, moves with scrolling and reveals all five projects', async ({ playwright, baseURL }, testInfo) => {

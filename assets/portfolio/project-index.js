@@ -3,12 +3,16 @@
 // (portal.js binds its own click listeners to them). This adds, beside the list, one large preview
 // built from the same images and one-line purpose text, plus a separate "View" button per row so a
 // touch can select a project without navigating. Hover and keyboard focus on an anchor preview it
-// too. Without JavaScript the original index is all that renders.
+// too. Without JavaScript, and on phone-sized screens, the original index is all that renders:
+// there each row is already one tap target with its own picture, so a preview pane and a second
+// button per row only repeat it.
 
 const root = document.getElementById('projects');
 const list = root && root.querySelector('.portal-index');
 
-if (list && !list.closest('.exhibit-index')) init(list);
+const phone = matchMedia('(max-width: 800px), (max-height: 500px)').matches;
+
+if (list && !phone && !list.closest('.exhibit-index')) init(list);
 
 function init(list) {
   const rows = Array.from(list.children).map(li => {
