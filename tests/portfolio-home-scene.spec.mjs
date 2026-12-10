@@ -112,6 +112,37 @@ test('legacy scientific links still open their preserved accounts', async ({ pag
 test.describe('narrow touch access', () => {
   test.use({ viewport: { width: 320, height: 844 }, isMobile: true, hasTouch: true });
 
+  test('the mobile atlas composites over both themes', async ({ page }, testInfo) => {
+    await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+    await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, options) {
+        // Reproduce the opaque backing layer reported on Android Chromium.
+        if (this.id === 'portfolio-scene' && type === '2d' && options?.desynchronized) {
+          return getContext.call(this, type, { ...options, alpha: false, desynchronized: false });
+        }
+        return getContext.apply(this, arguments);
+      };
+    });
+    const canvas = await readySurface(page);
+    const cornerAlpha = () => canvas.evaluate(element =>
+      element.getContext('2d').getImageData(0, 0, 1, 1).data[3]);
+
+    expect(await cornerAlpha()).toBe(0);
+    if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
+      await page.screenshot({ path: testInfo.outputPath('mobile-atlas-light.png') });
+    }
+
+    const before = (await state(canvas)).renders;
+    await page.getByRole('button', { name: 'Switch colour theme' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect.poll(async () => (await state(canvas)).renders).toBeGreaterThan(before);
+    expect(await cornerAlpha()).toBe(0);
+    if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
+      await page.screenshot({ path: testInfo.outputPath('mobile-atlas-dark.png') });
+    }
+  });
+
   test('horizontal touch rotates while a vertical swipe can scroll the page', async ({ page, context }) => {
     const canvas = await readySurface(page);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);

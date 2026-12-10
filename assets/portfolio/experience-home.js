@@ -198,7 +198,7 @@ if (window.ResizeObserver && index) new ResizeObserver(scheduleClearance).observ
 async function startScene() {
   if (!canvas) return;
   try {
-    const { mountScene } = await import('./brain-scene.js?v=20261111-hero');
+    const { mountScene } = await import('./brain-scene.js?v=20261210-atlas');
     scene = mountScene(canvas, {
       onReady({ pointCount }) {
         root.dataset.scene = 'ready';
