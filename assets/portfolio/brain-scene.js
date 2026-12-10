@@ -340,7 +340,8 @@ export function mountScene(canvas, options = {}) {
 
   controller.ready = Promise.resolve().then(async () => {
     if (!canvas?.getContext) throw new Error('A canvas element is required for the surface scene.');
-    ctx = canvas.getContext('2d', { alpha: true, desynchronized: true });
+    // Android Chromium can render a black layer behind a desynchronized transparent canvas.
+    ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) throw new Error('Canvas rendering is unavailable; the static surface remains available.');
     const data = options.positions ? { positions: options.positions, metadata: options.metadata ?? {} }
       : await import('./brain-surface-data.js');
