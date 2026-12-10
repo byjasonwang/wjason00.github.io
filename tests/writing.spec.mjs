@@ -1,10 +1,12 @@
 import { expect, test } from '@playwright/test';
 
 const mentorship = ['research/naacl-mentorship/', 'NAACL 2027 Student Research Workshop mentorship'];
+const anthropicLondon = ['blog/anthropic-in-london-ai-and-science/', 'Notes from Anthropic in London: AI and Science'];
 const modelMorpher = ['blog/morphing-brain-meshes/', 'How do you morph two brain meshes with no matching vertices?'];
 const pages = [
   mentorship,
   ['blog/', 'Research blog'],
+  anthropicLondon,
   modelMorpher,
 ];
 
