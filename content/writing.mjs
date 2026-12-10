@@ -13,17 +13,6 @@ export const research = [
       <p><a href="https://2027.naacl.org/calls/srw/">Read about the NAACL workshop and its mentorship programme</a>.</p>
     </section>`,
   },
-  {
-    slug: 'oxford-dbs-tractography',
-    title: 'Oxford collaboration on deep brain stimulation in Parkinson’s disease',
-    description: 'Jason Wang contributes to a systematic review with Oxford collaborators on white-matter pathways and outcomes after deep brain stimulation for Parkinson’s disease.',
-    intro: 'I’m a neuroscience student at University College London. With collaborators at Oxford, I contribute to a systematic review of deep brain stimulation (DBS) for Parkinson’s disease. The manuscript is in preparation.',
-    body: `<section>
-      <h2>Which pathways are linked to clinical outcomes?</h2>
-      <p>Tractography uses MRI to estimate the paths of white-matter fibres. Studies of DBS use these maps to ask which pathways run near a stimulation site and how their location relates to changes in symptoms, including tremor.</p>
-      <p>Our review compares how the published studies define their patient groups, identify pathways and measure motor and non-motor outcomes. The collaboration includes clinical input from UCLH.</p>
-    </section>`,
-  },
 ];
 
 export const posts = [

@@ -1,10 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+const mentorship = ['research/naacl-mentorship/', 'NAACL 2027 Student Research Workshop mentorship'];
+const modelMorpher = ['blog/morphing-brain-meshes/', 'How do you morph two brain meshes with no matching vertices?'];
 const pages = [
-  ['research/naacl-mentorship/', 'NAACL 2027 Student Research Workshop mentorship'],
-  ['research/oxford-dbs-tractography/', 'Oxford collaboration on deep brain stimulation in Parkinson’s disease'],
+  mentorship,
   ['blog/', 'Research blog'],
-  ['blog/morphing-brain-meshes/', 'How do you morph two brain meshes with no matching vertices?'],
+  modelMorpher,
 ];
 
 test.describe('published writing', () => {
@@ -24,20 +25,30 @@ test.describe('published writing', () => {
     test('follow the research and blog links at ' + width, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('/work.html#supervised-title');
-      const role = page.getByRole('link', { name: 'DBS tractography review' });
-      await expect(role).toHaveAttribute('href', './research/oxford-dbs-tractography/');
+      const role = page.getByRole('link', { name: mentorship[1] });
+      await expect(role).toHaveAttribute('href', './' + mentorship[0]);
       await page.locator('#supervised-work').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('work-' + width + '.png') });
       await role.press('Enter');
-      await expect(page).toHaveURL(/\/research\/oxford-dbs-tractography\/$/);
+      await expect(page).toHaveURL('/' + mentorship[0]);
       await page.goto('/#about');
       await page.locator('.about__body').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('home-' + width + '.png') });
-      await page.getByRole('link', { name: /NAACL 2027/ }).press('Enter');
-      await expect(page).toHaveURL(/\/research\/naacl-mentorship\/$/);
+      await page.getByRole('link', { name: mentorship[1] }).press('Enter');
+      await expect(page).toHaveURL('/' + mentorship[0]);
       await page.getByRole('link', { name: 'Research blog', exact: true }).press('Enter');
-      await page.getByRole('link', { name: pages[3][1] }).press('Enter');
-      await expect(page.getByRole('heading', { level: 1 })).toHaveText(pages[3][1]);
+      await page.getByRole('link', { name: modelMorpher[1] }).press('Enter');
+      await expect(page.getByRole('heading', { level: 1 })).toHaveText(modelMorpher[1]);
     });
   }
+
+  test('the withdrawn review is absent from the site and sitemap', async ({ request }) => {
+    const slug = 'oxford-dbs-tractography';
+    expect((await request.get('/research/' + slug + '/')).status()).toBe(404);
+    for (const path of ['/', '/work.html', '/sitemap.xml']) {
+      const response = await request.get(path);
+      expect(response.ok()).toBe(true);
+      expect(await response.text()).not.toMatch(/oxford-dbs-tractography|deep brain stimulation|DBS tractography/i);
+    }
+  });
 });
