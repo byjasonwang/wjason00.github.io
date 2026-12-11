@@ -21,7 +21,7 @@ export const posts = [
     slug: 'anthropic-in-london-ai-and-science',
     date: '2026-12-10',
     title: 'Notes from Anthropic in London: AI and Science',
-    description: 'What stood out from Anthropic’s AI and Science event in London on 8 December 2026: population health studies, lab automation and evaluating models when patient data is sparse.',
+    description: 'What stood out from Anthropic’s AI and Science event in London on 8 December 2026: Our Future Health and public trust, drug discovery bottlenecks, lab automation and evaluating models when patient data is sparse.',
     intro: 'On Tuesday 8 December, I went to Anthropic’s AI and Science event in London. Sitting in a room of about a hundred senior leaders across UK science and business felt like seeing how labs are starting to use AI up close.',
     body: anthropicLondonBody,
   },
