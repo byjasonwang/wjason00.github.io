@@ -1,0 +1,14 @@
+<figure class="experiment pattern-study" aria-label="Sample with replacement from three patterns">
+<div class="topline"><span>Pattern index</span><span>Illustration</span></div>
+<div class="patterns">
+<div>{{pattern:a}}<span>Circle</span><b>—</b></div>
+<div>{{pattern:b}}<span>Triangle</span><b>—</b></div>
+<div>{{pattern:c}}<span>Square</span><b>—</b></div>
+</div>
+<div class="resample"><span>Draw</span><b id="draw-text">Square, circle, square</b></div>
+<div class="outcome" role="status"><b>Missing</b><span>The default index is gone. Resampling can fail without it.</span></div>
+<div class="ends" role="group" aria-label="How to handle the pattern index" hidden>
+<button type="button" data-pattern="missing" aria-pressed="true">Before</button><button type="button" data-pattern="default" aria-pressed="false">My fix</button><button type="button" data-pattern="custom" aria-pressed="false">Custom IDs</button>
+</div>
+<p class="note">The same symbol can be drawn more than once.</p>
+<div id="draws" hidden><button type="button" id="redraw">{{icon:exchange}} Draw another sample</button><button type="button" id="first-draw" hidden>Reset</button></div></figure>

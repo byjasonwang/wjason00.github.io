@@ -1,11 +1,14 @@
 import { expect, test } from '@playwright/test';
 
-const mentorship = ['research/naacl-mentorship/', 'NAACL 2027 Student Research Workshop mentorship'];
-const anthropicLondon = ['blog/anthropic-in-london-ai-and-science/', 'Notes from Anthropic in London: AI and Science'];
-const modelMorpher = ['blog/morphing-brain-meshes/', 'How do you morph two brain meshes with no matching vertices?'];
+const workshop = 'NAACL 2027 Student Research Workshop mentorship';
+const mentorship = ['research/naacl-mentorship/', 'How do you judge an answer?'];
+const anthropicLondon = ['blog/anthropic-in-london-ai-and-science/', 'Notes from Anthropic in London'];
+const modelMorpher = ['blog/morphing-brain-meshes/', 'Morphing two brain meshes'];
 const pages = [
   mentorship,
-  ['blog/', 'Research blog'],
+  ['blog/', 'Writing'],
+  ['writing/what-colour-is-day/', 'What colour is day?'],
+  ['writing/how-the-atlas-works/', 'How the atlas works'],
   anthropicLondon,
   modelMorpher,
 ];
@@ -27,19 +30,20 @@ test.describe('published writing', () => {
     test('follow the research and blog links at ' + width, async ({ page }, testInfo) => {
       await page.setViewportSize({ width, height: 800 });
       await page.goto('/work.html#supervised-title');
-      const role = page.getByRole('link', { name: mentorship[1] });
+      const role = page.getByRole('link', { name: workshop });
       await expect(role).toHaveAttribute('href', './' + mentorship[0]);
       await page.locator('#supervised-work').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('work-' + width + '.png') });
       await role.press('Enter');
       await expect(page).toHaveURL('/' + mentorship[0]);
       await page.goto('/#about');
-      await page.locator('.about__body').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
+      await page.locator('#about').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('home-' + width + '.png') });
-      await page.getByRole('link', { name: mentorship[1] }).press('Enter');
+      await page.locator('#about a[href="/about/"]').press('Enter');
+      await page.locator('main a[href="/research/naacl-mentorship/"]').press('Enter');
       await expect(page).toHaveURL('/' + mentorship[0]);
-      await page.getByRole('link', { name: 'Research blog', exact: true }).press('Enter');
-      await page.getByRole('link', { name: modelMorpher[1] }).press('Enter');
+      await page.getByRole('link', { name: 'Writing', exact: true }).press('Enter');
+      await page.locator('a.volume[href="/blog/morphing-brain-meshes/"]').press('Enter');
       await expect(page.getByRole('heading', { level: 1 })).toHaveText(modelMorpher[1]);
     });
   }

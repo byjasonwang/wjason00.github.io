@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB" data-air="paper" data-light="day" data-leaf="{{slug}}" data-section="{{section}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{{policy}}
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f3e7">
+<meta name="description" content="{{summary}}">
+<title>{{title}}</title>
+{{discovery}}
+<script src="/assets/reading/start.js"></script>
+<link rel="stylesheet" href="/assets/reading/site.css">
+</head>
+<body>
+<a class="skip" href="#main" tabindex="0">Skip to content</a>
+<header class="site-head" id="page-start">
+<div class="mast page">
+<a class="signature" href="#home" aria-label="Jason Wang · Home">{{mark}}<span class="inner-name">Jason Wang</span></a>
+<nav aria-label="Main">
+<a href="#work" data-section-link="work">Work</a><a href="#writing" data-section-link="writing">Writing</a><a href="#about" data-section-link="about">About</a><a class="email" href="{{url:email}}">Email {{icon:out}}</a>
+</nav>
+<div class="lighting" role="group" aria-label="Appearance" hidden>
+<button type="button" class="appearance" id="air"><span class="to-sky">{{icon:horizon}}Sky</span><span class="to-paper">{{icon:paper}}Paper</span></button>
+<button type="button" class="appearance" id="light"><span class="to-night">{{icon:moon}}Night</span><span class="to-day">{{icon:sun}}Day</span></button>
+</div>
+<div class="sr" role="status" id="light-status"></div>
+</div>
+</header>
+<main id="main" tabindex="-1">{{leaves}}</main>
+<footer class="site-foot" id="contact">
+<div class="page">
+<div class="foot-line"><a class="mail" href="{{url:email}}">jason.wang.25@ucl.ac.uk {{icon:out}}</a>
+<a class="up" href="#page-start">Top {{icon:up}}</a></div>
+<div class="last-line">
+<a href="#home">Jason Wang</a>
+<a href="#sources">Sources &amp; credits</a>
+<button id="device" type="button" hidden>Use device setting</button>
+</div>
+</div>
+</footer>
+{{dialogs}}
+{{scripts}}
+</body>
+</html>

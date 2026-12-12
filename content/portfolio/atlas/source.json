@@ -1,0 +1,23 @@
+{
+  "source": "demos/morphbrain/atlas/week-36.glb",
+  "sha256": "050b2b27215786bc8260cc95ba5c9551a4be70490cc5852958aca239dde6a531",
+  "doi": "10.12751/g-node.qj5hs7",
+  "license": "CC0-1.0",
+  "week": 36,
+  "surface": "white-matter",
+  "population": "population-average",
+  "opening": [
+    31,
+    9,
+    63
+  ],
+  "count": 64984,
+  "faceCount": 129960,
+  "geometrySha256": "52a0549f33c1c2315dd51b7c867bf4de8488f2e9d759510f1083c0ca0e11f49d",
+  "rendererSha256": "38d7ac5170f0714f001db083ca5b2edacfef0852135a1b2b803a916ab4a78f7e",
+  "dataset": "Developing Human Connectome Project fetal surface atlas",
+  "sourceURL": "/demos/morphbrain/atlas/week-36.glb",
+  "encoding": "Three centred, rotated, quantised coordinates and padding as Int16 per vertex, followed by three Uint16 indices per triangle. Little-endian. The hash covers uncompressed geometry.",
+  "orientation": "The display pose is illustrative. Depth is measured from the near side in the current view.",
+  "wholeMesh": true
+}

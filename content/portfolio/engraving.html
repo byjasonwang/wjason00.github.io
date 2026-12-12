@@ -1,0 +1,36 @@
+<div class="page way"><a href="#writing" class="previous">{{icon:left}} Writing</a><span>Making this site</span></div>
+<header class="page atelier">
+<div><span class="lab">The cover illustration</span><h1 class="display">How the <i>atlas works</i></h1>
+<p class="standfirst">I wanted the brain on the front page to look like an engraving you could pick up and turn. The lines are drawn on a surface made of 129,960 triangles.</p>
+<a class="text-link" href="#ink-method">From mesh to ink {{icon:down}}</a></div>
+<figure id="sections">
+<div id="press-bed" data-display="stack">
+<svg viewBox="0 0 700 498" class="stack" role="img" aria-label="Nine parallel sections through the atlas. The central section is highlighted.">
+<g fill-rule="evenodd">{{panels}}</g>
+</svg>
+<canvas id="impression" hidden role="img" aria-label="Cutaway of the engraved surface with a hatched section"></canvas>
+</div>
+<div class="press-controls mesh-controls" hidden>
+<div class="mesh-readout"><label for="part">Depth from the front</label><output for="part">50%</output></div>
+<input type="range" id="part" min="10" max="90" step="10" value="50">
+<div class="mesh-places" role="group" aria-label="How to show the section">
+<button type="button" data-proof="stack" aria-pressed="true">Stack</button>
+<button type="button" data-proof="single" aria-pressed="false">One section</button>
+<button type="button" data-proof="cut" aria-pressed="false" hidden>Cutaway</button>
+</div></div>
+<figcaption class="print-note" id="print-explainer">Nine parallel cuts through the same surface, spread apart. The nearest section is on the left.</figcaption>
+</figure>
+</header>
+<section class="page spread" id="ink-method"><header><h2>From mesh <i>to ink</i></h2></header>
+<div class="prose"><p>I started with the white-matter surface from the week-36 dHCP atlas. It’s a population average. There are 64,984 points, each with three coordinates, and a list of which triples form triangles.</p>
+<p>When you turn the cover, the renderer rotates those points. Many triangles can land on the same pixel. For each pixel I keep the depth of the nearest triangle, so the fold at the front hides the one behind it.</p>
+<p>The lines get their direction from coordinates on the model. That keeps the hatching attached as the surface turns. Comparing each pixel’s depth with its neighbours tells me where to darken a groove, add a second set of strokes or leave the paper showing.</p>
+<a class="text-link" href="#home">Turn the engraving {{icon:right}}</a></div></section>
+<section class="page spread">
+<header><h2>Where does the <i>plane cut?</i></h2></header>
+<div class="prose"><p>Imagine a sheet of glass sliding away from you through the mesh. Most triangles sit entirely on one side. Where the glass crosses a triangle it leaves a short line. Joining lines at shared edges gives the loops in the drawing above.</p>
+<p>The cutaway uses a second method. At each pixel the renderer counts how many surfaces a ray crosses on its way to the glass. Starting outside a closed shape, an odd count puts the glass inside. I hatch those pixels in colour.</p>
+<p>The two methods describe the same cut. The percentage is a fraction of the depth in this view. The colour marks the intersection alone and carries no activity or tissue measurements.</p>
+<div class="links"><a href="#sections">Compare sections {{icon:up}}</a><a href="{{url:atlas}}">Source atlas {{icon:out}}</a><a href="#sources">Credits {{icon:right}}</a></div></div>
+</section>
+{{next:morpher}}

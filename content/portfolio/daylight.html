@@ -1,0 +1,57 @@
+<div class="page way"><a class="previous" href="#writing">{{icon:left}} Writing</a><span>Interactive essay</span></div>
+<div class="page light-spread">
+<header class="light-intro">
+<div class="lab">An experiment in two colours</div>
+<h1 id="day-title">What colour <i>is day?</i></h1>
+<p>A red sun means day. A blue star means night. Two models trained on this pair get both answers right.</p>
+<p>Did they learn the same rule?</p>
+</header>
+<figure class="sun-print" aria-label="Predictions for each symbol">
+<div class="marks">
+<div class="day-sun">{{solar}}<span>Red sun</span></div>
+<div class="day-star">{{stellar}}<span>Blue star</span></div>
+</div>
+<div class="forecast"><b>Model A</b><span>Day</span><span>Night</span></div>
+<div class="forecast"><b>Model B</b><span>Day</span><span>Night</span></div>
+<figcaption class="test-actions" hidden>
+<button type="button" id="swap">{{icon:exchange}} <span>Swap the colours</span></button>
+<button type="button" id="again" hidden>Start again</button>
+</figcaption>
+</figure>
+<div class="light-result" aria-live="polite" aria-atomic="true">
+<p id="lesson">What if the sun were blue?</p>
+<p id="finding">Keep each shape in place and change the ink. Which answer do you expect to change?</p>
+</div>
+</div>
+<div class="page add-example" id="add" hidden>
+<div><span class="lab">One more example</span><h3>Label the <i>blue sun.</i></h3></div>
+<div><p>Choose a label to train both models again. What will they predict for the red star, which is still missing from their training data?</p>
+<div class="teach" role="group" aria-label="Include one blue sun in the training data">
+<button type="button" data-label="1" aria-pressed="false">Day</button>
+<button type="button" data-label="-1" aria-pressed="false">Night</button>
+<button type="button" data-label="0" aria-pressed="true">Leave it out</button>
+</div>
+<p id="learning" role="status">Neither model has trained on a blue sun.</p></div>
+</div>
+<noscript><div class="page paper-fallback">Swap the inks. Model A calls a blue sun day and a red star night. Model B does the reverse. Both got the original two examples right, and the new pair shows which cue each favoured.</div></noscript>
+<div class="page afterword">
+<h3>Which <i>clue?</i></h3>
+<div>
+<p>I could show these models a hundred more red suns and still have no idea which clue each preferred. One blue sun separates the two explanations.</p>
+<p>I think about this when I look at our EEG results. A decoder scored better later in the trial. Did it pick up the movement someone imagined, a response to feedback, or both? With the data we had, we couldn’t tell.</p>
+<a class="return-study" href="#g27">Try the EEG comparison {{icon:right}}</a>
+<details id="calculation">
+<summary>How the models work {{icon:down}}</summary>
+<p>This is a toy example. The models receive two numbers for each drawing. A sun is +1 and a star is −1. Red is +1 and blue is −1. The target is +1 for day and −1 for night.</p>
+<p>Both are linear models. A doubles the shape input. B doubles the colour input. The same penalty on the weights makes it cheaper to use the input with the larger scale.</p>
+<div id="scores" hidden><p>Scores for a blue sun</p>
+<div><span>Model A</span><code id="fit-a"></code></div>
+<div><span>Model B</span><code id="fit-b"></code></div></div>
+<p>Each fit minimises the sum of squared errors plus the sum of squared weights, with no intercept. This page solves the two normal equations locally. A positive score means day. The scores are rounded here and aren’t probabilities.</p>
+<p>The red star has the opposite sign on both inputs. Its score must be the negative of the blue sun’s. That last prediction follows from the model we chose.</p>
+</details>
+
+</div>
+</div>
+
+{{next:engraving}}

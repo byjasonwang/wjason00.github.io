@@ -1,0 +1,42 @@
+<div class="page way"><a class="previous" href="#work">{{icon:left}} All work</a><span>Software · Animation</span></div>
+<section class="page screening">
+<header><span class="lab">Browser-based 3D editor</span>
+<h1 class="display">Morph<i>liner</i></h1>
+<p class="standfirst">I built an editor for arranging a scene, setting camera keyframes and exporting the shot. Here the camera moves around one trainer.</p>
+<p class="print-note">6.5 seconds · Silent film</p>
+<a href="#two-shapes" class="text-link">Compare the shapes {{icon:down}}</a></header>
+<figure>
+<video id="reel" controls playsinline preload="none" width="1920" height="1080" poster="{{asset:morphliner-poster.jpg}}" src="{{asset:morphliner-demo.mp4}}" aria-label="The Trainer, an exported camera move" aria-describedby="film-caption">A camera turns from a front view to a side view of a black trainer.</video>
+<div class="strip" role="group" aria-label="Pause at a point in the film">
+<button disabled type="button" data-seek="0.50"><img alt="Three-quarter view" width="320" height="180" src="{{asset:frame-050.jpg}}"><span>0.50 s</span></button>
+<button disabled type="button" data-seek="3.25"><img alt="Side view" width="320" height="180" src="{{asset:frame-325.jpg}}"><span>3.25 s</span></button>
+<button disabled type="button" data-seek="5.75"><img alt="Title over the trainer" width="320" height="180" src="{{asset:frame-575.jpg}}"><span>5.75 s</span></button>
+</div>
+<figcaption id="film-caption" class="print-note"><span id="seek-help" hidden>Pick a frame to pause the shot. </span>The toe turns to the right as the view settles into profile. The captions read “The Trainer” and “Discover the details”.</figcaption>
+<p id="film-status" role="status" class="print-note"></p>
+</figure>
+</section>
+<section class="page screening compare-shoe" id="two-shapes">
+<header><span class="lab">Still comparison</span><h2 class="section-type">Now hold the <i>camera still.</i></h2>
+<p class="prose">The shoe keeps its shape throughout the film. For these two stills, a separate script bends a copy of the mesh. Watch the toe lift while the heel stays in place.</p></header>
+<figure>
+<div class="shoe-prints">
+<img src="{{asset:shoe-original.webp}}" width="1000" height="480" loading="lazy" alt="Original Meshy trainer with its toe near the floor.">
+<img src="{{asset:shoe-flex.webp}}" width="1000" height="480" loading="lazy" alt="Flexed copy with the toe lifted.">
+<i hidden aria-hidden="true"><span>{{icon:left}}{{icon:right}}</span></i>
+<input hidden type="range" min="0" max="100" value="35" id="wipe" aria-label="Position of the divider between the original and the flexed copy" aria-describedby="shoe-help">
+</div>
+<div class="shoe-controls" hidden>
+<button type="button" data-wipe="100">Original</button>
+<button type="button" data-wipe="35">Compare</button>
+<button type="button" data-wipe="0">Flexed</button></div>
+<figcaption id="shoe-help" class="print-note"><span hidden>Drag the divider or choose a still. </span>The same Blender camera and lighting for both stills. The film has its own lighting.</figcaption>
+</figure>
+</section>
+<section class="page screening editor-shot">
+<header><span class="lab">Inside the editor</span><h2 class="section-type">Building <i>the shot</i></h2><p class="prose">I built the editor with React and three.js. A project saves locally, with the scene and timeline together. The export produces an H.264 video.</p>
+<div class="links"><a class="text-link" href="{{url:film}}">Project notes {{icon:right}}</a><a class="text-link" href="/work.html#morphliner-shape-study">Original comparison {{icon:right}}</a></div>
+</header>
+<figure><img loading="lazy" width="1280" height="720" src="{{asset:morphliner-editor.jpg}}" alt="A screenshot of the scene preview, frame timeline and editing panels in Morphliner."><figcaption class="print-note">A screenshot of the prototype.</figcaption></figure>
+</section>
+{{next:morpher}}

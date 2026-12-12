@@ -1,0 +1,38 @@
+<div class="page way"><a class="previous" href="#work">{{icon:left}} All work</a><span>MorphBrain · Patterning</span></div>
+<div class="page opening study tissue-study">
+<header class="copy">
+<span class="lab">Developmental modelling</span>
+<h1>How do cells <i>find their place?</i></h1>
+<p>I wrote reaction–diffusion code for MorphBrain. It models how two signals spread through tissue and uses their concentrations to assign a region to each cell.</p>
+</header>
+<figure class="experiment tissue">
+<div class="topline"><span>One model state</span><span>96 × 144 cells</span></div>
+<div class="two-fields">
+<div><h2>Signal contours</h2><div class="tissue-map"><img width="480" height="720" src="{{asset:morphbrain-field.svg}}" alt="Blue BMP and orange SHH contours in two curved tissue bands."><span class="pick-point" hidden></span></div></div>
+<div><h2>Assigned region</h2><div class="tissue-map"><img width="480" height="720" src="{{asset:morphbrain-regions.svg}}" alt="The same two bands, divided into dorsal, intermediate and ventral regions."><span class="pick-point" hidden></span></div></div>
+</div>
+<figcaption class="probe-caption">Both figures show the same saved run. The contours omit values outside the tissue. The pale areas there don’t mean zero.</figcaption>
+<div class="probe" hidden>
+<p>Pick a point on either view, or use the sliders.</p>
+<div class="probe-value" role="status" aria-atomic="true"><b id="area-name"></b><span id="cell-signals"></span></div>
+<div class="axes">
+<label>Column <input id="cell-x" type="range" min="1" max="96" value="19"><output for="cell-x">19</output></label>
+<label>Row <input id="cell-y" type="range" min="1" max="144" value="24"><output for="cell-y">24</output></label>
+</div>
+<div class="ends" role="group" aria-label="Jump to a model cell">
+<button type="button" data-row="24">Dorsal</button><button type="button" data-row="81">Intermediate</button><button type="button" data-row="125">Ventral</button>
+</div></div>
+</figure>
+<div class="copy follow">
+<p>The blue contours show BMP. The orange contours show SHH. Look for a place where a continuous change in concentration becomes a sharp border between regions.</p>
+<p class="by">These are illustrative model units. I haven’t calibrated them against biological measurements or coupled this pattern to 3D folding.</p>
+<div class="links"><a href="{{url:brain}}">Run MorphBrain {{icon:out}}</a><a href="#compare-fields">Removing a source {{icon:down}}</a></div>
+</div></div>
+<section class="page spread" id="compare-fields"><header><span class="lab">In the full model</span><h2>Remove one <i>source pair.</i></h2></header>
+<div class="prose">
+<p>I compared conditions with different distributions of SHH and BMP. One change you can reproduce is to remove BMP bilateral region 1 using either outermost handle. Leave all six SHH pairs in place and both strengths at 1×.</p>
+<p>After the model settled, 3.2% of the model tissue had changed region. The dorsal share went from 48.8% to 45.6%. The intermediate share rose from 12.5% to 15.7%. The ventral share stayed at 38.7%.</p>
+<p>The two views above stay on the default condition. The full model lets you make the change and run the solver yourself.</p>
+<div class="links"><a href="{{url:brain}}">Open the live model {{icon:out}}</a><a href="/work.html#morphbrain">Model notes {{icon:out}}</a></div>
+</div></section>
+{{next:fly}}

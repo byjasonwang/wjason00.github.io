@@ -1,0 +1,18 @@
+<div class="page way"><a class="previous" href="#work">{{icon:left}} All work</a><span>BrainFMBench · MRI</span></div>
+<div class="page opening study">
+<div class="copy"><span class="lab">Open source · Merged</span>
+<h1>Two rows. <i>One subject.</i></h1>
+<p>I wrote a check for BrainFMBench that catches a missing subject even when the row count is right. Look at the two IDs.</p></div>
+{{filedemo}}
+<div class="copy follow">
+<p>The rows can arrive in either order. What matters is that each expected subject appears exactly once.</p>
+<p class="by">Passing these checks tells us the file is well formed. We still need to test what the model learned.</p>
+<div class="links"><a href="{{url:fm}}">My validator change {{icon:out}}</a><a href="{{url:ci}}">Test workflow {{icon:out}}</a><a href="https://github.com/epics-lab/BrainFMBench#readme">Benchmark {{icon:out}}</a></div></div>
+</div>
+<section class="page full-evidence">
+<header><span class="lab">Inside the check</span><h2>What would <i>slip through?</i></h2></header>
+<div class="prose"><p>A duplicate can hide a missing subject. A different failure is a row with the right ID and the wrong number of features, or a value like <code>NaN</code> that leaves a later calculation undefined.</p>
+<p>I added checks for coverage, feature count and finite numbers. Then I made the tests run on every pull request and every push to the main branch.</p>
+<details class="fold"><summary>How I tested the tests</summary><p>In a separate copy, I disabled the missing-subject check. Three tests failed on each of the two Python versions in the workflow. With the check in place all eleven passed locally on both versions.</p><a class="text-link" href="{{url:ci}}">See the test record {{icon:out}}</a></details>
+</div></section>
+{{next:rsa}}

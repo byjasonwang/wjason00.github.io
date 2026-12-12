@@ -38,14 +38,14 @@
     <meta property="og:url" content="https://jasonwang.uk/work.html" />
     <meta
       property="og:image"
-      content="https://jasonwang.uk/assets/og-portfolio.png?v=custom-domain"
+      content="https://jasonwang.uk/assets/reading/share.png"
     />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Jason Wang, Neuroscience at UCL, with a point-cloud rendering of a fetal brain atlas surface"
+      content="Jason Wang, UCL Neuroscience and NeuroAI, beside an engraving of the week-36 dHCP atlas surface."
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
@@ -58,11 +58,11 @@
     />
     <meta
       name="twitter:image"
-      content="https://jasonwang.uk/assets/og-portfolio.png?v=custom-domain"
+      content="https://jasonwang.uk/assets/reading/share.png"
     />
     <meta
       name="twitter:image:alt"
-      content="Jason Wang, Neuroscience at UCL, with a point-cloud rendering of a fetal brain atlas surface"
+      content="Jason Wang, UCL Neuroscience and NeuroAI, beside an engraving of the week-36 dHCP atlas surface."
     />
     <title>Work and research | Jason Wang | Neuroscience at UCL</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
@@ -139,17 +139,17 @@
     </script>
   </head>
   <body class="portfolio-home">
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <a class="skip-link" href="#main" tabindex="0">Skip to main content</a>
     <header class="site-header" id="top">
       <div class="site-header__inner">
         <a class="site-name" href="./index.html"
-          >Jason Wang<span class="site-name__detail"
+           tabindex="0">Jason Wang<span class="site-name__detail"
             >Neuroscience at UCL</span
           ></a
         >
         <nav class="site-nav" aria-label="Sections of this page">
-          <a href="#selected-work">Research</a><a href="#projects">Software</a
-          ><a href="#about">About</a>
+          <a href="#selected-work" tabindex="0">Research</a><a href="#projects" tabindex="0">Software</a
+          ><a href="#about" tabindex="0">About</a>
         </nav>
         <button
           class="theme-toggle"
@@ -162,15 +162,15 @@
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <p class="wrap"><a href="./index.html">Return to the interactive homepage</a></p>
+      <p class="wrap"><a href="/work/" tabindex="0">All work</a> · <a href="/blog/" tabindex="0">Writing</a> · <a href="/about/" tabindex="0">About Jason</a></p>
       <section class="intro gallery-opening wrap" aria-labelledby="intro-title">
         <div class="gallery-opening__copy">
           <h1 id="intro-title">Jason Wang</h1>
           <p>UCL neuroscience student building models, signal analyses and scientific software.</p>
           <nav class="opening-nav" aria-label="Explore my work">
-            <a href="#selected-work"><span>Research</span><small>Models, methods and findings</small></a>
-            <a href="#projects"><span>Software</span><small>Interactive models and tools</small></a>
-            <a href="#about"><span>About</span><small>Background and contact</small></a>
+            <a href="#selected-work" tabindex="0"><span>Research</span><small>Models, methods and findings</small></a>
+            <a href="#projects" tabindex="0"><span>Software</span><small>Interactive models and tools</small></a>
+            <a href="#about" tabindex="0"><span>About</span><small>Background and contact</small></a>
           </nav>
         </div>
       </section>
@@ -635,7 +635,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="g27x__timeline" aria-label="Trial protocol timeline from 0 to 8 seconds">
+                <div class="g27x__timeline" role="group" aria-label="Trial protocol timeline from 0 to 8 seconds">
                   <p class="g27x__timeline-title">Trial protocol (0–8 s, aligned to chart x-axis)</p>
                   <div class="g27x__bar">
                     <div class="g27x__seg g27x__seg--ready"><strong>Get ready</strong><span>0–2 s</span></div>
