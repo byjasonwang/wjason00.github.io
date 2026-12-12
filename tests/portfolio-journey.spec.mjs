@@ -2,7 +2,22 @@ import { expect, test } from '@playwright/test';
 
 const ready = page => page.waitForFunction(() => document.documentElement.dataset.journey === 'ready');
 
-for (const viewport of [{ width: 360, height: 800 }, { width: 1280, height: 640 }]) {
+for (const viewport of [{ width: 360, height: 800 }, { width: 844, height: 390 }]) {
+  test(`phones read the published page as an ordinary scroll at ${viewport.width} by ${viewport.height}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveAttribute('data-journey', 'flow');
+    await expect(page.locator('html')).not.toHaveClass(/has-journey/);
+    await expect(page.locator('.jr-stage')).toHaveCount(0);
+    for (const id of ['work-model-morpher', 'work-g27', 'work-morphbrain']) {
+      await expect(page.locator(`#${id} .portal-limit`).first()).toBeAttached();
+    }
+    await expect(page.locator('#work-fly .fly-limit').first()).toBeAttached();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  });
+}
+
+for (const viewport of [{ width: 1024, height: 700 }, { width: 1280, height: 640 }]) {
   test(`each scientific stage keeps its limit beside the visual at ${viewport.width}px`, async ({ page }) => {
     await page.setViewportSize(viewport);
     await page.goto('/');

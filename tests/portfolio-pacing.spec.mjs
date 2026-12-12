@@ -42,7 +42,8 @@ const BLANK = 0.004;
 
 for (const device of [
   { name: 'a 1366 x 768 desktop', viewport: { width: 1366, height: 768 }, isMobile: false, hasTouch: false },
-  { name: 'a 390 x 844 phone', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
+  // Phones have no opening dive: they read the published page as an ordinary scroll.
+  { name: 'a 1024 x 700 small laptop', viewport: { width: 1024, height: 700 }, isMobile: false, hasTouch: false },
 ]) {
   test.describe(`opening pacing on ${device.name}`, () => {
     test.use({ viewport: device.viewport, isMobile: device.isMobile, hasTouch: device.hasTouch });

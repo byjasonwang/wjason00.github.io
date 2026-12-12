@@ -53,7 +53,7 @@ const outputPreviews = [
   { id: 'work-morphbrain', name: 'MorphBrain', src: '/assets/portfolio/morphbrain-feature.svg', alt: /regions assigned by the default simulation/, fullFigure: true },
 ];
 
-for (const viewport of [{ width: 360, height: 800 }, { width: 1280, height: 900 }]) {
+for (const viewport of [{ width: 1024, height: 700 }, { width: 1280, height: 900 }]) {
   test(`Selected Work previews use saved project outputs at ${viewport.width}px`, async ({ page }, testInfo) => {
     await openIndex(page, viewport);
     const image = page.locator('.exhibit-preview-img');
@@ -89,35 +89,29 @@ for (const viewport of [{ width: 360, height: 800 }, { width: 1280, height: 900 
 }
 
 for (const viewport of [{ width: 360, height: 800 }, { width: 844, height: 390 }]) {
-  test(`all five index anchors and preview actions fit at ${viewport.width} by ${viewport.height}`, async ({ page }) => {
+  test(`on phones each Selected Work row is one tap target at ${viewport.width} by ${viewport.height}`, async ({ page }) => {
     const errors = captureErrors(page);
-    await openIndex(page, viewport);
+    await page.setViewportSize(viewport);
+    await page.goto('/#projects');
+    await expect(page.locator('html')).toHaveAttribute('data-journey', 'flow');
+    await expect(page.locator('.exhibit-index')).toHaveCount(0);
+    await expect(page.locator('.exhibit-pick')).toHaveCount(0);
     const anchors = page.locator('.portal-index > li > a');
     await expect(anchors).toHaveCount(5);
-    const targets = [...await anchors.all(), ...await page.locator('.exhibit-pick').all(), page.locator('.exhibit-preview-open')];
-    for (const target of targets) {
-      await expect(target).toBeVisible();
-      const box = await target.boundingBox();
-      expect(box).not.toBeNull();
-      expect(box.width).toBeGreaterThan(35);
-      expect(box.height).toBeGreaterThanOrEqual(30);
+    for (const anchor of await anchors.all()) {
+      await anchor.scrollIntoViewIfNeeded();
+      await expect(anchor).toBeVisible();
+      const box = await anchor.boundingBox();
+      expect(box.height).toBeGreaterThanOrEqual(44);
       expect(box.x).toBeGreaterThanOrEqual(-1);
-      expect(box.y).toBeGreaterThanOrEqual(-1);
       expect(box.x + box.width).toBeLessThanOrEqual(viewport.width + 1);
-      expect(box.y + box.height).toBeLessThanOrEqual(viewport.height + 1);
+      await expect.poll(() => anchor.locator('img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
     }
-    await page.getByRole('button', { name: 'View Morphliner preview', exact: true }).click();
-    await expectSelected(page, 'work-morphliner', 'Morphliner');
-    await expect(page.getByRole('link', { name: 'Open Morphliner', exact: true })).toBeInViewport({ ratio: 1 });
-    if (viewport.width === 360) {
-      await page.getByRole('button', { name: 'View Fly circuit preview', exact: true }).click();
-      await expectSelected(page, 'work-fly', 'Fly circuit');
-      const imageBox = await page.locator('.exhibit-preview-frame').boundingBox();
-      expect(imageBox.width / imageBox.height, 'the phone preview follows the wide image rather than a tall empty frame').toBeCloseTo(16 / 9, 1);
-      const nameBox = await page.locator('.exhibit-preview-name').boundingBox();
-      const openBox = await page.locator('.exhibit-preview-open').boundingBox();
-      expect(Math.abs(nameBox.y + nameBox.height / 2 - openBox.y - openBox.height / 2)).toBeLessThan(3);
-    }
+    await anchors.filter({ hasText: 'Fly circuit' }).click();
+    await expect(page).toHaveURL(/#work-fly$/);
+    const bar = await page.locator('.portal-wayfinder').boundingBox();
+    const title = await page.locator('#portal-fly-title').boundingBox();
+    expect(title.y, 'the chapter bar never covers the project title it led to').toBeGreaterThanOrEqual(bar.y + bar.height - 1);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
     expect(errors).toEqual([]);
   });
