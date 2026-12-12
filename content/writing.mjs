@@ -27,6 +27,7 @@ export const posts = [
   },
   {
     slug: 'morphing-brain-meshes',
+    figure: 'model-morpher',
     date: '2026-12-04',
     title: 'How do you morph two brain meshes with no matching vertices?',
     description: 'How Jason Wang’s Model Morpher builds intermediate surfaces from two distance fields, and why a smooth transition can be misleading.',

@@ -5,9 +5,25 @@ const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const formatDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
+function meshFigure() {
+  return `<figure class="mesh-figure">
+    <div class="mesh-plate">
+      <div class="mesh-plate__heading"><span>Model Morpher</span><span data-mesh-name>Dentate gyrus</span></div>
+      <img data-mesh-image src="/assets/portfolio/journey/morpher/f019.webp" width="1080" height="810" alt="Two curved arms of the mouse dentate gyrus mesh, seen from a fixed camera.">
+    </div>
+    <div class="mesh-controls" hidden>
+      <div class="mesh-controls__header"><label for="mesh-frame">Explore the saved meshes</label><span data-mesh-count aria-hidden="true">01 / 30</span></div>
+      <input id="mesh-frame" type="range" min="1" max="30" value="1" step="1" aria-valuetext="1 of 30, dentate gyrus">
+      <div class="mesh-endpoints" aria-hidden="true"><span>Dentate gyrus</span><span>Whole mouse brain</span></div>
+    </div>
+    <figcaption>The intermediate meshes blend two independently scaled shapes. Atlas: Allen Mouse CCF via BrainGlobe. <a href="/assets/portfolio/model-morpher-capture.json">Capture record</a>.</figcaption>
+  </figure>`;
+}
+
 function page(path, title, description, context, intro, body) {
   const name = escape(title);
   const summary = escape(description);
+  const blogIndex = path === '/blog/';
   return `<!doctype html>
 <html lang="en-GB">
 <head>
@@ -26,10 +42,11 @@ function page(path, title, description, context, intro, body) {
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
   <link rel="stylesheet" href="/assets/portfolio/secondary.css">
+  ${blogIndex ? '<link rel="stylesheet" href="/assets/portfolio/blog.css">' : ''}
   <script src="/theme.js"></script>
   <script src="/script.js" defer></script>
 </head>
-<body class="secondary-page">
+<body class="secondary-page${blogIndex ? ' blog-index' : ''}">
   <a class="skip-link" href="#main">Skip to main content</a>
   <header class="site-header"><div class="site-header__inner">
     <a class="site-name" href="/">Jason Wang<span class="site-name__detail">Neuroscience at UCL</span></a>
@@ -83,7 +100,12 @@ export function buildWriting(baseSitemap, researchPages = research, blogPosts = 
         date.toISOString().slice(0, 10) !== post.date) throw new Error('Invalid post date: ' + post.date);
     const time = `<time datetime="${post.date}">${formatDate.format(date)}</time>`;
     addPage(path, post, 'Jason Wang · ' + time);
-    links.push(`<section><p class="page-context">${time}</p><h2><a href="${path}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p></section>`);
+    const blurb = `<p class="page-context">${time}</p><h2><a href="${path}">${escape(post.title)}</a></h2><p>${escape(post.description)}</p>`;
+    if (post.figure === 'model-morpher') {
+      links.push(`<section class="blog-feature"><div class="blog-feature__copy">${blurb}</div>${meshFigure()}</section><script type="module" src="/assets/portfolio/blog-mesh.js"></script>`);
+    } else {
+      links.push(`<section>${blurb}</section>`);
+    }
     const url = origin + path;
     items.push(`<item><title>${escape(post.title)}</title><link>${url}</link><guid>${escape(post.rssGuid ?? url)}</guid><pubDate>${date.toUTCString()}</pubDate><description>${escape(post.description)}</description></item>`);
   }
