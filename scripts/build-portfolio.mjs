@@ -19,7 +19,7 @@ const links=JSON.parse(source('links.json'));
 const route=slug=>locations[slug].slice(1)+(slug==='missing'?'':'index.html');
 const bySlug=new Map(pages.map(page=>[page.slug,page]));
 const scripts={
-  home:['atlas','close'],g27:['eeg','close'],brainfm:['file'],rsa:['sample'],
+  home:['atlas','close','essay'],g27:['eeg','close'],brainfm:['file'],rsa:['sample'],
   daylight:['essay'],fly:['fly'],morphbrain:['field'],morphliner:['film'],
   london:['chapters'],morpher:['mesh','chapters'],engraving:['proof']
 };
@@ -66,7 +66,7 @@ function contents({panels},fly){
       '</time><div><h2>'+escape(p.title)+'</h2><p>'+escape(p.description)+'</p></div>'+icon('right')+'</a>').join('\n');
   return {
     mark,graduations:ticks,units,solar,stellar,moon:moon(),intro:source('intro.html'),bookmarks,
-    licences:licences(),eeg:source('eeg.html'),filedemo:source('filedemo.html'),rsademo:source('rsademo.html'),
+    licences:licences(),predictions:source('predictions.html'),eeg:source('eeg.html'),filedemo:source('filedemo.html'),rsademo:source('rsademo.html'),
     panels,panorama:panorama(),...marks(),...fly,idlines:idlines(),additional,
     dispatch:'<p class="overture">'+escape(london.intro)+'</p>'+london.body,
     ...article(meshes,source('crossing.html'))

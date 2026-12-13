@@ -1,6 +1,7 @@
 // Orthographic rasteriser for a closed, indexed surface. No heap allocations within a frame.
 // WebAssembly pages 0-1 belong to the compiler. Vertices start on page 2, indices on 10.
-// The z buffer has a black guard band. The section mask is a front-of-plane ray parity test.
+// The z buffer has a guard band. The auxiliary byte holds ray parity in section mode
+// or edge coverage for the nearest visible face in wireframe mode.
 const V:usize=2<<16, I:usize=10<<16, P:usize=22<<16, D:usize=36<<16;
 const NUM:i32=64984, NF:i32=129960;
 const EMPTY:f32=-5000.0;
@@ -24,7 +25,8 @@ const EMPTY:f32=-5000.0;
  k=(k ^ (k>>15))*0x846ca68b;
  return f(<i32>((k^(k>>16))&65535))/65536.0;
 }
-export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i32):usize{
+// Build with AssemblyScript 0.28.8: asc press.ts -O3 --runtime stub --noAssert --initialMemory 40 -o press.wasm
+export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i32,wire:i32,full:i32,focusX:f32,focusY:f32,span:f32):usize{
  if(w<128||h<128||w>2048||h>2048)return 0;
  // All distances in this function use square display pixels.
  const pad=max<i32>(10,w/20+3),stride=w+2*pad,area=stride*(h+2*pad);
@@ -48,8 +50,13 @@ export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i
  // Orbit about the same point. Never zoom into a smaller silhouette.
  const safeX=max<f32>(27530,max<f32>(-x0,x1));
  const safeY=max<f32>(-y0,y1);
- const scale=min<f32>(f(w-12)/(2*safeX),f(h-12)/(2*safeY));
- const midx:f32=f(w)*.5,midy:f32=f(h)*.5;
+ // A detail uses the full view's projection, then crops in display space.
+ const detail=full>0;
+ const refW=detail?full:w,refH=detail?<i32>Mathf.round(.835*f(full)):h;
+ const zoom:f32=detail?f(w)/(span*f(refW)):1;
+ const scale=min<f32>(f(refW-12)/(2*safeX),f(refH-12)/(2*safeY))*zoom;
+ const midx:f32=f(w)*.5+(detail?(.5-focusX)*f(refW)*zoom:0);
+ const midy:f32=f(h)*.5+(detail?(.5-focusY)*f(refH)*zoom:0);
  const plane=(front-back)*scale*(1-slice);
  for(let a=0;a<NUM;a++){
   const i=P+12*a;
@@ -57,7 +64,8 @@ export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i
   store<f32>(i+4,midy+load<f32>(i+4)*scale);
   store<f32>(i+8,(load<f32>(i+8)-back)*scale);
  }
- const cut=slice>0;
+ const cut=slice>0,mesh=wire!=0&&!cut;
+ const halfWidth=detail?f(w)/320:max<f32>(.24,f(w)/2750);
  // Use pixel centres with a tiny nonsymmetric bias for an unambiguous shared edge.
  for(let a=0;a<NF;a++){
   const k=I+6*a, i=P+12*load<u16>(k),j=P+12*load<u16>(k+2),l=P+12*load<u16>(k+4);
@@ -66,13 +74,22 @@ export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i
   const dx=xb-x,dy=yb-y,ex=xc-x,ey=yc-y;
   const den=dx*ey-dy*ex;
   if(abs(den)<.000001)continue;
-  const ax=<i32>Mathf.ceil(min<f32>(x,min<f32>(xb,xc))-.5017);
-  const ay=<i32>Mathf.ceil(min<f32>(y,min<f32>(yb,yc))-.4983);
-  const bx=<i32>Mathf.floor(max<f32>(x,max<f32>(xb,xc))-.5017);
-  const by=<i32>Mathf.floor(max<f32>(y,max<f32>(yb,yc))-.4983);
+  const ax=max<i32>(0,<i32>Mathf.ceil(min<f32>(x,min<f32>(xb,xc))-.5017));
+  const ay=max<i32>(0,<i32>Mathf.ceil(min<f32>(y,min<f32>(yb,yc))-.4983));
+  const bx=min<i32>(w-1,<i32>Mathf.floor(max<f32>(x,max<f32>(xb,xc))-.5017));
+  const by=min<i32>(h-1,<i32>Mathf.floor(max<f32>(y,max<f32>(yb,yc))-.4983));
   if(ax>bx||ay>by)continue;
   const dz=load<f32>(j+8)-h0,ez=load<f32>(l+8)-h0;
   const du=ey/den,dv=-dy/den,ux=ex/den,vx=dx/den,sx=f(ax)+.5017-x;
+  // A barycentric coordinate times its altitude is the distance to that edge
+  // in screen pixels. Compute the three altitudes just once per visible triangle.
+  let hu:f32=0,hv:f32=0,hw:f32=0;
+  if(mesh){
+   const area2=abs(den),fx=ex-dx,fy=ey-dy;
+   hu=area2/Mathf.sqrt(ex*ex+ey*ey);
+   hv=area2/Mathf.sqrt(dx*dx+dy*dy);
+   hw=area2/Mathf.sqrt(fx*fx+fy*fy);
+  }
   for(let b=ay;b<=by;b++){
    const sy=f(b)+.4983-y;
    let u:f32=sx*du-sy*ux,v:f32=sx*dv+sy*vx;
@@ -81,7 +98,13 @@ export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i
     if(u>=0&&v>=0&&u+v<1){
      const t=h0+u*dz+v*ez;
      if(cut&&t>plane)store<u8>(mask+id,load<u8>(mask+id)^1);
-     else if(t>z(id))store<f32>(D+(id<<2),t);
+     else if(t>z(id)){
+      store<f32>(D+(id<<2),t);
+      if(mesh){
+       const distance=min<f32>(u*hu,min<f32>(v*hv,(1-u-v)*hw));
+       store<u8>(mask+id,<u8>(255*sat(halfWidth+.5-distance)+.5));
+      }
+     }
     }
     u+=du;v+=dv;id++;
    }
@@ -117,6 +140,13 @@ export function compose(w:i32,h:i32,yaw:f32,pitch:f32,slice:f32,style:i32,fast:i
     block+=sampleLine(id,t,stride+1,a1,a2,a3)+sampleLine(id,t,-stride+1,a1,a2,a3)+sampleLine(id,t,stride-1,a1,a2,a3)+sampleLine(id,t,-stride-1,a1,a2,a3);
    }
    const shade=sat(.037+.483*(1-light)+.14*(1-norm)+.68*block*(quality?.125:.25)+(groove?.4:0.0));
+   if(mesh){
+    // The same horizon and silhouette as the engraving give depth to the linework.
+    const stroke=f(load<u8>(mask+id))/255;
+    const k=sat(max<f32>(sharp,stroke*.87+shade*(.19+.5*shade)+(groove?.42:0)));
+    store<u32>(pos,style==1?color(251-240*k,240-207*k,210-154*k,1):color(21,55,77,k));
+    continue;
+   }
    const px=(f(a)-midx)*period,py=(f(b)-midy)*period,pz=(t+back*scale)*period;
    const rz=pz*ct-py*st;
    const u=px*cs-rz*sn+700,v=py*ct+pz*st+580,r=rz*cs+px*sn+752;

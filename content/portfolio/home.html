@@ -20,15 +20,21 @@
 </nav>
 <div class="front-more">
 {{bookmarks}}<a class="text-link" href="#work">All work {{icon:right}}</a></div>
-<a class="front-story" href="#daylight">
+<section class="front-story" aria-labelledby="colour-title">
 <div class="front-type">
 <span class="lab">Interactive essay</span>
-<h2>What colour <i>is day?</i></h2>
-<p>A red sun means day. A blue star means night. Two models agree. Now show them a blue sun.</p>
-<span class="text-link">Try the experiment {{icon:right}}</span>
+<h2 id="colour-title">What colour <i>is day?</i></h2>
+<p>Two models learn the same pair of examples. A red sun means day. A blue star means night.</p>
+<p id="verdict" role="status">They agree. Did they learn the same rule?</p>
+<div class="colour-actions">
+<button id="blue-sun" type="button" aria-controls="predictions" hidden>{{icon:exchange}}<span>Try a blue sun</span></button>
+<a class="text-link" href="#daylight">Read the essay {{icon:right}}</a>
 </div>
-<div class="front-prints" aria-hidden="true">{{solar}}{{stellar}}</div>
-</a>
+</div>
+<figure class="sun-print" id="predictions" aria-label="Predictions for each symbol">
+{{predictions}}
+</figure>
+</section>
 <div class="front-notes" id="recent"><a href="#london">Notes from Anthropic in London {{icon:right}}</a><a id="work-model-morpher" href="#morpher">Morphing two brain meshes {{icon:right}}</a><a href="#writing">All writing {{icon:right}}</a></div>
 <section id="about" class="home-about"><h2>About <i>me</i></h2>
 <div><p>I study neuroscience at University College London. At the lab I work on EEG source modelling. I also write software for comparing models.</p>

@@ -14,7 +14,7 @@
   "count": 64984,
   "faceCount": 129960,
   "geometrySha256": "52a0549f33c1c2315dd51b7c867bf4de8488f2e9d759510f1083c0ca0e11f49d",
-  "rendererSha256": "38d7ac5170f0714f001db083ca5b2edacfef0852135a1b2b803a916ab4a78f7e",
+  "rendererSha256": "abc46af818b751439069aded1f06d6c048fa5cec5a0cb16e57830ff80503398b",
   "dataset": "Developing Human Connectome Project fetal surface atlas",
   "sourceURL": "/demos/morphbrain/atlas/week-36.glb",
   "encoding": "Three centred, rotated, quantised coordinates and padding as Int16 per vertex, followed by three Uint16 indices per triangle. Little-endian. The hash covers uncompressed geometry.",

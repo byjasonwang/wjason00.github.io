@@ -14,7 +14,14 @@
 .front-type h2 i,.home-about h2 i,.display i,.opening h1 i{font-weight:403;letter-spacing:-.062em;color:var(--clay)}
 .front-type h2 i{display:block}
 .front-type p,.home-about p{font-size:var(--read);line-height:1.43;letter-spacing:-.025em;text-wrap:pretty;max-width:44ch}
-.front-type .text-link{margin-top:1em}
+.front-story .sun-print{grid-row:1}
+#verdict{margin-top:.76em;min-height:2lh;font:italic 455 clamp(23px,2.05vw,35px)/1.15 var(--serif);color:var(--clay);letter-spacing:-.034em;text-wrap:balance}
+.colour-actions{display:flex;align-items:center;gap:12px clamp(16px,2.2vw,36px);flex-wrap:wrap;margin-top:1.45em}
+#blue-sun{min-height:48px;gap:.65em;background:var(--ink);color:var(--paper);font-size:clamp(15px,1.3vw,22px);font-weight:530;letter-spacing:-.022em;padding:.78em 1em}
+#blue-sun span{min-width:6.8em}
+#predictions.blue .day-sun,#predictions.blue .forecast:last-child span:first-of-type{color:var(--symbol-blue)}
+#predictions.blue .forecast:last-child span:first-of-type{font-style:italic}
+#predictions .forecast:last-child{border-bottom:1px solid var(--hair)}
 .front-prints{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;position:relative}
 .front-prints svg{width:100%;overflow:visible}.front-prints svg:first-child{color:var(--symbol-red)}.front-prints svg+svg{color:var(--symbol-blue)}
 .front-notes{display:flex;align-items:baseline;justify-content:space-between;gap:15px 26px;flex-wrap:wrap;padding-block:19px;border-block:1px solid var(--hair)}
@@ -23,13 +30,24 @@
 .home-about h2{font-size:clamp(46px,6.25vw,106px);margin:0;align-self:start}
 .home-about p{font:435 clamp(25px,2.42vw,44px)/1.22 var(--serif);letter-spacing:-.035em}
 @media(hover:hover){
+ #blue-sun:hover{background:var(--clay)}
  .front-index .bridge:hover .round .ico{transform:translateX(2px)}
  :is(.text-link,.front-notes a,.previous):hover{text-decoration:underline;text-underline-offset:.24em}
 }
-@media(prefers-reduced-motion:no-preference) and (hover:hover){
- .front-prints svg{transition:transform .68s var(--ease)}
- .front-story:is(:hover,:focus-visible) .front-prints svg:first-child{transform:rotate(-9deg)}
- .front-story:is(:hover,:focus-visible) .front-prints svg+svg{transform:rotate(8deg)}
+@media(prefers-reduced-motion:no-preference){
+ #predictions .day-sun{transition:color .26s var(--ease)}
+ #blue-sun .ico{transition:transform .35s var(--ease)}
+ .front-story:has(.blue) #blue-sun .ico{transform:rotate(180deg)}
+}
+@media(min-width:761px) and (max-width:1000px){
+ .colour-actions{gap:7px 14px}
+ #blue-sun{padding-inline:.72em}
+ .colour-actions .text-link,#blue-sun{font-size:14px}
+}
+@media(max-width:395px){
+ .colour-actions{gap:7px 12px;margin-top:1em}
+ .colour-actions .text-link,#blue-sun{font-size:14px}
+ #blue-sun{padding-inline:.72em}
 }
 @media(max-width:760px){
  :root{--display:clamp(45px,12.3vw,83px);--read:clamp(17px,4.25vw,21px)}
@@ -39,4 +57,10 @@
  .front-type h2 i{display:inline}.front-prints{margin-top:34px;width:min(96%,424px);margin-inline:auto}
  .front-notes{display:grid;gap:5px}.front-notes a{justify-content:space-between}
  .home-about h2{margin:0 0 19px}.home-about p{font-size:clamp(23px,6.2vw,34px)}
+}
+@media(forced-colors:active){
+ #blue-sun,#blue-sun:hover,#swap,#swap:hover{background:ButtonFace;color:ButtonText;border:1px solid ButtonText;forced-color-adjust:none}
+ .sun-print .marks svg{--paper:Canvas;forced-color-adjust:none}
+ .day-sun svg,#daylight.swapped .day-star svg{color:#bd4629}
+ .day-star svg,#daylight.swapped .day-sun svg,#predictions.blue .day-sun svg{color:#316ca6}
 }
