@@ -1,0 +1,34 @@
+<figure class="experiment time-study" aria-label="Compare the two reported EEG windows">
+<div class="topline"><span>One second of EEG</span><a id="plot" href="{{url:plot}}">{{icon:plot}} Original plot</a></div>
+<div class="timing-surface">
+<div class="bands"><span>Correct on inspected trials</span><span class="feedback-key">Possible feedback</span></div>
+<div class="windows" role="group" aria-label="Separate decoder fits">
+<div class="measured">
+<div class="measure-label"><div class="count"><strong>82</strong><span> / 120</span></div>2.5–3.5 s</div>
+<div class="track"><span class="interval"></span></div>
+<button type="button" id="early" aria-label="End at 3.5 s" aria-pressed="true" hidden></button>
+</div>
+<div class="measured">
+<div class="measure-label"><div class="count"><strong>99</strong><span> / 120</span></div>3.25–4.25 s</div>
+<div class="track"><span class="interval"><span class="extent">0.75 s<span class="sr"> of possible feedback</span></span></span></div>
+<button type="button" id="late" aria-label="End at 4.25 s" aria-pressed="false" hidden></button>
+</div>
+</div>
+<div class="ruler">
+<svg viewBox="0 0 500 100" aria-hidden="true" preserveAspectRatio="none" class="units">{{units}}</svg>
+<div class="ticks"><span>2 s</span><span>3 s</span><span>3.5 s</span><span>4 s</span></div>
+</div>
+<div class="time-guide" hidden>
+<label for="window">Move window</label>
+<div class="rail" id="rail">
+<div class="band" aria-hidden="true">{{icon:exchange}}</div>
+<input id="window" aria-label="Move the one-second window, in seconds after trial onset" aria-describedby="window-help" type="range" min="350" max="425" step="1" value="350">
+</div>
+</div>
+</div>
+<div class="result" aria-live="polite" aria-atomic="true" hidden>
+<div><b id="times">2.5 to 3.5 s</b> <span class="selection"><strong id="score">82</strong><span class="denom">/120</span> <span id="score-note">correct</span></span></div>
+<span id="overlap">The window ends at the assumed start of feedback.</span>
+</div>
+<figcaption id="window-help" class="note">We fitted a separate decoder to each window. Feedback onset wasn’t recorded, so we assumed it began at 3.5 s.</figcaption>
+</figure>

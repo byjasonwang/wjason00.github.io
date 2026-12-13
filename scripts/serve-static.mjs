@@ -12,6 +12,9 @@ const contentTypes = new Map([
   ['.json', 'application/json; charset=utf-8'],
   ['.mp4', 'video/mp4'],
   ['.png', 'image/png'],
+  ['.jpg', 'image/jpeg'],
+  ['.jpeg', 'image/jpeg'],
+  ['.txt', 'text/plain; charset=utf-8'],
   ['.svg', 'image/svg+xml'],
   ['.webp', 'image/webp'],
   ['.woff', 'font/woff'],
@@ -65,7 +68,12 @@ const server = createServer((request, response) => {
     if (!stats.isFile()) throw new Error('Not a file');
     size = stats.size;
   } catch {
-    response.writeHead(404).end('Not found');
+    // Match Pages for an unknown HTML route, without serving HTML as an image or script.
+    if(request.headers.accept?.includes('text/html') && fileFor('/404.html')){
+      response.writeHead(404, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
+      if(request.method==='HEAD')response.end();
+      else createReadStream(fileFor('/404.html')).on('error',()=>response.destroy()).pipe(response);
+    }else response.writeHead(404).end('Not found');
     return;
   }
 

@@ -1,0 +1,13 @@
+<figure class="edge-figure" hidden>
+<div class="mesh-readout"><label for="edge-t">Blend weight <var>t</var></label><output id="edge-weight" for="edge-t">0.50</output></div>
+<svg viewBox="0 0 340 228" role="img" aria-label="A line between the two blended distances. The open circle marks the zero crossing." aria-describedby="edge-value">
+<path class="graph-paper" d="M42 21H305M42 48H305M42 75H305M42 102H305M42 156H305M42 183H305M106 21V183M170 21V183M234 21V183"/>
+<path class="graph-rule" d="M42 21V183M298 21V183M42 129H305"/>
+<g text-anchor="end"><text x="33" y="26">+4</text><text x="33" y="80">+2</text><text x="33" y="134">0</text><text x="33" y="188">−2</text></g>
+<g text-anchor="middle"><text x="42" y="205">1</text><text x="106" y="205">2</text><text x="170" y="205">3</text><text x="234" y="205">4</text><text x="298" y="205">5</text><text x="170" y="224">Position</text></g>
+<g id="edge-line"><path d="M42 129L298 21"/><circle cx="42" cy="129" r="4"/><circle cx="298" cy="21" r="4"/></g>
+<path id="edge-guide" d="M0 129V184"/><circle id="edge-zero" cy="129" cx="106" r="6"/>
+</svg>
+<input type="range" id="edge-t" min="0" max="100" step="1" value="50" aria-describedby="edge-value">
+<div class="mesh-places" role="group" aria-label="Choose a blend weight"><button type="button" data-edge="0">0</button><button type="button" data-edge="50">½</button><button type="button" data-edge="75">¾</button><button type="button" data-edge="100">1</button></div>
+<figcaption><output for="edge-t" id="edge-value"></output> This is the exact two-sample example above. The recording uses 30 discrete weights.</figcaption></figure>

@@ -1,613 +1,218 @@
 <!doctype html>
-<html lang="en-GB">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-jt1dbfHWskI7LBVpfoLeiVBE15TU7zJXgf+j1LJKJVM='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src 'self'; connect-src 'none'"
-    />
-    <meta
-      name="description"
-      content="Jason Wang studies neuroscience at UCL. Explore his computational projects and NAACL workshop mentorship."
-    />
-    <meta name="author" content="Jason Wang" />
-    <meta
-      name="theme-color"
-      content="#eef3ef"
-      media="(prefers-color-scheme: light)"
-    />
-    <meta
-      name="theme-color"
-      content="#0e211c"
-      media="(prefers-color-scheme: dark)"
-    />
-    <link rel="canonical" href="https://jasonwang.uk/" />
-    <link rel="alternate" type="application/rss+xml" title="Jason Wang’s research blog" href="./blog/feed.xml" />
-    <meta property="og:site_name" content="Jason Wang" />
-    <meta property="og:locale" content="en_GB" />
-    <meta
-      property="og:title"
-      content="Jason Wang | Neuroscience at UCL"
-    />
-    <meta
-      property="og:description"
-      content="Jason Wang studies neuroscience at UCL. Explore his computational projects and NAACL workshop mentorship."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://jasonwang.uk/" />
-    <meta
-      property="og:image"
-      content="https://jasonwang.uk/assets/og-portfolio.png?v=custom-domain"
-    />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Jason Wang, Neuroscience at UCL, with a point-cloud rendering of a fetal brain atlas surface"
-    />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="Jason Wang | Neuroscience at UCL"
-    />
-    <meta
-      name="twitter:description"
-      content="Jason Wang studies neuroscience at UCL. Explore his computational projects and NAACL workshop mentorship."
-    />
-    <meta
-      name="twitter:image"
-      content="https://jasonwang.uk/assets/og-portfolio.png?v=custom-domain"
-    />
-    <meta
-      name="twitter:image:alt"
-      content="Jason Wang, Neuroscience at UCL, with a point-cloud rendering of a fetal brain atlas surface"
-    />
-    <title>Jason Wang | Neuroscience at UCL</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="./assets/portfolio/experience-home.css?v=20261126-event" />
-    <link rel="stylesheet" href="./assets/portfolio/g27-explainer.css?v=20261030-morpher-eeg" />
-    <!--
-      Self-hosted under font-src 'self'; nothing is fetched from a CDN. crossorigin
-      is required even same-origin — fonts are always fetched in CORS mode, and a
-      preload without it lands in a separate cache partition and downloads twice.
-    -->
-    <link
-      rel="preload"
-      href="./assets/fonts/source-sans-3-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="./assets/fonts/source-sans-3-600.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <link
-      rel="preload"
-      href="./assets/fonts/dm-mono-400.woff2"
-      as="font"
-      type="font/woff2"
-      crossorigin
-    />
-    <script src="./theme.js"></script>
-    <script type="module" src="./assets/portfolio/experience-home.js?v=20261210-atlas"></script>
-    <!--
-      Structured data is inline, so the CSP above carries its sha256 hash.
-      After editing this block, regenerate the hash with:
-        node scripts/csp-hash.mjs index.html
-      and paste the printed value into the script-src directive.
-    -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "url": "https://jasonwang.uk/",
-        "name": "Jason Wang | Neuroscience at UCL",
-        "inLanguage": "en-GB",
-        "mainEntity": {
-          "@type": "Person",
-          "name": "Jason Wang",
-          "url": "https://jasonwang.uk/",
-          "jobTitle": "Neuroscience undergraduate and research assistant",
-          "description": "Neuroscience undergraduate at UCL, interested in neural circuits, population activity and computational models.",
-          "knowsAbout": [
-            "developmental neuroscience",
-            "computational modelling",
-            "reaction-diffusion systems",
-            "signed distance fields",
-            "scientific software"
-          ],
-          "sameAs": [
-            "https://github.com/byjasonwang",
-            "https://www.linkedin.com/in/-jasonwang/"
-          ],
-          "affiliation": {
-            "@type": "CollegeOrUniversity",
-            "name": "University College London"
-          }
-        }
-      }
-    </script>
-    <link rel="stylesheet" href="./assets/portfolio/spatial/portal.css?v=20261111-years" />
-    <link rel="stylesheet" href="./assets/portfolio/journey/journey.css?v=20261129-refinement" />
-    <link rel="stylesheet" href="./assets/portfolio/polish.css?v=20261112" />
-    <link rel="stylesheet" href="./assets/portfolio/project-exhibit.css?v=20261116" />
-    <link rel="stylesheet" href="./assets/portfolio/instrument.css?v=20261126" />
-  </head>
-  <body class="xp">
-    <a class="xp-skip" href="#main">Skip to main content</a>
-    <header class="xp-header" id="top">
-      <p class="xp-announcement">
-        Notes from <strong>Anthropic in London: AI and Science</strong> (<time datetime="2026-12-08">8 December</time>):
-        <a href="./blog/anthropic-in-london-ai-and-science/">read the write-up</a>.
-      </p>
-      <div class="xp-bar">
-        <a class="xp-bar__name" href="#top">Jason Wang</a>
-        <nav class="xp-bar__nav" aria-label="Sections of this page">
-          <a href="#projects">Work</a>
-          <a href="#about">About</a>
-          <a href="./work.html#selected-work">Research</a>
-          <a href="#contact">Contact</a>
-        </nav>
-        <button class="xp-theme" type="button" data-theme-toggle aria-label="Switch colour theme">
-          <span aria-hidden="true">◐</span>
-        </button>
-      </div>
-    </header>
-
-    <main id="main" tabindex="-1">
-      <section class="atlas" aria-labelledby="home-title" data-atlas>
-        <div class="atlas__stage">
-          <img
-            class="atlas__fallback"
-            src="./assets/portfolio/brain-surface.svg"
-            alt="Points sampled from a week-36 fetal white-matter atlas surface, drawn as a static outline of the brain"
-            width="900"
-            height="900"
-          />
-          <canvas
-            id="portfolio-scene"
-            class="atlas__canvas"
-            tabindex="0"
-            role="img"
-            aria-label="Interactive atlas surface: 4,096 points from a week-36 fetal white-matter atlas"
-            aria-describedby="scene-help"
-          ></canvas>
-          <p class="atlas__probe" data-probe aria-hidden="true">Drag to turn</p>
-        </div>
-
-        <div class="atlas__copy">
-          <h1 id="home-title">Jason Wang</h1>
-          <p class="atlas__lede">
-            Neuroscience student at UCL. I build models, signal analyses and
-            scientific software for looking at brains.
-          </p>
-        </div>
-
-        <nav class="atlas__index" aria-label="Projects">
-          <ul>
-            <li><a href="#work-model-morpher" data-scene-project="model-morpher"><span class="atlas__name">Model Morpher</span><span class="atlas__verb">Play</span></a></li>
-            <li><a href="#work-morphliner" data-scene-project="morphliner"><span class="atlas__name">Morphliner</span><span class="atlas__verb">Play</span></a></li>
-            <li><a href="#work-fly" data-scene-project="fly"><span class="atlas__name">Fly circuit</span><span class="atlas__verb">Play</span></a></li>
-            <li><a href="#work-morphbrain" data-scene-project="morphbrain"><span class="atlas__name">MorphBrain</span><span class="atlas__verb">Try</span></a></li>
-            <li><a href="#work-g27" data-scene-project="g27"><span class="atlas__name">EEG decoding</span><span class="atlas__verb">Figure</span></a></li>
-          </ul>
-          <div class="atlas__peek" data-peek aria-hidden="true">
-            <img data-peek-for="model-morpher" src="./assets/portfolio/model-morpher.webp" alt="" width="840" height="620" loading="lazy" decoding="async" />
-            <img data-peek-for="morphliner" src="./assets/portfolio/morphliner-poster.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async" />
-            <img data-peek-for="fly" src="./assets/portfolio/fly-preview-20261020.webp" alt="" width="1280" height="720" loading="lazy" decoding="async" />
-            <img data-peek-for="morphbrain" src="./assets/portfolio/morphbrain-feature.svg" alt="" width="1000" height="760" loading="lazy" decoding="async" />
-            <img data-peek-for="g27" src="./assets/portfolio/g27-peek.svg" alt="" width="640" height="480" loading="lazy" decoding="async" />
-          </div>
-        </nav>
-
-        <div class="atlas__foot">
-          <p class="atlas__caption">
-            <span>Interactive atlas surface study</span>
-            <button class="atlas__source-btn" type="button" popovertarget="atlas-source">About this surface</button>
-          </p>
-          <p class="atlas__help" id="scene-help">
-            <span class="atlas__help-fine">Move over the surface, drag to turn it, or focus it and use the arrow keys. Home resets the view.</span>
-            <span class="atlas__help-touch">Drag sideways across the surface to turn it.</span>
-          </p>
-          <p class="atlas__readout" data-readout aria-live="off"><span data-readout-points>4,096 points</span> <span data-readout-view></span></p>
-          <button class="atlas__reset" type="button" data-reset-scene>Reset view</button>
-        </div>
-
-        <div class="atlas__source" id="atlas-source" popover>
-          <p>
-            4,096 vertices sampled from the week-36 population-average white-matter
-            surface of the <a href="https://doi.org/10.12751/g-node.qj5hs7" target="_blank" rel="noreferrer">dHCP fetal surface atlas</a> (CC0).
-          </p>
-          <p>
-            The way points glow and part around your cursor is interface artwork.
-            It is not neural activity, biological dynamics or development, and the
-            display orientation is not anatomically validated.
-          </p>
-          <p><a href="./assets/portfolio/brain-surface-source.json">Sampling and source record (JSON)</a></p>
-          <button type="button" popovertarget="atlas-source" popovertargetaction="hide">Close</button>
-        </div>
-      </section>
-
-      <section class="recent" id="recent" aria-labelledby="recent-title">
-        <h2 id="recent-title">Recently</h2>
-        <ul class="recent__list">
-          <li class="recent__item">
-            <p class="recent__meta"><time datetime="2026-11-07">7–8 Nov 2026</time><span>Oxford Neurotech Hackathon, Medtech stream</span></p>
-            <h3>NeuroPersona</h3>
-            <p>
-              Built by a team of four. I worked on the avatar’s facial expression and gaze.
-            </p>
-            <ol class="recent__flow" aria-label="How the NeuroPersona demo works">
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2-6 3 12 3-9 2 3h6"/></svg>
-                <b>Recorded activity</b>
-                <span>Motor cortex, one participant, from an archived recording</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h6m0 0 5-5h7M9 12l5 5h7"/></svg>
-                <b>Two separate decodes</b>
-                <span>A word, and an attempted facial movement</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 12 3 3 5-6M15 9l5 5m0-5-5 5"/></svg>
-                <b>Confirm or reject</b>
-                <span>Keep the movement, or play the word with a neutral face</span>
-              </li>
-              <li>
-                <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9 10h.01M15 10h.01M8.8 14.2c1.8 1.9 4.6 1.9 6.4 0"/></svg>
-                <b>Synthetic avatar</b>
-                <span>Says the word with the chosen face</span>
-              </li>
-            </ol>
-            <p class="recent__limit">
-              A replay of archived public recordings (Willett et al., 2023), not live
-              decoding. The word and the smile come from separate trials composed for
-              playback, and the presenter operates Confirm and Reject manually. The portrait
-              is fictional, the smile is interpolated and the voice is a stand-in.
-            </p>
-          </li>
-          <li class="recent__item">
-            <p class="recent__meta"><time datetime="2026">2026</time><span>Development prototype</span></p>
-            <h3>Countermere</h3>
-            <figure class="recent__shot">
-              <a href="https://countermere.com/" target="_blank" rel="noreferrer">
-                <img src="./assets/portfolio/recent/countermere-example.webp" width="968" height="672" loading="lazy" decoding="async" alt="Capture of the Countermere example: a timeline of three NATO summit declarations, Vilnius 2023, Washington 2024 and The Hague 2025, beside the previous assessment and an updated assessment marked as an AI draft, with buttons to read each source." />
-              </a>
-              <figcaption>The public example on countermere.com.</figcaption>
-            </figure>
-            <p>
-              Countermere helps analysts update geopolitical assessments. It sets a new
-              statement against earlier evidence, drafts what changes and what holds, and
-              lets you check the sources.
-            </p>
-            <p class="recent__limit">
-              The public example is a development example, not a customer’s assessment.
-              It runs in your browser and makes no model call.
-            </p>
-            <p class="recent__links"><a href="https://countermere.com/" target="_blank" rel="noreferrer">countermere.com</a></p>
-          </li>
-          <li class="recent__item">
-            <p class="recent__meta"><time datetime="2026-11-21">21–22 Nov 2026</time><span>SoTA Hackathon, London</span></p>
-            <h3>Depth-electrode placement</h3>
-            <p>
-              Team project exploring whether optimising stereo-EEG depth-electrode layouts
-              jointly improves simulated seizure coverage over greedy one-shaft-at-a-time
-              selection.
-            </p>
-            <ol class="recent__flow" aria-label="What the depth-electrode project explored">
-              <li>
-                <b>Joint trajectory search</b>
-                <span>Compared globally optimised multi-shaft layouts against sequential greedy placement on an open head model</span>
-              </li>
-              <li>
-                <b>Accelerated forward modelling</b>
-                <span>Built a GPU five-tissue head pipeline and fast coverage search to explore layouts interactively</span>
-              </li>
-              <li>
-                <b>Recorded-seizure check</b>
-                <span>Evaluated a simplified dipole forward model against held-out depth contacts from recorded focal seizures</span>
-              </li>
-            </ol>
-            <p class="recent__limit">
-              Exploratory hackathon prototype on one published head model (Dessert et al.,
-              2023), not clinical planning; full multi-tissue validation on recorded seizures
-              remains open.
-            </p>
-          </li>
-        </ul>
-      </section>
-
-<section class="portal" id="projects" aria-labelledby="portal-title">
-  <header class="portal-opening">
-    <h2 id="portal-title"><span>Selected work</span></h2>
-    <ul class="portal-index" aria-label="Projects on this page">
-      <li><a href="#work-model-morpher">
-        <span class="portal-index-media"><img src="/assets/portfolio/morpher-intermediate-preview.webp"
-          alt="" data-preview-alt="A saved intermediate surface in the dentate gyrus to whole mouse brain recording."
-          width="1024" height="576" loading="lazy" decoding="async"></span>
-        <span class="portal-index-text">
-          <span class="portal-index-row"><strong>Model Morpher</strong><span class="portal-index-year">2026</span></span>
-          <span class="portal-index-field">Geometry / Python</span>
-          <span class="portal-index-line">A saved intermediate at 2.67 s in the dentate gyrus to whole mouse brain blend.</span>
-        </span>
-      </a></li>
-      <li><a href="#work-morphliner"><span class="portal-index-media"><img src="/assets/portfolio/journey/morphliner/f001.webp" alt="" width="1200" height="676" loading="lazy" decoding="async"></span><span class="portal-index-text"><span class="portal-index-row"><strong>Morphliner</strong><span class="portal-index-year">2026</span></span><span class="portal-index-field">3D editor / browser</span><span class="portal-index-line">You place camera keyframes on a scene, and it exports the move as a video file.</span></span></a></li>
-      <li><a href="#work-g27">
-        <span class="portal-index-media"><img src="/assets/portfolio/g27/timing-original.png"
-          alt="" data-preview-figure data-preview-alt="The team’s scoring curve stays close to chance through about 3 seconds, then rises."
-          width="1720" height="980" loading="lazy" decoding="async"></span>
-        <span class="portal-index-text">
-          <span class="portal-index-row"><strong>EEG decoding</strong><span class="portal-index-year">2026</span></span>
-          <span class="portal-index-field">EEG / team BCI project</span>
-          <span class="portal-index-line">The team’s scores on later training trials, with feedback onset assumed.</span>
-        </span>
-      </a></li>
-      <li><a href="#work-fly">
-        <span class="portal-index-media"><img src="/assets/portfolio/fly-paired-comparison.svg"
-          alt="" data-preview-figure data-preview-alt="Paired MN9 spike counts with Roundup’s outgoing connections intact and cut, at three strengths."
-          width="302" height="360" loading="lazy" decoding="async"></span>
-        <span class="portal-index-text">
-          <span class="portal-index-row"><strong>Fly circuit</strong><span class="portal-index-year">2026</span></span>
-          <span class="portal-index-field">Whole-brain model</span>
-          <span class="portal-index-line">Cutting Roundup’s outputs reduced MN9 spiking in all 15 paired simulations.</span>
-        </span>
-      </a></li>
-      <li><a href="#work-morphbrain">
-        <span class="portal-index-media"><img src="/assets/portfolio/morphbrain-feature.svg"
-          alt="" data-preview-figure data-preview-alt="Signal fields in model tissue beside the regions assigned by the default simulation."
-          width="1000" height="760" loading="lazy" decoding="async"></span>
-        <span class="portal-index-text">
-          <span class="portal-index-row"><strong>MorphBrain</strong><span class="portal-index-year">2026</span></span>
-          <span class="portal-index-field">Patterning / interactive model</span>
-          <span class="portal-index-line">Three illustrative tissue regions assigned by a model under SHH and BMP signalling.</span>
-        </span>
-      </a></li>
-    </ul>
-    <div class="portal-opening-foot"><p>Pick a project, or scroll to go through all five in order.</p><a href="#work-model-morpher">Browse all five</a></div>
-  </header>
-
-  <nav class="portal-wayfinder" aria-label="Selected projects">
-    <a href="#work-model-morpher">Morpher</a><a href="#work-morphliner">Morphliner</a><a href="#work-g27">EEG</a><a href="#work-fly" aria-label="Fly circuit">Fly</a><a href="#work-morphbrain">MorphBrain</a>
-  </nav>
-
-  <article class="portal-scene portal-morpher" id="work-model-morpher" aria-labelledby="portal-morpher-title">
-    <div class="portal-morpher-head"><p class="portal-kicker">Geometry / Python</p><h3 class="portal-title" id="portal-morpher-title">Model <br>Morpher</h3><p class="portal-project-name">A Python tool that generates the shapes in between two meshes.</p></div>
-    <div class="portal-surface" data-surface>
-      <img class="portal-surface-poster" src="/assets/portfolio/model-morpher.webp" width="840" height="620" loading="lazy" decoding="async" alt="Static preview from the saved Model Morpher rendering; this poster does not indicate the selected interactive frame.">
-      <canvas tabindex="-1" aria-label="Saved Model Morpher surface. Drag or use the arrow keys to rotate; Home resets the view."></canvas>
-      <span class="portal-drag-hint" aria-hidden="true">Drag to turn</span>
-      <div class="portal-surface-tools" hidden>
-        <div class="portal-frame-pick" role="group" aria-label="Saved surface"><button type="button" data-frame="0" aria-pressed="false"><span>Start</span><small>Frame 0</small></button><button type="button" data-frame="15" aria-pressed="true"><span>Middle</span><small>Frame 15</small></button><button type="button" data-frame="29" aria-pressed="false"><span>End</span><small>Frame 29</small></button></div>
-        <div class="portal-display"><button type="button" data-wire aria-pressed="false">Wireframe</button><button type="button" data-reset>Reset view</button></div>
-      </div>
-    </div>
-    <div class="portal-morpher-caption"><p data-surface-cap>Static saved rendering. The full sequence is in the recording.</p><p class="portal-limit">Geometric interpolation, not anatomical correspondence or development. Inspect shows three exact saved surfaces; the recording shows the whole sequence.</p></div>
-    <div class="portal-project-foot"><p>I built a Python tool that generates the shapes in between two meshes, even when their topology differs, by blending their signed distance fields. Here it runs from the dentate gyrus to the whole mouse brain, using the Allen Mouse CCF through BrainGlobe.</p><div class="portal-links"><a href="/work.html#model-morpher">Full account</a><a href="/blog/morphing-brain-meshes/">How the mesh blend works</a><a href="https://github.com/byjasonwang/model-morpher" target="_blank" rel="noreferrer">Code on GitHub</a></div></div>
-    <details class="portal-film-details"><summary>Watch the full sequence <span>5.5 s</span></summary><figure><video controls playsinline muted preload="none" width="1280" height="960" poster="/assets/portfolio/spatial/portal-media/morpher-middle.jpg" aria-label="Model Morpher recording: dentate gyrus to whole mouse brain, 5.5 seconds"><source src="/assets/model-morpher/dentate-to-brain.mp4" type="video/mp4"><a href="/assets/model-morpher/dentate-to-brain.mp4">Download the recording</a></video><figcaption>Full sequence, 5.5 s: dentate gyrus to whole mouse brain. Poster is a still from the recording at 2.67 s.</figcaption></figure></details>
-  </article>
-
-  <article class="portal-scene portal-cinema morphliner-study" id="work-morphliner" aria-labelledby="portal-morphliner-title">
-  <header class="morphliner-head">
-    <h3 class="portal-title" id="portal-morphliner-title">Morphliner</h3>
-    <p class="morphliner-intro">A 3D editor in the browser. You place camera keyframes on a scene, and it exports the move as a video file. The film here is one of those exports.</p>
-  </header>
-
-  <div class="morphliner-workspace">
-    <figure class="portal-film morphliner-film">
-      <video controls playsinline muted preload="none" width="1280" height="720" poster="/assets/portfolio/spatial/studio-media/morphliner-export.jpg" aria-label="Animation exported from Morphliner: the Trainer camera sequence, 6.5 seconds" data-morphliner-video>
-        <source src="/assets/portfolio/morphliner-demo.mp4" type="video/mp4">
-        <a href="/assets/portfolio/morphliner-demo.mp4">Download the exported film</a>
-      </video>
-      <figcaption>Exported film, 6.5 s: the Trainer camera sequence.</figcaption>
-    </figure>
-
-    <div class="morphliner-inspect" data-morphliner-inspect hidden>
-      <div class="morphliner-filmstrip" role="group" aria-label="Pause the exported film at a saved still">
-        <button type="button" data-morphliner-time="0.5" aria-pressed="false" aria-label="Pause the exported film at 0.5 seconds">
-          <img src="/assets/portfolio/spatial/morphliner-media/frame-050.jpg" width="320" height="180" loading="lazy" decoding="async" alt="">
-          <span>0.5 s</span>
-        </button>
-        <button type="button" data-morphliner-time="3.25" aria-pressed="false" aria-label="Pause the exported film at 3.25 seconds">
-          <img src="/assets/portfolio/spatial/morphliner-media/frame-325.jpg" width="320" height="180" loading="lazy" decoding="async" alt="">
-          <span>3.25 s</span>
-        </button>
-        <button type="button" data-morphliner-time="5.75" aria-pressed="false" aria-label="Pause the exported film at 5.75 seconds">
-          <img src="/assets/portfolio/spatial/morphliner-media/frame-575.jpg" width="320" height="180" loading="lazy" decoding="async" alt="">
-          <span>5.75 s</span>
-        </button>
-      </div>
-      <p class="morphliner-inspect-note" role="status" data-morphliner-status>Select a still to pause the film at that moment.</p>
-    </div>
-  </div>
-
-  <div class="morphliner-foot">
-    <div class="portal-links">
-      <a href="https://morphliner.com/" target="_blank" rel="noreferrer">morphliner.com</a>
-      <a href="/work.html#morphliner">Full account</a>
-      <a href="/work.html#morphliner-shape-study">Compare the trainer shapes</a>
-      <a href="/assets/portfolio/morphliner-demo.mp4" download>Download the film</a>
-    </div>
-    <details class="portal-editor morphliner-editor">
-      <summary>Inside the editor</summary>
-      <img src="/assets/portfolio/morphliner-editor.jpg" width="1280" height="720" loading="lazy" decoding="async" alt="Screenshot of the Morphliner editor in a browser, with a 3D scene and camera keyframes.">
-      <p>The editor view is a screenshot, not a live editing session.</p>
-    </details>
-  </div>
-</article>
-
-  <article class="portal-scene portal-eeg" id="work-g27" aria-labelledby="portal-eeg-title" data-window="35">
-    <header><p class="portal-kicker">EEG / team BCI project</p><h3 class="portal-title" id="portal-eeg-title">EEG <br>decoding</h3><p class="portal-eeg-question">When does EEG imagery become decodable?</p><p class="eeg-contribution">A team BCI project. I contributed evaluation pull requests and obtained and relayed the organisers' scoring rules. The figure is the team's, unchanged.</p></header>
-    <div class="portal-eeg-body"><figure class="portal-eeg-figure"><img src="/assets/portfolio/g27/timing-original.png" width="1720" height="980" loading="lazy" decoding="async" alt="Team figure: later training trials correct, in percent, against decision time from 0 to 8 s. The line stays near 50% chance until about 3 s, then rises to around 80%. Marked points: 82/120 at +3.5 s and 99/120 at +4.25 s."><figcaption><span>The team's original timing figure</span><a href="/assets/portfolio/g27/timing-original.png" data-enlarge>Enlarge figure</a></figcaption></figure>
-    <figure class="exhibit-eeg-source"><img src="/assets/portfolio/g27/timing-original.png" width="1720" height="980" loading="lazy" decoding="async" alt="Team figure: later training trials correct, in percent, against decision time from 0 to 8 s. The line stays near 50% chance until about 3 s, then rises to around 80%. Marked points: 82/120 at +3.5 s and 99/120 at +4.25 s."><figcaption>The team's original timing figure, unchanged. <a href="/assets/portfolio/g27/timing-original.png">Open full-size figure</a></figcaption></figure>
-    <div class="portal-window-pick" role="group" aria-label="Decision time" hidden><button type="button" data-window="35" aria-pressed="true"><strong>+3.5 s</strong><span>82/120</span></button><button type="button" data-window="425" aria-pressed="false"><strong>+4.25 s</strong><span>99/120</span></button></div>
-    <div class="portal-protocol" aria-label="Trial protocol, 0 to 8 seconds, with the selected one-second window"><div class="portal-protocol-track" aria-hidden="true"><span></span><span></span><span></span><i></i></div><ol><li>Get ready, 0–2 s</li><li>Imagery, 2–3.5 s</li><li>Feedback may be on from 3.5 s (assumed)</li></ol></div>
-    <p class="portal-window-note" aria-live="polite"><span data-window-note="35">The 1 s window 2.5–3.5 s ends where feedback is assumed to begin.</span><span data-window-note="425">The 1 s window 3.25–4.25 s overlaps the assumed feedback by 0.75 s.</span></p>
-    <p class="portal-limit">Both scores are from later training trials we had already inspected, with a separate fit for each shifted 1 s window. Not a held-out gain. 3 people, 6 sessions.</p></div>
-    <div class="portal-project-foot"><div><details class="portal-method-note"><summary>Selector result</summary><p>A selector choosing settings from the 60 calibration trials per session scored 75/120, below 82/120 for fixed CSP.</p></details></div><div class="portal-links"><a href="/work.html#g27">Methods and second figure</a><a href="/assets/portfolio/g27/timing-original.png">Full-size figure</a></div></div>
-  </article>
-
-  <article class="portal-scene portal-fly fly-study" id="work-fly" aria-labelledby="portal-fly-title">
-    <header class="fly-head">
-      <p class="portal-kicker">Whole-brain model / fly circuit</p>
-      <h3 class="portal-title fly-title" id="portal-fly-title">Fly <br>circuit</h3>
-      <div class="fly-claim">
-        <p>In a 127,400-neuron implementation of <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11446845/">Shiu et al.’s 2024 fly model</a>, cutting Roundup’s outputs reduced MN9 spiking in all 15 paired comparisons.</p>
-        <p class="portal-limit fly-limit">A model simulation, not feeding behaviour and not an animal experiment.</p>
-      </div>
-    </header>
-
-    <div class="fly-stage">
-      <div class="fly-bar">
-        <ul class="fly-neuron-key" aria-label="Neuron colours">
-          <li class="is-roundup"><span class="fly-stroke" aria-hidden="true"></span>Roundup</li>
-          <li class="is-mn9"><span class="fly-stroke" aria-hidden="true"></span>MN9</li>
-        </ul>
-        <div class="fly-gain" role="group" aria-label="Recurrent gain" data-fly-gain hidden>
-          <span class="fly-gain-label" aria-hidden="true">Recurrent gain</span>
-          <button type="button" data-gain="0.8" aria-pressed="false">0.8</button>
-          <button type="button" data-gain="1.0" aria-pressed="true">1.0</button>
-          <button type="button" data-gain="1.2" aria-pressed="false">1.2</button>
-        </div>
-      </div>
-
-      <figure class="fly-anatomy">
-        <div class="fly-plate">
-          <img src="/assets/portfolio/spatial/fly-media/neuron-portrait-web.svg" width="570" height="480" loading="lazy" decoding="async" alt="Reconstructed skeletons of Roundup, in violet, and MN9, in teal, with every reconstructed edge drawn in a common source X–Z projection.">
-        </div>
-        <div class="fly-scale" aria-label="Scale bar: 50 micrometres; source X-Z projection"><span class="fly-scale-measure"><span class="fly-scale-line" aria-hidden="true"></span><span>50 &micro;m</span></span><span>Source X-Z projection</span></div>
-        <figcaption>Roundup and MN9 reconstructed neurons from FlyWire v630. Static source X-Z projection showing shape, not activity. <a href="#fly-neuron-sources">Sources and scope</a>.</figcaption>
-      </figure>
-
-      <figure class="fly-result" aria-labelledby="fly-result-title">
-        <div class="fly-result-head">
-          <h4 id="fly-result-title">MN9 spikes in one simulated second</h4>
-          <ul class="fly-legend" aria-label="Markers">
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" class="fly-mark-intact"/></svg>Roundup intact</li>
-            <li><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" class="fly-mark-cut"/></svg>Roundup outputs cut</li>
-          </ul>
-        </div>
-        <div class="fly-chart" data-fly-chart>
-          <img class="fly-fallback" src="/assets/portfolio/fly-paired-comparison.svg" width="302" height="360" loading="lazy" decoding="async" alt="MN9 spiking with Roundup intact and with its outputs cut, for all 15 paired comparisons. Spiking is lower with the outputs cut in every pair.">
-        </div>
-        <p class="fly-sr" aria-live="polite" data-fly-status></p>
-        <figcaption>Each row is one pair: the same input seed (0–4) run twice, once intact and once with all of Roundup's outgoing weights set to zero and its incoming weights retained. Input seeds are simulation inputs, not animals. This is one model under one exploratory input regime, not biological validation. Full counts are in the table below.</figcaption>
-      </figure>
-    </div>
-
-    <div class="fly-foot">
-      <details class="fly-disclosure">
-        <summary>All 15 paired comparisons</summary>
-        <div class="fly-table-wrap">
-          <table class="fly-table">
-            <caption>MN9 spikes in one simulated second, Roundup intact and with its outputs cut.</caption>
-            <thead><tr><th scope="col">Recurrent gain</th><th scope="col">Input seed</th><th scope="col">Intact</th><th scope="col">Outputs cut</th></tr></thead>
-            <tbody>
-              <tr><td>0.8</td><th scope="row">0</th><td>49</td><td>24</td></tr>
-              <tr><td>0.8</td><th scope="row">1</th><td>31</td><td>16</td></tr>
-              <tr><td>0.8</td><th scope="row">2</th><td>36</td><td>19</td></tr>
-              <tr><td>0.8</td><th scope="row">3</th><td>25</td><td>12</td></tr>
-              <tr><td>0.8</td><th scope="row">4</th><td>33</td><td>21</td></tr>
-              <tr><td>1.0</td><th scope="row">0</th><td>67</td><td>50</td></tr>
-              <tr><td>1.0</td><th scope="row">1</th><td>52</td><td>47</td></tr>
-              <tr><td>1.0</td><th scope="row">2</th><td>65</td><td>51</td></tr>
-              <tr><td>1.0</td><th scope="row">3</th><td>58</td><td>37</td></tr>
-              <tr><td>1.0</td><th scope="row">4</th><td>68</td><td>45</td></tr>
-              <tr><td>1.2</td><th scope="row">0</th><td>76</td><td>61</td></tr>
-              <tr><td>1.2</td><th scope="row">1</th><td>64</td><td>52</td></tr>
-              <tr><td>1.2</td><th scope="row">2</th><td>77</td><td>54</td></tr>
-              <tr><td>1.2</td><th scope="row">3</th><td>80</td><td>56</td></tr>
-              <tr><td>1.2</td><th scope="row">4</th><td>75</td><td>50</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </details>
-      <details class="fly-disclosure" id="fly-neuron-sources">
-        <summary>Neuron sources and scope</summary>
-        <p><a href="/assets/portfolio/spatial/fly-media/neuron-portrait.svg">Download the labelled neuron figure</a></p>
-        <p>Exact saved Roundup (720575940623211725) and MN9 (720575940660219265) skeletons in shared source coordinates, with the existing 0.5 &micro;m display simplification. Every saved edge is retained. Source axes are not verified anatomical directions; no registration to the fly body is claimed. This is morphology, not activity, synapses or a signal route.</p>
-        <p>FlyWire Consortium / Schlegel et al. and Dorkenwald et al.; skeletons hosted by MRC LMB. FlyWire materialization 630, CC BY-NC 4.0. <a href="/demos/fly/">Source details in the explorer</a>.</p>
-      </details>
-      <details class="fly-disclosure">
-        <summary>Original figures</summary>
-        <ul class="fly-originals">
-          <li><a href="/assets/portfolio/fly-paired-comparison.svg">Original paired-comparison plot</a></li>
-          <li><a href="/assets/portfolio/fly-network-focus.svg">Original circuit schematic: outgoing edges cut, incoming retained</a></li>
-        </ul>
-      </details>
-      <div class="portal-links fly-links"><a href="/work.html#fly-circuit">Read the study</a><a href="/demos/fly/">Open the explorer</a></div>
-    </div>
-
-    <details class="portal-film-details fly-film"><summary>Separate illustrative replay <span>9.6 s</span></summary><figure><video controls playsinline muted preload="none" width="1280" height="720" poster="/assets/portfolio/fly-preview-20261020.webp" aria-label="Illustrative 3D fly replay, 9.6 seconds"><source src="/assets/portfolio/fly-preview-20261020.mp4" type="video/mp4"><a href="/assets/portfolio/fly-preview-20261020.mp4">Download the replay</a></video><figcaption>Illustrative, uncalibrated body movement from a separate archive, 9.6 s. Not synchronised with the 15 paired comparisons.</figcaption></figure></details>
-  </article>
-
-
-  <article class="portal-scene portal-brain" id="work-morphbrain" aria-labelledby="portal-brain-title">
-    <header><p class="portal-kicker">Patterning / interactive model</p><h3 class="portal-title" id="portal-brain-title">MorphBrain</h3><p class="portal-project-name">A patterning model that runs in the browser.</p></header>
-    <figure class="portal-brain-state"><img src="/assets/portfolio/morphbrain-feature.svg" width="1000" height="760" loading="lazy" decoding="async" alt="Contours of the SHH and BMP fields in the model tissue, beside the dorsal, intermediate and ventral identities computed from the same state."><figcaption>One saved state: field contours and the regional identities computed from them.</figcaption></figure>
-    <div class="portal-brain-invitation"><p>A patterning model that runs in the browser. Move or remove the SHH and BMP sources, and the regional identities it assigns change.</p><div class="portal-links"><button type="button" data-load-brain hidden>Load the model here</button><a href="/demos/morphbrain/">Open full model</a><a href="/work.html#morphbrain">Full account</a></div></div>
-    <div class="portal-brain-live" data-brain-slot hidden></div><p class="portal-brain-restart" hidden>The model loads into this frame only when you ask. This preview restarts when you leave it. Open the full model to keep working separately.</p>
-    <p class="portal-limit">Illustrative patterning; parameters not calibrated. The folding aim remains open.</p>
-  </article>
-  <dialog class="portal-dialog" aria-label="Team timing figure, full size"><form method="dialog"><button type="submit">Close figure</button></form><p class="portal-dialog-hint" id="portal-figure-pan-hint">Scroll to inspect the full-size figure. Keyboard: Tab to the figure, then use arrow keys.</p><div class="portal-dialog-pan" role="region" tabindex="0" aria-label="Full-size team timing figure" aria-describedby="portal-figure-pan-hint"><img width="1720" height="980" alt="Team figure: later training trials correct against decision time, 0 to 8 s, with 82/120 marked at +3.5 s and 99/120 at +4.25 s."></div></dialog>
+<html lang="en-GB" data-air="paper" data-light="day" data-leaf="home" data-section="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; script-src 'self' 'sha256-5wytm+VIZVqXw2m2jiVsx1QbDWv7g+YyfHGp1daqKcQ='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; frame-src 'self'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f8f3e7">
+<meta name="description" content="Jason Wang, neuroscience at UCL. EEG decoding, model evaluation and tools for comparing representations.">
+<title>Jason Wang · Neuroscience and NeuroAI</title>
+<meta name="author" content="Jason Wang">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Jason Wang’s research blog" href="/blog/feed.xml">
+<link rel="canonical" href="https://jasonwang.uk/">
+<meta property="og:site_name" content="Jason Wang">
+<meta property="og:locale" content="en_GB">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jasonwang.uk/">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="Jason Wang · Neuroscience and NeuroAI">
+<meta name="twitter:title" content="Jason Wang · Neuroscience and NeuroAI">
+<meta property="og:description" content="Jason Wang, neuroscience at UCL. EEG decoding, model evaluation and tools for comparing representations.">
+<meta name="twitter:description" content="Jason Wang, neuroscience at UCL. EEG decoding, model evaluation and tools for comparing representations.">
+<meta property="og:image" content="https://jasonwang.uk/assets/reading/share.png">
+<meta name="twitter:image" content="https://jasonwang.uk/assets/reading/share.png">
+<meta property="og:image:alt" content="Jason Wang, UCL Neuroscience and NeuroAI, beside an engraving of the week-36 dHCP atlas surface.">
+<meta name="twitter:image:alt" content="Jason Wang, UCL Neuroscience and NeuroAI, beside an engraving of the week-36 dHCP atlas surface.">
+<link rel="preload" href="/assets/reading/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/reading/dm-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://jasonwang.uk/",
+  "name": "Jason Wang · Neuroscience and NeuroAI",
+  "inLanguage": "en-GB",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Jason Wang",
+    "url": "https://jasonwang.uk/",
+    "description": "Jason Wang, neuroscience at UCL. EEG decoding, model evaluation and tools for comparing representations.",
+    "knowsAbout": [
+      "NeuroAI",
+      "EEG decoding",
+      "computational neuroscience",
+      "scientific software"
+    ],
+    "sameAs": [
+      "https://github.com/byjasonwang",
+      "https://www.linkedin.com/in/-jasonwang/"
+    ],
+    "affiliation": {
+      "@type": "CollegeOrUniversity",
+      "name": "University College London"
+    }
+  }
+}
+</script>
+<script src="/assets/reading/start.js"></script>
+<link rel="stylesheet" href="/assets/reading/site.css">
+</head>
+<body>
+<a class="skip" href="#main" tabindex="0">Skip to content</a>
+<header class="site-head" id="page-start">
+<div class="mast page">
+<a class="signature" href="/" aria-label="Jason Wang · Home" tabindex="0"><svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.25"><g transform="translate(25 25)"><ellipse rx="8.2" ry="22.4" transform="rotate(0)"/><ellipse rx="8.2" ry="22.4" transform="rotate(20)"/><ellipse rx="8.2" ry="22.4" transform="rotate(40)"/><ellipse rx="8.2" ry="22.4" transform="rotate(60)"/><ellipse rx="8.2" ry="22.4" transform="rotate(80)"/><ellipse rx="8.2" ry="22.4" transform="rotate(100)"/><ellipse rx="8.2" ry="22.4" transform="rotate(120)"/><ellipse rx="8.2" ry="22.4" transform="rotate(140)"/><ellipse rx="8.2" ry="22.4" transform="rotate(160)"/><circle r="3.2" fill="currentColor"/></g></svg><span class="inner-name">Jason Wang</span></a>
+<nav aria-label="Main">
+<a href="/work/" data-section-link="work" tabindex="0">Work</a><a href="/blog/" data-section-link="writing" tabindex="0">Writing</a><a href="/about/" data-section-link="about" tabindex="0">About</a><a class="email" href="mailto:jason.wang.25@ucl.ac.uk" tabindex="0">Email <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></a>
+</nav>
+<div class="lighting" role="group" aria-label="Appearance" hidden>
+<button type="button" class="appearance" id="air"><span class="to-sky"><svg viewBox="0 0 24 24" class="ico horizon" aria-hidden="true"><path d="M6.4 17.4h11.5a4.65 4.65 0 1 0-.7-9.23A6.5 6.5 0 0 0 4.75 10.5a3.55 3.55 0 0 0 1.65 6.9ZM7 20.8h9.6"/></svg>Sky</span><span class="to-paper"><svg viewBox="0 0 24 24" class="ico paper" aria-hidden="true"><path d="M4.5 1.7h10.1l5.1 5.2v15.4H4.5ZM14.5 2v5.1h4.7M8 11h8M8 14.5h8M8 18h5.2"/></svg>Paper</span></button>
+<button type="button" class="appearance" id="light"><span class="to-night"><svg viewBox="0 0 24 24" class="ico moon-icon" aria-hidden="true"><path d="M20.6 15.3A9.6 9.6 0 0 1 8.7 3.4a9.5 9.5 0 1 0 11.9 11.9ZM17 2v6m-3-3h6"/></svg>Night</span><span class="to-day"><svg viewBox="0 0 24 24" class="ico sun-icon" aria-hidden="true"><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2M17.4 12a5.4 5.4 0 1 1-10.8 0 5.4 5.4 0 1 1 10.8 0"/></svg>Day</span></button>
+</div>
+<div class="sr" role="status" id="light-status"></div>
+</div>
+</header>
+<main id="main" tabindex="-1"><article class="leaf" id="home" data-group="">
+<section id="top" aria-label="Introduction">
+<div class="cover-art">
+<div class="sky-back" aria-hidden="true"></div>
+<div class="hero page">
+<div class="intro">
+<div class="overline"><span></span>NeuroAI <b>/</b> London</div>
+<h1 id="home-title">Jason <i>Wang</i></h1>
+<p>I study neuroscience at UCL. I’m interested in how brains and machines learn to <em>predict what comes next.</em></p>
+</div>
+<div class="figure-anchor" id="portfolio-scene">
+<figure class="instrument" id="instrument" aria-label="Interactive illustration from the dHCP atlas">
+<div class="rotor">
+<div class="sun" aria-hidden="true"><svg class="moon" viewBox="-100 -100 200 200" aria-hidden="true"><defs><radialGradient id="limb" cx="72%" cy="27%" r="77%"><stop stop-color="#fff8d9"/><stop offset=".58" stop-color="#f8e7be"/><stop offset="1" stop-color="#d49a64"/></radialGradient></defs><circle r="100" fill="url(#limb)"/><g fill="#9f764e"><circle cx="64.81" cy="-25.38" r="0.32" opacity="0.31"/><circle cx="6.59" cy="-89.25" r="0.32" opacity="0.27"/><circle cx="-16.25" cy="49.05" r="0.32" opacity="0.34"/><circle cx="-30.54" cy="-25.5" r="0.77" opacity="0.25"/><circle cx="-87.25" cy="-1.28" r="0.93" opacity="0.17"/><circle cx="-71.96" cy="21.6" r="0.32" opacity="0.27"/><circle cx="-25.46" cy="-61.73" r="2.41" opacity="0.32"/><circle cx="1.49" cy="92.49" r="1.01" opacity="0.33"/><circle cx="8.14" cy="-67.47" r="3.03" opacity="0.3"/><circle cx="-89.22" cy="-29.8" r="0.32" opacity="0.35"/><circle cx="-53.69" cy="-21.57" r="0.59" opacity="0.15"/><circle cx="27.19" cy="5.7" r="4.27" opacity="0.17"/><circle cx="57.6" cy="-0.78" r="2.66" opacity="0.18"/><circle cx="-78.62" cy="-14.48" r="1.56" opacity="0.16"/><circle cx="67.9" cy="48.04" r="0.42" opacity="0.22"/><circle cx="-71.03" cy="-18.3" r="0.84" opacity="0.3"/><circle cx="19.74" cy="32.04" r="0.32" opacity="0.34"/><circle cx="1.19" cy="35.04" r="1.86" opacity="0.24"/><circle cx="-89.66" cy="29.68" r="0.35" opacity="0.11"/><circle cx="59.8" cy="-24.93" r="0.4" opacity="0.23"/><circle cx="26.62" cy="18.99" r="1.15" opacity="0.22"/><circle cx="-52.27" cy="46.11" r="1.49" opacity="0.29"/><circle cx="-33.54" cy="-87.23" r="5.23" opacity="0.18"/><circle cx="23.69" cy="18.32" r="0.37" opacity="0.24"/><circle cx="-46.8" cy="-67.04" r="0.32" opacity="0.26"/><circle cx="-46.15" cy="36.03" r="0.32" opacity="0.17"/><circle cx="6.4" cy="17.77" r="0.32" opacity="0.26"/><circle cx="-32.9" cy="9.17" r="0.45" opacity="0.28"/><circle cx="28.16" cy="-38.11" r="0.59" opacity="0.18"/><circle cx="66.42" cy="39.58" r="0.52" opacity="0.27"/><circle cx="62.57" cy="53.66" r="2.75" opacity="0.26"/><circle cx="79.7" cy="-34.19" r="0.32" opacity="0.13"/><circle cx="-85.06" cy="-17.17" r="1.2" opacity="0.11"/><circle cx="-33.61" cy="0.69" r="3.5" opacity="0.3"/><circle cx="-18.26" cy="-23.22" r="0.43" opacity="0.13"/><circle cx="30.79" cy="-24.96" r="1.9" opacity="0.28"/><circle cx="-25.62" cy="-76.41" r="0.46" opacity="0.15"/><circle cx="-69.81" cy="-27.41" r="0.37" opacity="0.32"/><circle cx="-36.73" cy="21.64" r="2.12" opacity="0.21"/><circle cx="-43.46" cy="-35.6" r="3.74" opacity="0.32"/><circle cx="-79" cy="-23.09" r="0.35" opacity="0.3"/><circle cx="-75.78" cy="-24.16" r="4.09" opacity="0.23"/><circle cx="-24.88" cy="-13.45" r="0.32" opacity="0.26"/><circle cx="28.33" cy="-4.29" r="0.32" opacity="0.34"/><circle cx="16.54" cy="59.21" r="1.69" opacity="0.13"/><circle cx="-26.13" cy="66.64" r="0.32" opacity="0.12"/><circle cx="65.08" cy="-41.1" r="1.18" opacity="0.23"/><circle cx="-26.63" cy="-54.99" r="2.01" opacity="0.16"/><circle cx="51.27" cy="-26.21" r="0.32" opacity="0.34"/><circle cx="-48.37" cy="81.79" r="0.33" opacity="0.13"/><circle cx="-65.37" cy="-63.91" r="1.41" opacity="0.15"/><circle cx="58.7" cy="-67.12" r="0.65" opacity="0.31"/><circle cx="-13.49" cy="-50.96" r="1.44" opacity="0.2"/><circle cx="61.55" cy="-63.72" r="5.1" opacity="0.27"/><circle cx="-3.98" cy="-63.74" r="3.09" opacity="0.22"/><circle cx="-85.1" cy="27" r="0.32" opacity="0.2"/><circle cx="17.74" cy="84.5" r="0.32" opacity="0.22"/><circle cx="3.03" cy="-40.88" r="0.32" opacity="0.13"/><circle cx="41" cy="-11.83" r="1.35" opacity="0.3"/><circle cx="-51.57" cy="63.3" r="0.34" opacity="0.19"/><circle cx="-10.27" cy="40.27" r="0.33" opacity="0.11"/><circle cx="37.84" cy="35.71" r="0.32" opacity="0.14"/><circle cx="-23.01" cy="-24.05" r="0.32" opacity="0.14"/><circle cx="-25.72" cy="-46.26" r="4.16" opacity="0.34"/><circle cx="0.52" cy="12.61" r="0.33" opacity="0.24"/><circle cx="-46.59" cy="23.57" r="0.59" opacity="0.12"/><circle cx="-43.18" cy="15.34" r="0.35" opacity="0.2"/><circle cx="-28" cy="21.83" r="0.34" opacity="0.29"/><circle cx="65.67" cy="12.85" r="1.62" opacity="0.2"/><circle cx="46.89" cy="12.84" r="0.46" opacity="0.13"/><circle cx="-6.83" cy="-44.58" r="0.32" opacity="0.15"/><circle cx="-51.73" cy="-15.48" r="1.68" opacity="0.33"/><circle cx="-1.97" cy="55.39" r="2.68" opacity="0.31"/><circle cx="-48.3" cy="20.62" r="0.34" opacity="0.12"/><circle cx="72.25" cy="56.42" r="0.98" opacity="0.15"/><circle cx="14.7" cy="-45.09" r="0.32" opacity="0.31"/><circle cx="75.47" cy="-5.92" r="0.32" opacity="0.2"/><circle cx="40.29" cy="39.53" r="0.33" opacity="0.24"/><circle cx="29.24" cy="82.41" r="0.39" opacity="0.28"/><circle cx="-19.51" cy="-76.79" r="0.34" opacity="0.13"/><circle cx="50.83" cy="74.65" r="1.05" opacity="0.12"/><circle cx="24.99" cy="-6.87" r="0.32" opacity="0.34"/><circle cx="45.39" cy="-56.44" r="3.84" opacity="0.18"/><circle cx="57.54" cy="12.49" r="0.32" opacity="0.3"/><circle cx="-75.01" cy="-33.81" r="0.43" opacity="0.23"/><circle cx="93.59" cy="18.59" r="4.92" opacity="0.12"/><circle cx="21.82" cy="-29.91" r="0.33" opacity="0.13"/><circle cx="16.19" cy="-34.25" r="0.36" opacity="0.11"/><circle cx="45.55" cy="29.92" r="0.32" opacity="0.14"/><circle cx="70.11" cy="3.48" r="0.32" opacity="0.15"/><circle cx="-11.8" cy="-70.75" r="0.42" opacity="0.2"/><circle cx="53.46" cy="-47.32" r="0.35" opacity="0.34"/><circle cx="-33.95" cy="-21.88" r="0.32" opacity="0.27"/><circle cx="-37.14" cy="-32.28" r="0.59" opacity="0.14"/><circle cx="9.91" cy="-37.68" r="0.32" opacity="0.34"/><circle cx="48.09" cy="-76.04" r="0.32" opacity="0.12"/><circle cx="-52.71" cy="45.01" r="0.32" opacity="0.16"/><circle cx="-78.81" cy="22.38" r="0.32" opacity="0.27"/><circle cx="-6.9" cy="19.96" r="4.2" opacity="0.23"/><circle cx="8.38" cy="24.28" r="1.58" opacity="0.16"/><circle cx="62.09" cy="29.29" r="0.57" opacity="0.12"/><circle cx="-57.42" cy="-61.82" r="0.39" opacity="0.33"/><circle cx="44.32" cy="-51.36" r="0.38" opacity="0.25"/><circle cx="-51.59" cy="70.25" r="0.37" opacity="0.31"/><circle cx="-19.27" cy="33.05" r="0.59" opacity="0.29"/><path opacity=".15" d="M-75-31Q-79-53-64-58T-48-69Q-33-78-28-59T-3-47Q19-57 19-42T46-34Q63-13 18-17T-24 1Q-35 28-59-1T-75-31M46-67Q59-79 70-57T52-48Q35-52 46-67"/></g><g stroke="#8a6247" stroke-width=".47" fill="none" opacity=".29" transform="rotate(-21)"><path d="M-19.9 -98q19.9 -12.74 39.8 0"/><path d="M-28 -96q28 -12.48 56 0"/><path d="M-34.12 -94q34.12 -12.22 68.23 0"/><path d="M-39.19 -92q39.19 -11.96 78.38 0"/><path d="M-43.59 -90q43.59 -11.7 87.18 0"/><path d="M-47.5 -88q47.5 -11.44 94.99 0"/><path d="M-51.03 -86q51.03 -11.18 102.06 0"/><path d="M-54.26 -84q54.26 -10.92 108.52 0"/><path d="M-57.24 -82q57.24 -10.66 114.47 0"/><path d="M-60 -80q60 -10.4 120 0"/><path d="M-62.58 -78q62.58 -10.14 125.16 0"/><path d="M-64.99 -76q64.99 -9.88 129.98 0"/><path d="M-67.26 -74q67.26 -9.62 134.52 0"/><path d="M-69.4 -72q69.4 -9.36 138.79 0"/><path d="M-71.41 -70q71.41 -9.1 142.83 0"/><path d="M-73.32 -68q73.32 -8.84 146.64 0"/><path d="M-75.13 -66q75.13 -8.58 150.25 0"/><path d="M-76.84 -64q76.84 -8.32 153.67 0"/><path d="M-78.46 -62q78.46 -8.06 156.92 0"/><path d="M-80 -60q80 -7.8 160 0"/><path d="M-81.46 -58q81.46 -7.54 162.92 0"/><path d="M-82.85 -56q82.85 -7.28 165.7 0"/><path d="M-84.17 -54q84.17 -7.02 168.33 0"/><path d="M-85.42 -52q85.42 -6.76 170.83 0"/><path d="M-86.6 -50q86.6 -6.5 173.21 0"/><path d="M-87.73 -48q87.73 -6.24 175.45 0"/><path d="M-88.79 -46q88.79 -5.98 177.58 0"/><path d="M-89.8 -44q89.8 -5.72 179.6 0"/><path d="M-90.75 -42q90.75 -5.46 181.5 0"/><path d="M-91.65 -40q91.65 -5.2 183.3 0"/><path d="M-92.5 -38q92.5 -4.94 185 0"/><path d="M-93.3 -36q93.3 -4.68 186.59 0"/><path d="M-94.04 -34q94.04 -4.42 188.09 0"/><path d="M-94.74 -32q94.74 -4.16 189.48 0"/><path d="M-95.39 -30q95.39 -3.9 190.79 0"/><path d="M-96 -28q96 -3.64 192 0"/><path d="M-96.56 -26q96.56 -3.38 193.12 0"/><path d="M-97.08 -24q97.08 -3.12 194.15 0"/><path d="M-97.55 -22q97.55 -2.86 195.1 0"/><path d="M-97.98 -20q97.98 -2.6 195.96 0"/><path d="M-98.37 -18q98.37 -2.34 196.73 0"/><path d="M-98.71 -16q98.71 -2.08 197.42 0"/><path d="M-99.02 -14q99.02 -1.82 198.03 0"/><path d="M-99.28 -12q99.28 -1.56 198.55 0"/><path d="M-99.5 -10q99.5 -1.3 199 0"/><path d="M-99.68 -8q99.68 -1.04 199.36 0"/><path d="M-99.82 -6q99.82 -0.78 199.64 0"/><path d="M-99.92 -4q99.92 -0.52 199.84 0"/><path d="M-99.98 -2q99.98 -0.26 199.96 0"/><path d="M-100 0q100 0 200 0"/><path d="M-99.98 2q99.98 0.26 199.96 0"/><path d="M-99.92 4q99.92 0.52 199.84 0"/><path d="M-99.82 6q99.82 0.78 199.64 0"/><path d="M-99.68 8q99.68 1.04 199.36 0"/><path d="M-99.5 10q99.5 1.3 199 0"/><path d="M-99.28 12q99.28 1.56 198.55 0"/><path d="M-99.02 14q99.02 1.82 198.03 0"/><path d="M-98.71 16q98.71 2.08 197.42 0"/><path d="M-98.37 18q98.37 2.34 196.73 0"/><path d="M-97.98 20q97.98 2.6 195.96 0"/><path d="M-97.55 22q97.55 2.86 195.1 0"/><path d="M-97.08 24q97.08 3.12 194.15 0"/><path d="M-96.56 26q96.56 3.38 193.12 0"/><path d="M-96 28q96 3.64 192 0"/><path d="M-95.39 30q95.39 3.9 190.79 0"/><path d="M-94.74 32q94.74 4.16 189.48 0"/><path d="M-94.04 34q94.04 4.42 188.09 0"/><path d="M-93.3 36q93.3 4.68 186.59 0"/><path d="M-92.5 38q92.5 4.94 185 0"/><path d="M-91.65 40q91.65 5.2 183.3 0"/><path d="M-90.75 42q90.75 5.46 181.5 0"/><path d="M-89.8 44q89.8 5.72 179.6 0"/><path d="M-88.79 46q88.79 5.98 177.58 0"/><path d="M-87.73 48q87.73 6.24 175.45 0"/><path d="M-86.6 50q86.6 6.5 173.21 0"/><path d="M-85.42 52q85.42 6.76 170.83 0"/><path d="M-84.17 54q84.17 7.02 168.33 0"/><path d="M-82.85 56q82.85 7.28 165.7 0"/><path d="M-81.46 58q81.46 7.54 162.92 0"/><path d="M-80 60q80 7.8 160 0"/><path d="M-78.46 62q78.46 8.06 156.92 0"/><path d="M-76.84 64q76.84 8.32 153.67 0"/><path d="M-75.13 66q75.13 8.58 150.25 0"/><path d="M-73.32 68q73.32 8.84 146.64 0"/><path d="M-71.41 70q71.41 9.1 142.83 0"/><path d="M-69.4 72q69.4 9.36 138.79 0"/><path d="M-67.26 74q67.26 9.62 134.52 0"/><path d="M-64.99 76q64.99 9.88 129.98 0"/><path d="M-62.58 78q62.58 10.14 125.16 0"/><path d="M-60 80q60 10.4 120 0"/><path d="M-57.24 82q57.24 10.66 114.47 0"/><path d="M-54.26 84q54.26 10.92 108.52 0"/><path d="M-51.03 86q51.03 11.18 102.06 0"/><path d="M-47.5 88q47.5 11.44 94.99 0"/><path d="M-43.59 90q43.59 11.7 87.18 0"/><path d="M-39.19 92q39.19 11.96 78.38 0"/><path d="M-34.12 94q34.12 12.22 68.23 0"/><path d="M-28 96q28 12.48 56 0"/><path d="M-19.9 98q19.9 12.74 39.8 0"/></g></svg></div>
+<svg class="orbit" aria-hidden="true" viewBox="0 0 640 534"><g transform="rotate(-29 325 267)"><ellipse cx="325" cy="267" rx="319" ry="218"/><path class="marked" d="M391.95 483.17L393.82 491.97"/><path class="stops" d="M380.36 484.71L381.05 488.65"/><path class="stops" d="M368.70 485.96L369.24 489.92"/><path class="stops" d="M356.98 486.91L357.38 490.89"/><path class="stops" d="M345.22 487.56L345.47 491.56"/><path class="stops" d="M333.43 487.92L333.66 496.92"/><path class="stops" d="M321.63 487.99L321.59 491.99"/><path class="stops" d="M309.83 487.75L309.64 491.75"/><path class="stops" d="M298.06 487.22L297.72 491.21"/><path class="stops" d="M286.32 486.40L285.84 490.37"/><path class="marked" d="M274.63 485.28L273.22 494.17"/><path class="stops" d="M263.01 483.87L262.24 487.79"/><path class="stops" d="M251.47 482.16L250.56 486.06"/><path class="stops" d="M240.03 480.17L238.98 484.03"/><path class="stops" d="M228.71 477.89L227.51 481.70"/><path class="stops" d="M217.51 475.32L214.51 483.81"/><path class="stops" d="M206.46 472.48L204.99 476.20"/><path class="stops" d="M195.57 469.36L193.97 473.02"/><path class="stops" d="M184.86 465.97L183.11 469.57"/><path class="stops" d="M174.33 462.31L172.45 465.85"/><path class="marked" d="M164.00 458.39L159.50 466.19"/><path class="stops" d="M153.89 454.21L151.76 457.60"/><path class="stops" d="M144.01 449.78L141.76 453.09"/><path class="stops" d="M134.37 445.11L132.00 448.33"/><path class="stops" d="M124.99 440.20L122.51 443.33"/><path class="stops" d="M115.88 435.05L110.03 441.89"/><path class="stops" d="M107.05 429.68L104.34 432.62"/><path class="stops" d="M98.51 424.09L95.69 426.93"/><path class="stops" d="M90.27 418.28L87.36 421.02"/><path class="stops" d="M82.35 412.28L79.34 414.91"/><path class="marked" d="M74.76 406.08L67.76 411.74"/><path class="stops" d="M67.50 399.69L64.30 402.09"/><path class="stops" d="M60.59 393.13L57.31 395.41"/><path class="stops" d="M54.03 386.39L50.67 388.55"/><path class="stops" d="M47.84 379.50L44.40 381.53"/><path class="stops" d="M42.02 372.45L34.11 376.75"/><path class="stops" d="M36.58 365.26L33.00 367.04"/><path class="stops" d="M31.53 357.94L27.88 359.59"/><path class="stops" d="M26.87 350.50L23.17 352.01"/><path class="stops" d="M22.61 342.95L18.86 344.32"/><path class="marked" d="M18.76 335.29L10.20 338.07"/><path class="stops" d="M15.32 327.54L11.47 328.64"/><path class="stops" d="M12.29 319.72L8.41 320.67"/><path class="stops" d="M9.69 311.82L5.77 312.63"/><path class="stops" d="M7.51 303.86L3.57 304.52"/><path class="stops" d="M5.75 295.85L-3.17 297.02"/><path class="stops" d="M4.43 287.80L0.45 288.17"/><path class="stops" d="M3.53 279.72L-0.46 279.95"/><path class="stops" d="M3.07 271.63L-0.93 271.71"/><path class="stops" d="M3.04 263.53L-0.96 263.47"/><path class="marked" d="M3.44 255.43L-5.55 254.96"/><path class="stops" d="M4.27 247.35L0.29 247.00"/><path class="stops" d="M5.54 239.30L1.57 238.80"/><path class="stops" d="M7.23 231.29L3.29 230.64"/><path class="stops" d="M9.35 223.32L5.43 222.53"/><path class="stops" d="M11.90 215.41L3.15 213.31"/><path class="stops" d="M14.86 207.57L11.01 206.49"/><path class="stops" d="M18.24 199.81L14.43 198.59"/><path class="stops" d="M22.04 192.14L18.27 190.78"/><path class="stops" d="M26.24 184.57L22.53 183.08"/><path class="marked" d="M30.84 177.11L22.62 173.45"/><path class="stops" d="M35.84 169.77L32.24 168.01"/><path class="stops" d="M41.22 162.57L37.70 160.68"/></g></svg>
+<div class="turn" id="turn" aria-label="Rotate the atlas"><span id="key-tip" class="sr">Drag horizontally or use the left and right arrows. Open the full view to tilt the surface. Home resets the view.</span>
+<div class="still">
+<img class="ink-only" src="/assets/reading/ink.png" width="1320" height="1102" alt="Engraved view of the folded white-matter surface in a week-36 population atlas.">
+<img class="sky-only" src="/assets/reading/sun.png" width="1320" height="1102" alt="Ivory engraving of the folded white-matter surface in a week-36 population atlas.">
+</div>
+<canvas aria-hidden="true" hidden></canvas>
+</div>
+<svg class="leader" viewBox="0 0 640 534" aria-hidden="true"><path d="M-13 466H64L175 377"/><circle cx="175" cy="377" r="4.2"/></svg>
+<span class="plate" aria-hidden="true"><span class="normal-label"></span><span class="turn-label">0°</span><span class="cut-label">Section</span></span>
+</div>
+<figcaption>
+<div class="atlas-foot">
+<div id="atlas-source" class="metadata"><a href="https://doi.org/10.12751/g-node.qj5hs7" target="_blank" rel="noopener" tabindex="0">dHCP atlas <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></a><span>White matter, week&nbsp;36</span></div>
+<div class="after-turn" hidden><button class="origin" type="button"><svg viewBox="0 0 24 24" class="ico back" aria-hidden="true"><path d="M3 4v6h6M3 10a9.1 9.1 0 1 1 1.4 7.2"/></svg>Reset view</button><span id="pose"></span></div>
+<div class="atlas-modes" hidden>
+<div class="mode-labels" role="group" aria-label="Atlas views">
+<button type="button" id="engraved" aria-pressed="true">Engraving</button>
+<button type="button" id="wire" aria-pressed="false">Wireframe</button>
+<button type="button" id="section" aria-pressed="false" aria-controls="depth">Section</button>
+</div>
+<div class="mode-scale">
+<input id="progression" type="range" min="0" max="100" value="0" aria-label="Reveal atlas layers" aria-describedby="layer-tip">
+<span class="sr" id="layer-tip">Slide from the engraving through the triangles of the same surface to a section. The circle magnifies the mesh at the marked point.</span>
+</div>
+</div>
+<div class="handling" hidden>
+<button id="spin" type="button" aria-label="Turn the atlas by 30 degrees" title="Turn by 30 degrees"><svg viewBox="0 0 24 24" class="ico turn-icon" aria-hidden="true"><path d="M7.5 5.5C3.8 6.5 1.6 8.1 1.6 10.6c0 3.6 5.5 5.7 11.2 5.7 5.5 0 9.6-2.1 9.6-5.3 0-2.7-2.7-4.7-7.5-5.5M8.5 12l4.5 4.3-4.5 4"/></svg><span>Turn</span></button>
+<button id="inspect" type="button" aria-label="Expand atlas" title="Expand atlas"><svg viewBox="0 0 24 24" class="ico expand" aria-hidden="true"><path d="M3.5 9V3.5H9M15 3.5h5.5V9M20.5 15v5.5H15M9 20.5H3.5V15"/></svg></button>
+</div>
+</div>
+<p class="fallback" hidden>Still view · <a href="https://doi.org/10.12751/g-node.qj5hs7" tabindex="0">Source atlas <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></a></p>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="page adjustments"><div id="slice-tools" hidden>
+<div id="depth" hidden>
+<label for="percent">Cut depth</label><input type="range" id="percent" min="3" max="97" value="42" step="1" aria-describedby="plane-note"><output for="percent">42%</output>
+</div>
+<p id="plane-note" hidden>The coloured area is where the plane cuts the model. Depth runs from the near side to the far side of this view.</p>
+</div></div>
 </section>
 
 
-      <section class="about" id="about" aria-labelledby="about-title">
-        <div class="about__side">
-          <h2 id="about-title">About</h2>
-          <ul class="about__facts">
-            <li><span class="about__label">Studying</span>Neuroscience, UCL</li>
-            <li><span class="about__label">Research</span>Undergraduate research assistant, UCL</li>
-            <li><span class="about__label">Based in</span>London</li>
-          </ul>
-          <p class="about__links" id="contact">
-            <a class="about__mail" href="mailto:jason.wang.25@ucl.ac.uk">jason.wang.25@ucl.ac.uk</a>
-            <a href="mailto:jason.wang.25@ucl.ac.uk?subject=CV%20request%20via%20portfolio">Request my CV</a>
-            <a href="https://github.com/byjasonwang" target="_blank" rel="noreferrer">GitHub</a>
-            <a href="https://www.linkedin.com/in/-jasonwang/" target="_blank" rel="noreferrer">LinkedIn</a>
-          </p>
-        </div>
-        <div class="about__body">
-          <p>
-            I study neuroscience at UCL and build tools for exploring brains and
-            data. As an undergraduate research assistant with Professor Lorenzo
-            Fabrizi in UCL’s Medawar Pain and Somatosensory Labs, I work on EEG
-            source modelling: relating models of brain activity to signals measured
-            at the scalp.
-          </p>
-          <p>
-            I’m developing a language-model evaluation proposal through the
-            <a href="./research/naacl-mentorship/">NAACL 2027 Student Research Workshop mentorship programme</a>.
-          </p>
-          <p>
-            The <a href="./work.html#fly-circuit">fly circuit study</a> includes a comparison of input timing.
-          </p>
-          <p class="about__open">
-            I’m interested in paid internships, scientific software work and
-            research opportunities in brain modelling, computational neuroscience
-            and machine learning.
-          </p>
-        </div>
-      </section>
-    </main>
+<div class="page">
+<nav class="front-index" id="projects" aria-label="Selected work">
+<a id="work-g27" class="bridge" href="/work/g27/" tabindex="0">
+<span class="bridge-tag"><span class="lab">Selected work</span><span>EEG decoding</span></span>
+<span class="question">What can one second of EEG tell us?</span>
+<span class="round"><svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></span>
+</a>
+<a class="bridge" href="/work/brainfmbench/" tabindex="0">
+<span class="bridge-tag"><span class="lab">Open source</span><span>BrainFMBench</span></span>
+<span class="question">Two rows. Where’s the second scan?</span>
+<span class="round"><svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></span>
+</a>
+<a class="bridge" href="/work/rsatoolbox/" tabindex="0">
+<span class="bridge-tag"><span class="lab">Open source</span><span>rsatoolbox</span></span>
+<span class="question">Which pattern came up twice?</span>
+<span class="round"><svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></span>
+</a>
+</nav>
+<div class="front-more">
+<a class="bookmark text-link" id="work-fly" href="/work/fly-circuit/" tabindex="0">Fly circuit</a>
+<a class="bookmark text-link" id="fly-neuron-sources" href="/work/fly-circuit/" tabindex="0">Fly circuit sources</a>
+<a class="bookmark text-link" id="work-morphbrain" href="/work/morphbrain/" tabindex="0">MorphBrain</a>
+<a class="bookmark text-link" id="work-morphliner" href="/work/morphliner/" tabindex="0">Morphliner</a><a class="text-link" href="/work/" tabindex="0">All work <svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></a></div>
+<section class="front-story" aria-labelledby="colour-title">
+<div class="front-type">
+<span class="lab">Interactive essay</span>
+<h2 id="colour-title">What colour <i>is day?</i></h2>
+<p>Two models learn the same pair of examples. A red sun means day. A blue star means night.</p>
+<p id="verdict" role="status">They agree. Did they learn the same rule?</p>
+<div class="colour-actions">
+<button id="blue-sun" type="button" aria-controls="predictions" hidden><svg viewBox="0 0 24 24" class="ico exchange" aria-hidden="true"><path d="M2 7h20l-4-4M22 17H2l4 4"/></svg><span>Try a blue sun</span></button>
+<a class="text-link" href="/writing/what-colour-is-day/" tabindex="0">Read the essay <svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></a>
+</div>
+</div>
+<figure class="sun-print" id="predictions" aria-label="Predictions for each symbol">
+<div role="table" aria-label="Day or night for each shape">
+<div class="marks" role="row">
+<span class="sr" role="columnheader">Model</span>
+<div class="day-sun" role="columnheader"><svg viewBox="-128 -128 256 256" aria-hidden="true" focusable="false" fill="currentColor"><g transform="rotate(0)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(15)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(30)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(45)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(60)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(75)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(90)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(105)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(120)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(135)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(150)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(165)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(180)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(195)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(210)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(225)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(240)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(255)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(270)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(285)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(300)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(315)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(330)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><g transform="rotate(345)"><path d="M-5 70Q0 103 0 124Q1.2 95 5 70Z"/><path transform="rotate(7.5)" d="M-2 70L0 104 2 70Z"/></g><circle r="65.6"/><circle r="61.5" fill="none" stroke="var(--paper)" stroke-width="1.2"/><path d="M-55.5 -20H55.5" fill="none" stroke="var(--paper)" stroke-width="0.7"/><path d="M-57.3 -14H57.3" fill="none" stroke="var(--paper)" stroke-width="1.0"/><path d="M-58.5 -8H58.5" fill="none" stroke="var(--paper)" stroke-width="1.3"/><path d="M-59.0 -2H59.0" fill="none" stroke="var(--paper)" stroke-width="1.6"/><path d="M-58.9 4H58.9" fill="none" stroke="var(--paper)" stroke-width="1.9"/><path d="M-58.1 10H58.1" fill="none" stroke="var(--paper)" stroke-width="2.1"/><path d="M-56.8 16H56.8" fill="none" stroke="var(--paper)" stroke-width="2.4"/><path d="M-54.7 22H54.7" fill="none" stroke="var(--paper)" stroke-width="2.7"/><path d="M-51.9 28H51.9" fill="none" stroke="var(--paper)" stroke-width="3.0"/><path d="M-48.2 34H48.2" fill="none" stroke="var(--paper)" stroke-width="3.3"/><path d="M-43.4 40H43.4" fill="none" stroke="var(--paper)" stroke-width="3.6"/><path d="M-36.9 46H36.9" fill="none" stroke="var(--paper)" stroke-width="3.9"/><path d="M-27.9 52H27.9" fill="none" stroke="var(--paper)" stroke-width="4.2"/></svg><span>Red sun</span></div>
+<div class="day-star" role="columnheader"><svg viewBox="-128 -128 256 256" aria-hidden="true" focusable="false" fill="currentColor"><g transform="rotate(0)"><path d="M0 0L-21 46C-9 50 -5 74 0 124C4 78 8 54 21 46Z"/><path d="M0 25V105L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(45)"><path d="M0 0L-21 46C-9 50 -5 74 0 100C4 78 8 54 21 46Z"/><path d="M0 25V85L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(90)"><path d="M0 0L-21 46C-9 50 -5 74 0 124C4 78 8 54 21 46Z"/><path d="M0 25V105L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(135)"><path d="M0 0L-21 46C-9 50 -5 74 0 100C4 78 8 54 21 46Z"/><path d="M0 25V85L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(180)"><path d="M0 0L-21 46C-9 50 -5 74 0 124C4 78 8 54 21 46Z"/><path d="M0 25V105L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(225)"><path d="M0 0L-21 46C-9 50 -5 74 0 100C4 78 8 54 21 46Z"/><path d="M0 25V85L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(270)"><path d="M0 0L-21 46C-9 50 -5 74 0 124C4 78 8 54 21 46Z"/><path d="M0 25V105L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><g transform="rotate(315)"><path d="M0 0L-21 46C-9 50 -5 74 0 100C4 78 8 54 21 46Z"/><path d="M0 25V85L6 42Z" fill="var(--paper)"/><path d="M0 0L-21 46Q-3 53 0 36Q5 52 21 46Z"/><path transform="rotate(22.5)" d="M-1.5 57L0 86 1.5 57Z"/><circle transform="rotate(22.5)" cx="0" cy="96" r="2.5"/></g><circle r="45"/><g transform="rotate(0)"><path d="M0 18V92L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(45)"><path d="M0 18V75L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(90)"><path d="M0 18V92L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(135)"><path d="M0 18V75L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(180)"><path d="M0 18V92L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(225)"><path d="M0 18V75L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(270)"><path d="M0 18V92L4.4 40Z" fill="var(--paper)"/></g><g transform="rotate(315)"><path d="M0 18V75L4.4 40Z" fill="var(--paper)"/></g><circle r="15" fill="var(--paper)"/><circle r="11"/></svg><span>Blue star</span></div>
+</div>
+<div class="forecast" role="row"><b role="rowheader">Model A</b><span role="cell">Day</span><span role="cell">Night</span></div>
+<div class="forecast" role="row"><b role="rowheader">Model B</b><span role="cell">Day</span><span role="cell">Night</span></div>
+</div>
 
-    <footer class="xp-foot">
-      <p>Jason Wang</p>
-      <nav aria-label="Site information">
-        <a href="./work.html">Full work page</a>
-        <a href="./blog/">Research blog</a>
-        <a href="./third-party-notices.html">Sources &amp; licences</a>
-        <a href="#top">Back to top</a>
-      </nav>
-    </footer>
-    <script type="module" src="./assets/portfolio/spatial/portal.js?v=20261116-inspection"></script>
-    <script type="module" src="./assets/portfolio/journey/journey.js?v=20261129-refinement"></script>
-    <script type="module" src="./assets/portfolio/project-index.js?v=20261204-previews"></script>
-  </body>
+</figure>
+</section>
+<div class="front-notes" id="recent"><a href="/blog/anthropic-in-london-ai-and-science/" tabindex="0">Notes from Anthropic in London <svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></a><a id="work-model-morpher" href="/blog/morphing-brain-meshes/" tabindex="0">Morphing two brain meshes <svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></a><a href="/blog/" tabindex="0">All writing <svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></a></div>
+<section id="about" class="home-about"><h2>About <i>me</i></h2>
+<div><p>I study neuroscience at University College London. At the lab I work on EEG source modelling. I also write software for comparing models.</p>
+<div class="links"><a href="/about/" tabindex="0">Research &amp; contact <svg viewBox="0 0 24 24" class="ico right" aria-hidden="true"><path d="M3 12H21M13 4L21 12 13 20"/></svg></a><a href="https://github.com/byjasonwang" tabindex="0">GitHub <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></a></div></div></section>
+</div>
+</article></main>
+<footer class="site-foot" id="contact">
+<div class="page">
+<div class="foot-line"><a class="mail" href="mailto:jason.wang.25@ucl.ac.uk" tabindex="0">jason.wang.25@ucl.ac.uk <svg viewBox="0 0 24 24" class="ico out" aria-hidden="true"><path d="M4 20L20 4M5 4H20V19"/></svg></a>
+<a class="up" href="#page-start" tabindex="0">Top <svg viewBox="0 0 24 24" class="ico up" aria-hidden="true"><path d="M12 21V3M4 11L12 3 20 11"/></svg></a></div>
+<div class="last-line">
+<a href="/" tabindex="0">Jason Wang</a>
+<a href="/sources/" tabindex="0">Sources &amp; credits</a>
+<button id="device" type="button" hidden>Use device setting</button>
+</div>
+</div>
+</footer>
+<dialog id="studio" aria-labelledby="studio-title">
+<div class="frame"><div class="studio-head"><h2 id="studio-title">White matter, <i>week 36</i></h2><button type="button" class="close" aria-label="Close atlas"><svg viewBox="0 0 24 24" class="ico close-icon" aria-hidden="true"><path d="M4.6 4.6 19.4 19.4M19.4 4.6 4.6 19.4"/></svg></button></div>
+<div id="holder"></div>
+<div id="studio-slice"></div>
+<div class="pitch"><label for="elevation">Tilt</label><input id="elevation" type="range" min="-75" max="75" value="0"><output for="elevation">0°</output></div>
+<div class="studio-bottom"><p id="guide">Drag to turn. Slide between views to see how the engraving is built. Home on the atlas restores the opening view.</p><p>Your browser redraws 129,960 triangles as you move. The coloured section shows where a plane cuts this population-average surface.</p></div></div>
+</dialog>
+<script src="/assets/reading/atlas.js"></script>
+<script src="/assets/reading/close.js"></script>
+<script src="/assets/reading/essay.js"></script>
+<script src="/assets/reading/appearance.js"></script>
+<script src="/assets/reading/reading.js"></script>
+</body>
 </html>

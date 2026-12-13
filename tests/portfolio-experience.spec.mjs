@@ -1,5 +1,4 @@
 import { expect, test } from '@playwright/test';
-import { readFileSync } from 'node:fs';
 test('the portfolio excludes the retired Rare Errors study', async ({ request }) => {
   for (const path of ['/', '/work.html', '/sitemap.xml', '/third-party-notices.html']) {
     const response = await request.get(path);
@@ -81,8 +80,9 @@ test('four project choices support keyboard selection, real playback and pause o
 for (const width of [360, 1280]) {
   test(`Morphliner trainer comparison opens from Home at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/#work-morphliner');
-    const link = page.locator('#work-morphliner').getByRole('link', { name: 'Compare the trainer shapes' });
+    await page.goto('/#work-morphliner',{waitUntil:'commit'});
+    await expect(page).toHaveURL('/work/morphliner/');
+    const link = page.getByRole('link', { name: 'Original comparison' });
     if (process.env.PORTFOLIO_REVIEW_CAPTURE) {
       await link.scrollIntoViewIfNeeded();
       await page.screenshot({ path: testInfo.outputPath(`home-${width}.png`) });
@@ -153,10 +153,12 @@ test('theme persists on secondary pages and nested 404 offers valid recovery rou
   await page.getByRole('button', { name: /Switch to dark colour theme/ }).click();
   await page.goto('/licenses/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await page.route('**/missing/deep/path', async route => route.fulfill({ status: 404, contentType: 'text/html', body: readFileSync('404.html', 'utf8') }));
-  await page.goto('/missing/deep/path');
+  const missing = await page.goto('/missing/deep/path');
+  expect(missing.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('data-light','night');
+  await expect(page.locator('meta[name=robots]')).toHaveAttribute('content',/noindex/);
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
-  for (const path of ['/', '/work.html#selected-work', '/demos/fly/', '/demos/morphbrain/']) {
+  for (const path of ['/', '/work/', '/blog/']) {
     await expect(page.locator(`main a[href="${path}"]`)).toBeVisible();
   }
 });

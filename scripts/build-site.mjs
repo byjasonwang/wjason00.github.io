@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { cpSync, existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
-import { buildWriting } from './build-writing.mjs';
+import { buildPortfolio } from './build-portfolio.mjs';
 
 const root = realpathSync(resolve(import.meta.dirname, '..'));
 const destination = resolve(root, '_site');
@@ -15,6 +15,8 @@ function collect(path) {
   const stat = lstatSync(path);
   if (stat.isSymbolicLink()) throw new Error(`Publication source must not be a symlink: ${relative(root, path)}`);
   const name = relative(root, path).split(sep).join('/');
+  // Full-resolution triptych from the retired scroll homepage. The article uses the 30 saved clouds.
+  if (/^assets\/portfolio\/spatial\/(?:surface-(?:viewer|data)\.js|portal\.(?:js|css))$/.test(name)) return;
   // Rare Errors is retired from the portfolio; retain the source and reproduction scripts.
   if (/^assets\/portfolio\/(?:rare-errors(?:$|-)|study\.(?:css|js)$)/.test(name)) return;
   if (stat.isDirectory()) {
@@ -44,7 +46,7 @@ for (const path of files) {
 }
 const sitemapSource = join(root, 'sitemap.xml');
 if (!lstatSync(sitemapSource).isFile()) throw new Error('The source sitemap must be a regular file');
-const generated = buildWriting(readFileSync(sitemapSource, 'utf8'));
+const generated = buildPortfolio(readFileSync(sitemapSource, 'utf8'));
 for (const [name, content] of generated) recordFile(name, Buffer.from(content));
 // Audited fly geometry and local renderer are loaded only when their view is opened.
 // Keep a bounded budget while allowing the losslessly packed public FlyBody asset.

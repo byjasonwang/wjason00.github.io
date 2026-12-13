@@ -1,0 +1,15 @@
+<form class="experiment file-study" id="checker" autocomplete="off">
+<div class="topline"><span>Two synthetic scans</span><button type="reset" id="restore" hidden>{{icon:back}} Reset</button></div>
+<div class="trace-ids" aria-hidden="true"><svg viewBox="0 0 390 98" preserveAspectRatio="none"><g class="connections">{{idlines}}</g></svg><div class="items"><span>SUB01</span><span>SUB02</span></div><div class="rows"><span>01</span><span>02</span></div></div><div id="file-hint">Two rows for one subject</div><div class="expects">Expected IDs <b>SUB01</b><b>SUB02</b></div>
+<table aria-label="Two synthetic feature rows">
+<thead><tr><th scope="col">Row</th><th scope="col">subject_id</th><th scope="col">feature</th></tr></thead>
+<tbody>
+<tr><th scope="row">01</th><td>SUB01</td><td>0.5</td></tr>
+<tr><th scope="row">02</th><td><input aria-label="Second subject ID" aria-describedby="row-errors" type="text" value="SUB01" id="sid" spellcheck="false" maxlength="13" readonly></td><td><input aria-label="Second feature value" aria-describedby="row-errors" type="text" value="0.6" spellcheck="false" id="val" maxlength="15" readonly></td></tr>
+</tbody></table>
+<p class="outcome" id="row-errors" role="status"><b>Reject</b><span>SUB01 appears twice. SUB02 is missing.</span></p>
+<div class="ends" role="group" aria-label="Try a different row" hidden>
+<button type="button" id="fix">Fix the row</button><button type="button" id="invalid">Try an invalid value</button>
+</div>
+<p class="note"><span id="edit-tip" hidden>Edit row 02. </span>This example runs in your browser. The Python validator checks the full feature file.</p>
+</form>

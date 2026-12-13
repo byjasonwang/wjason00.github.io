@@ -1,0 +1,18 @@
+<div class="page way"><a class="previous" href="#work">{{icon:left}} All work</a><span>rsatoolbox · Pattern labels</span></div>
+<div class="page opening study">
+<div class="copy"><span class="lab">Open pull request</span>
+<h1>Which pattern <i>came up twice?</i></h1>
+<p>The same brain activity pattern can turn up twice in a sample. I proposed a fix for rsatoolbox so that copying labels keeps the index we use to track each pattern.</p></div>
+{{rsademo}}
+<div class="copy follow">
+<p>My patch keeps the default index unless the data already supply one. I added tests for both cases.</p>
+<p class="by">The pull request is open. These symbols stand in for patterns so you can follow what happens to each ID.</p>
+<div class="links"><a href="{{url:rsa}}">My patch and tests {{icon:out}}</a><a href="https://github.com/rsagroup/rsatoolbox#readme">Toolbox {{icon:out}}</a><a href="#line-change">The line I changed {{icon:down}}</a></div>
+</div></div>
+<section class="page full-evidence" id="line-change">
+<header><span class="lab">Inside the patch</span><h2>What erased <i>the index?</i></h2></header>
+<div class="prose"><p>The toolbox creates a new result with a numbered index. In one path, <code>calc_rdm</code> and <code>calc_rkm</code> then replaced the whole set of labels with a copy from the input.</p>
+<p>If that copy had no index, a later bootstrap could stop with <code>KeyError: 'index'</code>.</p>
+<figure class="patch"><figcaption>Replacing the labels</figcaption><pre><code>rms.pattern_descriptors = deepcopy(ds.obs_descriptors)</code></pre><figcaption>Updating the existing labels</figcaption><pre><code>rms.pattern_descriptors.update(deepcopy(ds.obs_descriptors))</code></pre></figure>
+<p>Updating keeps the index that was already there. A supplied index still wins because it has the same key.</p></div></section>
+{{next:morphbrain}}

@@ -1,0 +1,23 @@
+{
+  "fm": "https://github.com/epics-lab/BrainFMBench/pull/112",
+  "ci": "https://github.com/epics-lab/BrainFMBench/pull/121",
+  "rsa": "https://github.com/rsagroup/rsatoolbox/pull/518",
+  "calibration": "https://github.com/ZyntZ/gtec-g27-data-stroke/pull/6",
+  "eeg": "/work.html#g27",
+  "plot": "/assets/portfolio/g27/timing-original.png",
+  "atlas": "https://doi.org/10.12751/g-node.qj5hs7",
+  "atlasfile": "/assets/reading/atlas-source.json",
+  "work": "/work.html",
+  "lab": "/about/#ucl",
+  "mentor": "/research/naacl-mentorship/",
+  "london": "/blog/anthropic-in-london-ai-and-science/",
+  "morpher": "/blog/morphing-brain-meshes/",
+  "brain": "/demos/morphbrain/",
+  "fly": "/work.html#fly-circuit",
+  "film": "/work.html#morphliner",
+  "blog": "/blog/",
+  "git": "https://github.com/byjasonwang",
+  "linkedin": "https://www.linkedin.com/in/-jasonwang/",
+  "email": "mailto:jason.wang.25@ucl.ac.uk",
+  "cv": "mailto:jason.wang.25@ucl.ac.uk?subject=CV%20request"
+}

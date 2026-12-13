@@ -1,0 +1,37 @@
+/* The sky stays in the masthead and outer prints. Reading and evidence
+   use a continuous ground even when the scene above them is dark. */
+:root[data-air=sky]:not(:is([data-leaf=home],[data-leaf=london])) .site-head{
+ --ink:#fff9e8;--clay:#ffe1a9;--focus:#ffe5ab;color:var(--ink);
+ background:#173657 linear-gradient(99deg,#09213bd9 0%,#102c4b78 32%,#0a2849ec 65%,#132f51ec)
+}
+:root[data-air=sky]:not(:is([data-leaf=home],[data-leaf=london])) .site-head::before,
+:root[data-air=sky] .roundel::before,:root[data-air=sky] .cabinet::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:linear-gradient(98deg,#0d2745d9 0%,#16375c91 33%,#123355d6 60%,#102c4df2 100%),var(--cloud-image) 50% 72%/cover
+}
+:root[data-air=sky][data-light=night]:not(:is([data-leaf=home],[data-leaf=london])) .site-head::before,
+:root[data-air=sky][data-light=night] .roundel::before,:root[data-air=sky][data-light=night] .cabinet::before{
+ background:linear-gradient(#091c34a8,#10233ead),var(--star-image) 30% 22%/780px auto,linear-gradient(96deg,#09152ef2,#102342cb 40%,#0c1c33eb 67%),var(--cloud-image) 50% 73%/cover
+}
+:root[data-air=sky]:not(:is([data-leaf=home],[data-leaf=london])) .mast{border-bottom-color:transparent}
+:root[data-air=sky] .roundel::before,:root[data-air=sky] .cabinet::before{
+ border-radius:50%;inset:1.5%;background:linear-gradient(165deg,#1d436ec9,#102e4e55 55%,#1739578a),var(--cloud-image) 65% 70%/cover
+}
+:root[data-air=sky] .roundel img{width:101%;left:2%;top:5%;transform:rotate(-9deg)}
+:root[data-air=sky] .roundel>svg{color:#ffdb9c;opacity:.92}
+:root[data-air=sky] .field-sun{width:42%;left:0;bottom:11%;background:#f4aa5c;opacity:1}
+:root[data-air=sky][data-light=night] .field-sun{background:#f0d8a2}
+:root[data-air=sky] .cabinet{--clay:#ffd49e;--paper:#193b58;color:#fffaec}
+:root[data-air=sky] .cabinet::before{background:linear-gradient(#0a234bc4,#193c60b8),var(--cloud-image) 45% 62%/cover;inset:1%}
+:root[data-air=sky] .cabinet:has(.pair) .folio-graphic{transform:scale(.93)}
+@media(max-width:760px){:root[data-air=sky]:not(:is([data-leaf=home],[data-leaf=london])) .site-head::before{background-position:center,74% 54%}}
+@media(forced-colors:active){.site-head::before,.cabinet::before,.roundel::before{display:none}}
+
+/* Only the light moves. Never sweep content or shift a reader's position. */
+@media(prefers-reduced-motion:no-preference){
+ .changing-light[data-air=sky] .sky-back::after{transition:opacity .43s ease-in-out}
+ .changing-light[data-air=sky] .sun{transition:box-shadow .55s,background-color .4s}
+ .changing-light[data-air=sky] .sun .moon{transition:opacity .42s,transform .6s var(--ease)}
+ .changing-light .river :is(path,circle){transition:fill .35s,stroke .35s}
+}
+@media(forced-colors:active){.moon,.sky-back,.river,.field-sun{display:none!important}}

@@ -1,64 +1,56 @@
-import { expect, test } from '@playwright/test';
+import {expect,test} from '@playwright/test';
 
-const ready = page => page.waitForFunction(() => document.documentElement.dataset.journey === 'ready');
-
-for (const viewport of [{ width: 360, height: 800 }, { width: 1280, height: 640 }]) {
-  test(`each scientific stage keeps its limit beside the visual at ${viewport.width}px`, async ({ page }) => {
-    await page.setViewportSize(viewport);
-    await page.goto('/');
-    await ready(page);
-    for (const id of ['work-model-morpher', 'work-g27', 'work-morphbrain']) {
-      const inStage = page.locator(`#${id} .jr-pin .jr-limit`);
-      await expect(inStage).toHaveCount(1);
-      const inSheet = page.locator(`#${id} .jr-sheet .portal-limit`).first();
-      expect(await inStage.textContent()).toBe(await inSheet.textContent());
-      await page.locator(`#${id}`).evaluate(node => window.scrollTo(0, node.offsetTop));
-      await expect(inStage).toBeInViewport();
+test('the skip link works and the first study opens using only the keyboard',async({page})=>{
+  await page.goto('/');await page.keyboard.press('Tab');
+  await expect(page.locator('.skip')).toBeFocused();
+  await page.keyboard.press('Enter');await expect(page.locator('main')).toBeFocused();
+  await page.locator('#work-g27').press('Enter');
+  await expect(page).toHaveURL('/work/g27/');
+  await page.goBack();await expect(page.locator('#projects')).toBeVisible();
+});
+test('the toy models agree on training examples and split on a novel combination',async({page})=>{
+  await page.goto('/writing/what-colour-is-day/');
+  const answer=()=>page.locator('.forecast span').allTextContents();
+  expect(await answer()).toEqual(['Day','Night','Day','Night']);
+  await page.locator('#swap').click();
+  expect(await answer()).toEqual(['Day','Night','Night','Day']);
+  await expect(page.locator('#lesson')).toHaveText('They disagree.');
+  for(const label of [1,-1]){
+    await page.locator('[data-label="'+label+'"]').click();
+    const result=await answer();
+    expect(result[0]).toBe(label===1?'Day':'Night');
+    expect(result.slice(0,2)).toEqual(result.slice(2));
+  }
+  await page.locator('#again').press('Enter');
+  await expect(page.locator('#swap')).toBeFocused();
+  expect(await answer()).toEqual(['Day','Night','Day','Night']);
+});
+for(const width of [360,1280]){
+  test('essay contents lead to the current London account at '+width,async({page})=>{
+    await page.setViewportSize({width,height:800});await page.goto('/blog/anthropic-in-london-ai-and-science/');
+    if(width===360){
+      const toggle=page.locator('.chapter-toggle');
+      await toggle.press('Enter');await expect(toggle).toHaveAttribute('aria-expanded','true');
+      await page.keyboard.press('Escape');await expect(toggle).toBeFocused();
+      await toggle.press('Enter');
     }
-    await expect(page.locator('#work-fly .jr-pin .fly-limit')).toHaveCount(1);
+    await page.locator('aside a[href="#population-health"]').press('Enter');
+    await expect(page).toHaveURL(/#population-health$/);
+    await expect(page.locator('#population-health h2')).toBeInViewport();
+    await expect(page.locator('.long-read a[href^="https://www.resultsense.com/"]')).toHaveCount(1);
+    await expect(page.locator('.long-read a[href^="https://www.cityam.com/"]')).toHaveCount(1);
+  });
+  test('each study presents the scope of the claim alongside the interaction at '+width,async({page})=>{
+    await page.setViewportSize({width,height:800});
+    for(const [path,limit] of [
+      ['g27',/inspected these training trials/],['brainfmbench',/test what the model learned/],
+      ['rsatoolbox',/pull request is open/],['morphbrain',/illustrative model units/],
+      ['fly-circuit',/Whether a fly would eat less/],['morphliner',/same Blender camera/i]
+    ]){
+      await page.goto('/work/'+path+'/');
+      await expect(page.locator('main')).toContainText(limit);
+      expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+      await expect(page.locator('.previous')).toHaveAttribute('href','/work/');
+    }
   });
 }
-
-test('Skip moves to the details and Back returns to the stage', async ({ page }) => {
-  await page.goto('/#work-g27');
-  await ready(page);
-  await page.locator('.jr-eeg .jr-skip').click();
-  await expect(page).toHaveURL(/#sheet-eeg$/);
-  await expect(page.locator('#sheet-eeg')).toBeFocused();
-  await page.goBack();
-  await expect(page).toHaveURL(/#work-g27$/);
-});
-
-test('the chapter bar stays reachable by keyboard from the top of the page', async ({ page }) => {
-  await page.goto('/');
-  await ready(page);
-  await page.locator('.portal-wayfinder a').first().focus();
-  await expect(page.locator('.jr-way')).toHaveCSS('opacity', '1');
-});
-
-test('reduced motion keeps the published page', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.goto('/');
-  await expect(page.locator('#portal-morpher-title')).toBeVisible();
-  await expect(page.locator('html')).not.toHaveClass(/has-journey/);
-  await expect(page.locator('.jr-stage')).toHaveCount(0);
-});
-
-test('a failed motion library leaves the published page', async ({ page }) => {
-  await page.route('**/ScrollTrigger.min.js', route => route.abort());
-  await page.goto('/');
-  await page.waitForFunction(() => document.documentElement.dataset.journey === 'failed');
-  await expect(page.locator('html')).not.toHaveClass(/has-journey/);
-  await expect(page.locator('.jr-stage')).toHaveCount(0);
-  await expect(page.locator('#portal-morpher-title')).toBeVisible();
-});
-
-test.describe('without JavaScript', () => {
-  test.use({ javaScriptEnabled: false });
-
-  test('the published page stands', async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator('#portal-morpher-title')).toBeVisible();
-    await expect(page.locator('.jr-stage')).toHaveCount(0);
-  });
-});

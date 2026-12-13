@@ -1,0 +1,15 @@
+<dialog id="studio" aria-labelledby="studio-title">
+<div class="frame"><div class="studio-head"><h2 id="studio-title">White matter, <i>week 36</i></h2><button type="button" class="close" aria-label="Close atlas">{{icon:close}}</button></div>
+<div id="holder"></div>
+<div id="studio-slice"></div>
+<div class="pitch"><label for="elevation">Tilt</label><input id="elevation" type="range" min="-75" max="75" value="0"><output for="elevation">0°</output></div>
+<div class="studio-bottom"><p id="guide">Drag to turn. Slide between views to see how the engraving is built. Home on the atlas restores the opening view.</p><p>Your browser redraws 129,960 triangles as you move. The coloured section shows where a plane cuts this population-average surface.</p></div></div>
+</dialog>
+<dialog id="original" aria-labelledby="plot-title">
+<div class="plot-head"><h2 id="plot-title">Original timing figure</h2><button class="close" type="button" aria-label="Close figure">{{icon:close}}</button></div>
+<div id="plot-viewport" role="region" aria-label="G27 timing plot">
+<img width="1720" height="980" src="{{asset:timing-original.png}}" alt="The team’s original EEG decoding curve stays near chance until roughly three seconds, then rises. It shows 82 correct decisions out of 120 at 3.5 seconds and 99 at 4.25 seconds.">
+</div>
+<div class="plot-tools"><button type="button" id="zoom-plot" aria-controls="plot-viewport">{{icon:expand}} <span>Enlarge scores</span></button><a href="{{url:plot}}">Original file {{icon:out}}</a></div>
+<p>G27 team presentation, slide 6. Each point is a separate decoder fit on a shifted one-second window. The team had inspected these training trials. The start of feedback is an assumption.</p>
+</dialog>
