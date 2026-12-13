@@ -66,6 +66,7 @@ function contents({panels},fly){
       '</time><div><h2>'+escape(p.title)+'</h2><p>'+escape(p.description)+'</p></div>'+icon('right')+'</a>').join('\n');
   return {
     mark,graduations:ticks,units,solar,stellar,moon:moon(),intro:source('intro.html'),bookmarks,
+    byline:source('byline.html'),
     licences:licences(),predictions:source('predictions.html'),eeg:source('eeg.html'),filedemo:source('filedemo.html'),rsademo:source('rsademo.html'),
     panels,panorama:panorama(),...marks(),...fly,idlines:idlines(),additional,
     dispatch:'<p class="overture">'+escape(london.intro)+'</p>'+london.body,
