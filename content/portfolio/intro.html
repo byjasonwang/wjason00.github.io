@@ -26,9 +26,19 @@
 <div class="atlas-foot">
 <div id="atlas-source" class="metadata"><a href="{{url:atlas}}" target="_blank" rel="noopener">dHCP atlas {{icon:out}}</a><span>White matter, week&nbsp;36</span></div>
 <div class="after-turn" hidden><button class="origin" type="button">{{icon:back}}Reset view</button><span id="pose"></span></div>
+<div class="atlas-modes" hidden>
+<div class="mode-labels" role="group" aria-label="Atlas views">
+<button type="button" id="engraved" aria-pressed="true">Engraving</button>
+<button type="button" id="wire" aria-pressed="false">Wireframe</button>
+<button type="button" id="section" aria-pressed="false" aria-controls="depth">Section</button>
+</div>
+<div class="mode-scale">
+<input id="progression" type="range" min="0" max="100" value="0" aria-label="Reveal atlas layers" aria-describedby="layer-tip">
+<span class="sr" id="layer-tip">Slide from the engraving through the triangles of the same surface to a section. The circle magnifies the mesh at the marked point.</span>
+</div>
+</div>
 <div class="handling" hidden>
 <button id="spin" type="button" aria-label="Turn the atlas by 30 degrees" title="Turn by 30 degrees">{{icon:turn}}<span>Turn</span></button>
-<button id="section" type="button" aria-pressed="false" aria-controls="depth">{{icon:cut}}<span>Section</span></button>
 <button id="inspect" type="button" aria-label="Expand atlas" title="Expand atlas">{{icon:expand}}</button>
 </div>
 </div>

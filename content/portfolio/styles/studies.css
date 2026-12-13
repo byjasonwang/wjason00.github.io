@@ -7,9 +7,6 @@
 .study .copy p{max-width:46ch}.study .copy:first-child p{font-size:clamp(18px,1.6vw,28px);line-height:1.39;letter-spacing:-.024em}
 .study .by{max-width:51ch}.study .follow .links{gap:4px clamp(15px,1.6vw,29px)}
 .leaf .experiment{border-bottom-color:var(--hair)}
-.rail{background:var(--sand)}
-.feedback{background:repeating-linear-gradient(117deg,transparent 0 5px,var(--hatch) 5px 7.5px)}
-.band:before,.band:after{border-color:color-mix(in srgb,var(--paper) 55%,transparent)}
 .outcome.valid b{color:var(--ok)}
 .file-study input{background:var(--field);border-color:var(--stroke)}
 .file-study input[aria-invalid=true]{color:var(--clay);border-color:var(--clay);background:var(--alert-ground)}

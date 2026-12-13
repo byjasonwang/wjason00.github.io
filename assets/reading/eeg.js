@@ -36,16 +36,17 @@ function time(t){
  range.value=t;
  rail.style.setProperty('--shift',((t-350)/250*100)+'%');
  early.setAttribute('aria-pressed',String(first));late.setAttribute('aria-pressed',String(last));
- $('#score').textContent=first?'82':last?'99':'—';
+ $('#score').textContent=known?(first?early:late).closest('.measured').querySelector('strong').textContent:'—';
  $('.denom').hidden=!known;
- $('#score-note').textContent=known?'correct decisions on inspected trials':'No score shown between the two reported times';
+ $('#score-note').textContent=known?'correct':'No score shown';
  $('#times').textContent=seconds(t-100)+' to '+seconds(t)+' s';
- $('#overlap').textContent=first?'The window ends at the assumed start of feedback.':'It includes '+seconds(t-350)+' s of possible feedback.';
+ $('#overlap').textContent=first?'The window ends at the assumed start of feedback.':'It could include up to '+seconds(t-350)+' s of feedback.';
  range.setAttribute('aria-valuetext',seconds(t-100)+' to '+seconds(t)+' seconds. '+(known?$('#score').textContent+' correct decisions out of 120.':'No score shown.')+' '+$('#overlap').textContent);
 }
 early.addEventListener('click',()=>time(350));late.addEventListener('click',()=>time(425));
 range.addEventListener('input',()=>time(+range.value));
-range.hidden=false;time(350);
+early.hidden=late.hidden=$('.time-guide').hidden=$('.result').hidden=false;
+time(350);
 let drag=null;
 const railTime=x=>{const r=rail.getBoundingClientRect();return (x-r.left)/r.width*250+200};
 range.addEventListener('pointerdown',e=>{
@@ -59,5 +60,4 @@ range.addEventListener('pointerdown',e=>{
 });
 range.addEventListener('pointermove',e=>{if(drag&&e.pointerId===drag.id)time(railTime(e.clientX)+drag.offset)});
 for(const k of ['pointerup','pointercancel','lostpointercapture'])range.addEventListener(k,e=>{if(drag?.id===e.pointerId)drag=null});
-for(const group of all('#g27 .ends')) group.hidden=false;
 })();

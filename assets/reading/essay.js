@@ -1,8 +1,7 @@
 (()=>{
 'use strict';
 const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
-const page=$('#daylight'),swap=$('#swap'),again=$('#again');const $$=all;
-let swapped=false,extra=0;
+
 function fit(scaleS,scaleC,additional){
  // Normal equations for ridge regression. Keep the penalty at one and the intercept at zero.
  const samples=[[1,1,1],[-1,-1,-1]];
@@ -17,22 +16,48 @@ function fit(scaleS,scaleC,additional){
  return (s,c)=>shape*s+colour*c;
 }
 const predict=f=>f>0?'Day':'Night';
+
+const train=extra=>[fit(2,1,extra),fit(1,2,extra)];
+function paint(models,sun,star){
+ $('.day-sun span').textContent=sun>0?'Red sun':'Blue sun';
+ $('.day-star span').textContent=star>0?'Red star':'Blue star';
+ all('.forecast').forEach((row,i)=>{
+  const [forSun,forStar]=row.querySelectorAll('[role=cell]');
+  forSun.textContent=predict(models[i](1,sun));
+  forStar.textContent=predict(models[i](-1,star));
+ });
+}
+
+// The homepage changes just the sun. The star stays fixed as a comparison.
+const test=$('#blue-sun');
+if(test){
+ const models=train(0),verdict=$('#verdict'),question=verdict.textContent;
+ const print=$('#predictions');
+ test.addEventListener('click',()=>{
+  const blue=print.classList.toggle('blue');
+  paint(models,blue?-1:1,-1);
+  test.querySelector('span').textContent=blue?'Try a red sun':'Try a blue sun';
+  verdict.textContent=blue?'A still says day. B now says night.':question;
+ });
+ paint(models,1,-1);
+ test.hidden=false;
+ return;
+}
+
+const page=$('#daylight'),swap=$('#swap'),again=$('#again');
+let swapped=false,extra=0;
 function render(){
- const models=[fit(2,1,extra),fit(1,2,extra)],ink=swapped?-1:1;
+ const models=train(extra),ink=swapped?-1:1;
  page.classList.toggle('swapped',swapped);
- $('.day-sun span').textContent=swapped?'Blue sun':'Red sun';
- $('.day-star span').textContent=swapped?'Red star':'Blue star';
+ paint(models,ink,-ink);
  const blue=models.map(m=>m(1,-1));
- $$('.forecast').forEach((row,i)=>{
-  const answers=row.querySelectorAll('span');
-  answers[0].textContent=predict(models[i](1,ink));
-  answers[1].textContent=predict(models[i](-1,-ink));
-  $(i?'#fit-b':'#fit-a').textContent=blue[i].toFixed(3).replace('-','−')+'  →  '+predict(blue[i]);
+ blue.forEach((score,i)=>{
+  $(i?'#fit-b':'#fit-a').textContent=score.toFixed(3).replace('-','−')+'  →  '+predict(score);
  });
  $('#swap span').textContent=swapped?'Original colours':'Swap the colours';
  again.hidden=!extra;
  $('.add-example').hidden=!swapped&&!extra;
- for(const b of $$('[data-label]'))b.setAttribute('aria-pressed',String(Number(b.dataset.label)===extra));
+ for(const b of all('[data-label]'))b.setAttribute('aria-pressed',String(Number(b.dataset.label)===extra));
  let headline='What if the sun were blue?';
  let detail='Keep each shape in place and change the ink. Which answer do you expect to change?';
  if(swapped&&!extra){
@@ -50,7 +75,7 @@ function render(){
 }
 swap.addEventListener('click',()=>{swapped=!swapped;render()});
 again.addEventListener('click',()=>{swapped=false;extra=0;render();swap.focus({preventScroll:true})});
-for(const b of $$('[data-label]'))b.addEventListener('click',()=>{
+for(const b of all('[data-label]'))b.addEventListener('click',()=>{
  extra=Number(b.dataset.label);swapped=true;render();
 });
 $('.test-actions').hidden=$('#scores').hidden=false;render();

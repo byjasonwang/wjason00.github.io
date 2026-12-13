@@ -67,10 +67,10 @@
     requestAnimationFrame(async()=>{
       if(generation!==key)return;
       try{
-        const r=await draw({id:key,width:size,yaw:0,tilt:0,style,cut:number/100,quick:false,revision:key});
+        const r=await draw({id:key,width:size,yaw:0,tilt:0,style,depth:number/100,layers:[2],quick:false});
         if(generation!==key)return;
         canvas.width=r.width;canvas.height=r.height;
-        ctx.putImageData(new ImageData(new Uint8ClampedArray(r.pixels),r.width,r.height),0,0);
+        ctx.putImageData(new ImageData(new Uint8ClampedArray(r.pixels[0]),r.width,r.height),0,0);
         lastStamp=stamp;canvas.dataset.depth=String(number);show();
       }catch{
         if(generation!==key)return;

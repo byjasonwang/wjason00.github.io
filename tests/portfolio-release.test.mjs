@@ -80,6 +80,18 @@ test('the timing plot is byte-exact and every fly number comes from its source r
   assert.match(html('g27'),/Feedback onset wasn’t recorded/);
 });
 
+test('the byline belongs to the four essays and the film, outside the page title',()=>{
+  const byline=/<span class="byline">(.+?)<\/span>/g;
+  const credits=slug=>Array.from(html(slug).matchAll(byline),m=>m[1].replace(/<[^>]+>/g,''));
+  for(const slug of ['daylight','engraving','london','morpher']){
+    assert.deepEqual(credits(slug),['by Jason Wang'],slug);
+    assert.match(html(slug),/<\/h1>\s*<span class="byline">/);
+  }
+  assert.deepEqual(credits('morphliner'),['by Jason Wang']);
+  assert.match(html('morphliner'),/<cite>The Trainer<\/cite>\s*<span class="byline">/);
+  for(const slug of ['home','writing','g27'])assert.deepEqual(credits(slug),[],slug);
+});
+
 test('the blog preserves the original article bodies, current sources and RSS identities',()=>{
   const feed=files.get('blog/feed.xml');
   for(const post of posts){
