@@ -1,5 +1,5 @@
 .atelier{display:grid;grid-template-columns:38% minmax(0,1fr);gap:6.3%;padding-block:clamp(35px,4vw,78px) clamp(54px,6.5vw,128px);align-items:center}
-.atelier .display{font-size:clamp(55px,6.95vw,120px);line-height:.94}
+.atelier .display{font-size:clamp(55px,6.95vw,86px);line-height:.94}
 .atelier .display i{display:block}
 .atelier .text-link{margin-top:1.2em}
 #sections{scroll-margin-top:21px}

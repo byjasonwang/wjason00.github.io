@@ -30,9 +30,18 @@
 </div></div>
 <section class="page spread" id="compare-fields"><header><span class="lab">In the full model</span><h2>Remove one <i>source pair.</i></h2></header>
 <div class="prose">
-<p>I compared conditions with different distributions of SHH and BMP. One change you can reproduce is to remove BMP bilateral region 1 using either outermost handle. Leave all six SHH pairs in place and both strengths at 1×.</p>
+<p>I compared conditions with different distributions of SHH and BMP. To repeat one comparison, open the live model and remove BMP bilateral region 1 using either outermost handle. Leave all six SHH pairs in place and both strengths at 1×.</p>
 <p>After the model settled, 3.2% of the model tissue had changed region. The dorsal share went from 48.8% to 45.6%. The intermediate share rose from 12.5% to 15.7%. The ventral share stayed at 38.7%.</p>
 <p>The two views above stay on the default condition. The full model lets you make the change and run the solver yourself.</p>
 <div class="links"><a href="{{url:brain}}">Open the live model {{icon:out}}</a><a href="/work.html#morphbrain">Model notes {{icon:out}}</a></div>
+</div></section>
+<section class="page spread" id="diffusion-clearance">
+<header><span class="lab">Separate 1D study</span><h2>What can a <i>measurement</i> tell us?</h2></header>
+<div class="prose">
+<p>Diffusion moves a signal from place to place. Clearance removes it. Can we tell how fast each happens by measuring how much signal remains?</p>
+<p>In this one-dimensional simulation, the source switches off and nothing can cross the boundaries. The change in the total amount tells us about clearance. It gives us no information about diffusion, because moving the signal around leaves the total unchanged.</p>
+<p>The choice of sampling locations mattered. With seven noiseless readings, one arrangement left about as many plausible pairs of rates as measuring at one spot over time. Reversing the arrangement was much less informative.</p>
+<p>This synthetic study assumes a known model, source and calibration. It doesn’t validate the model against biological data or calibrate the 2D demo above.</p>
+<div class="links"><a href="/work.html#morphbrain-synthetic-study">Parameter recovery notes {{icon:out}}</a></div>
 </div></section>
 {{next:fly}}

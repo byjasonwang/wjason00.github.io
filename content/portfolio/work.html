@@ -1,42 +1,82 @@
 <div class="page library work-spread">
 <header class="work-summary">
-<div class="work-title">
 <h1 class="display">Work</h1>
-<div class="cabinet" aria-hidden="true">
-<div class="folio-graphic clock">{{dial}}</div>
-<div class="folio-graphic pair">{{twins}}</div>
-<div class="folio-graphic prints">{{rosette}}</div>
-</div>
-</div>
-<p>At UCL, I work with <a href="#ucl">Lorenzo Fabrizi</a> on EEG source modelling. We relate electrical activity in the brain to signals recorded at the scalp.</p>
-<p>I’m also developing a proposal on language model evaluation through the <a href="#mentorship">NAACL 2027 Student Research Workshop mentorship programme</a>.</p>
-<a class="text-link" href="/work.html#selected-work">Full research accounts {{icon:right}}</a>
+<p>At UCL, I work with <a href="#ucl">Lorenzo Fabrizi</a> to model how brain activity produces the EEG signals we record at the scalp.</p>
+<p>Through the <a href="#mentorship">NAACL 2027 Student Research Workshop mentorship programme</a>, I’m developing a proposal on how to evaluate language models.</p>
+<nav class="work-jumps" aria-label="On this page">
+<a href="#studies">Research {{icon:down}}</a>
+<a href="#software">Software {{icon:down}}</a>
+<a href="#questions">More studies {{icon:down}}</a>
+</nav>
 </header>
 <div class="directory">
 <section aria-labelledby="studies">
 <h2 id="studies">Research projects</h2>
-<a href="#g27" class="index-item">
-<h3>EEG decoding</h3>
-<p>I contributed evaluation code and checked the scoring rules for our team’s study of imagined movement.</p>{{icon:right}}</a>
-<a href="#fly" class="index-item">
-<h3>Fly feeding circuit</h3>
-<p>I proposed and directed a simulation study of how disconnecting one neuron affects the firing of another.</p>{{icon:right}}</a>
-<a href="#morphbrain" class="index-item">
-<h3>MorphBrain</h3>
-<p>I modelled how the distribution of two signals, SHH and BMP, affects the regions that form in simulated tissue.</p>{{icon:right}}</a>
+<a href="#g27" class="index-item illustrated" aria-labelledby="index-eeg">
+<div>
+<h3 id="index-eeg">EEG decoding {{icon:right}}</h3>
+<p>I contributed scoring code for our team’s study of imagined movement. If feedback began at 3.5&nbsp;s, it would overlap the later window by 0.75&nbsp;s. We didn’t record its onset.</p>
+</div>
+<figure class="index-timing">
+<div class="timing-surface">
+<div class="bands"><span>Trials correct</span><span class="feedback-key">Possible feedback</span></div>
+<div class="windows">
+<div class="measured">{{earlyfit}}</div>
+<div class="measured">{{latefit}}</div>
+</div>
+</div>
+<figcaption>Team plot, redrawn. Separate fits on the same training trials we’d already inspected.</figcaption>
+</figure>
+</a>
+<a href="#fly" class="index-item illustrated" aria-labelledby="index-fly">
+<div>
+<h3 id="index-fly">Fly feeding circuit {{icon:right}}</h3>
+<p>I proposed and directed a simulation study. When we cut Roundup’s outputs, the motor neuron MN9 fired less in all 15 matched pairs.</p>
+<p>We didn’t measure feeding behaviour.</p>
+</div>
+<figure class="index-pairs">
+<div aria-hidden="true">
+<div class="key"><span>Outputs cut</span><span>Intact</span></div>
+<div class="gain-group"><span>Gain</span><div class="gain-scale"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span></div></div>
+{{flypreview}}
+</div>
+<figcaption>MN9 spikes in one simulated second.</figcaption>
+</figure>
+</a>
+<a href="#morphbrain" class="index-item illustrated" aria-labelledby="index-brain">
+<div>
+<h3 id="index-brain">MorphBrain {{icon:right}}</h3>
+<p>I wrote reaction–diffusion code to model how SHH and BMP spread through tissue. The two signals determine each cell’s region.</p>
+<p>I haven’t calibrated this illustrative model against biological data.</p>
+</div>
+<figure class="index-tissue">
+<div><img loading="lazy" width="480" height="720" src="{{asset:morphbrain-field.svg}}" alt="SHH and BMP contours within two curved bands of simulated tissue.">
+<img loading="lazy" width="480" height="720" src="{{asset:morphbrain-regions.svg}}" alt="The same bands divided into dorsal, intermediate and ventral regions."></div>
+<figcaption>Signals and regions in the same run.</figcaption>
+</figure>
+</a>
 </section>
 <section aria-labelledby="software">
 <h2 id="software">Software</h2>
-<a href="#brainfm" class="index-item benchmark">
-<h3>BrainFMBench</h3>
-<p>I added subject and feature checks to an MRI benchmark and set up automated tests. Both changes are merged.</p>{{icon:right}}</a>
-<a href="#rsa" class="index-item toolbox">
-<h3>rsatoolbox</h3>
-<p>My open pull request preserves pattern IDs so researchers can track repeated samples during bootstrapping.</p>{{icon:right}}</a>
-<a href="#morphliner" class="index-item">
-<h3>Morphliner</h3>
-<p>I built a browser editor for arranging 3D scenes, setting camera keyframes and exporting video.</p>{{icon:right}}</a>
+<a href="#brainfm" class="index-item" aria-labelledby="index-benchmark">
+<div><h3 id="index-benchmark">BrainFMBench {{icon:right}}</h3>
+<p>An MRI feature table can have the right number of rows and still leave out a subject. I added checks for missing subjects and invalid features, then automated the tests. Both changes are merged.</p></div></a>
+<a href="#rsa" class="index-item" aria-labelledby="index-rsa">
+<div><h3 id="index-rsa">rsatoolbox {{icon:right}}</h3>
+<p>A bootstrap sample can contain the same brain activity pattern twice. My open pull request preserves pattern IDs so researchers can track repeated draws.</p></div></a>
+<a href="#morphliner" class="index-item illustrated" aria-labelledby="index-film">
+<div><h3 id="index-film">Morphliner {{icon:right}}</h3>
+<p>I built a browser editor for arranging 3D scenes, setting camera keyframes and exporting video.</p></div>
+<figure><img src="{{asset:morphliner-editor.jpg}}" loading="lazy" width="1280" height="720" alt="The Morphliner editor showing a trainer in the 3D viewport above the camera timeline.">
+<figcaption>Setting up a camera move in Morphliner.</figcaption></figure></a>
 </section>
 </div>
+<nav class="further-work" aria-labelledby="questions">
+<h2 id="questions">More studies</h2>
+<a href="#decoder-selection">Could we pick a better EEG decoder? {{icon:right}}</a>
+<a href="#input-timing">What if the fly’s inputs arrive at different times? {{icon:right}}</a>
+<a href="#diffusion-clearance">Can we tell diffusion from clearance? {{icon:right}}</a>
+<a class="text-link" href="/work.html#selected-work">Full research accounts {{icon:right}}</a>
+</nav>
 </div>
 {{next:writing}}

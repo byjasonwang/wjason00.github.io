@@ -2,11 +2,17 @@
 .way{padding-top:clamp(12px,1.5vw,28px);justify-content:space-between;gap:12px;font-size:clamp(14px,1.27vw,20px);letter-spacing:-.017em;color:var(--dim)}
 .way>span{text-align:end}.way .previous{color:var(--clay);flex-shrink:0}
 .opening.study{padding-block:clamp(35px,4.65vw,91px) clamp(58px,7.8vw,142px);min-height:0;grid-template-columns:44% minmax(0,1fr);column-gap:7%}
-.opening h1{font-size:clamp(49px,5.8vw,107px);line-height:.972;margin:.37em 0 .36em -.036em;letter-spacing:-.054em;text-wrap:pretty}
+.opening h1{font-size:clamp(49px,5.8vw,74px);line-height:.972;margin:.37em 0 .36em -.036em;letter-spacing:-.054em;text-wrap:pretty}
 .opening h1 i{letter-spacing:-.055em;display:block}
-.study .copy p{max-width:46ch}.study .copy:first-child p{font-size:clamp(18px,1.6vw,28px);line-height:1.39;letter-spacing:-.024em}
+.study .copy p{max-width:46ch}.study .copy:first-child p{font-size:clamp(18px,1.6vw,21px);line-height:1.39;letter-spacing:-.024em}
 .study .by{max-width:51ch}.study .follow .links{gap:4px clamp(15px,1.6vw,29px)}
 .leaf .experiment{border-bottom-color:var(--hair)}
+.experiment .ends{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(12px,3cqw,22px)}
+.ends button{flex:1 0 auto;min-height:44px;padding:.5em .75em;border:1px solid var(--stroke);font:520 clamp(14px,3.1cqw,19px)/1.25 var(--text);letter-spacing:-.015em}
+.ends button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:650}
+.ends button:focus-visible{outline-offset:2px}
+@media(hover:hover){.ends button:hover{text-decoration:underline;text-underline-offset:.2em}}
+@media(forced-colors:active){.ends button[aria-pressed=true]{outline:2px solid Highlight;outline-offset:-5px;text-decoration:underline}}
 .outcome.valid b{color:var(--ok)}
 .file-study input{background:var(--field);border-color:var(--stroke)}
 .file-study input[aria-invalid=true]{color:var(--clay);border-color:var(--clay);background:var(--alert-ground)}

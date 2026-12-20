@@ -11,7 +11,7 @@ import {solar,stellar} from './portfolio/daylight.mjs';
 import {moon,idlines} from './portfolio/ornaments.mjs';
 import {panorama} from './portfolio/london.mjs';
 import {marks} from './portfolio/marks.mjs';
-import {probePayload,flyContent} from './portfolio/research.mjs';
+import {probePayload,eegContent,flyContent} from './portfolio/research.mjs';
 import {article} from './portfolio/article.mjs';
 
 const asset=JSON.parse(source('assets.json'));
@@ -68,7 +68,7 @@ function contents({panels},fly){
     mark,units,solar,stellar,moon:moon(),instrument:source('atlas.html'),bookmarks,
     byline:source('byline.html'),
     licences:licences(),predictions:source('predictions.html'),eeg:source('eeg.html'),filedemo:source('filedemo.html'),rsademo:source('rsademo.html'),
-    panels,panorama:panorama(),...marks(),...fly,idlines:idlines(),additional,
+    panels,panorama:panorama(),...marks(),...eegContent(),...fly,idlines:idlines(),additional,
     dispatch:'<p class="overture">'+escape(london.intro)+'</p>'+london.body,
     ...article(meshes,source('crossing.html'))
   };

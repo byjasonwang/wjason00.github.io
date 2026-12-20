@@ -2,7 +2,5 @@
 .bookmark:not(:target){display:none}
 .bookmark:target{margin-inline-end:auto;scroll-margin-top:6rem}
 .bookmark:target::after{content:" →"}
-.clock-unit,.clock-ticks{font-family:var(--serif)}
-.clock-unit{font-style:italic}
 .rss{margin-block:2rem}
 .rss .text-link{font-size:1rem}

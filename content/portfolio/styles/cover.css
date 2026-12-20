@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{--paper:#f8f3e7;--ink:#27211b;--clay:#a63820;--ground:#c2482a;--sand:#efe4ce;--dim:#625749;--hair:#bbad95;--text:DM,"Helvetica Neue",Arial,sans-serif;--serif:News,Georgia,serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--focus:#813914;--page:min(89.5%,1510px);--ease:cubic-bezier(.2,0,0,1);background:var(--paper);color:var(--ink);font:400 16px/1.48 var(--text);font-synthesis:none;-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-block:13px;-webkit-font-smoothing:antialiased}
+:root{--paper:#f8f3e7;--ink:#27211b;--clay:#a63820;--ground:#c2482a;--sand:#efe4ce;--dim:#625749;--hair:#bbad95;--text:DM,"Helvetica Neue",Arial,sans-serif;--serif:News,Georgia,serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--focus:#813914;--page:min(89.5%,1080px);--ease:cubic-bezier(.2,0,0,1);background:var(--paper);color:var(--ink);font:400 16px/1.48 var(--text);font-synthesis:none;-webkit-text-size-adjust:100%;scroll-behavior:auto;scroll-padding-block:13px;-webkit-font-smoothing:antialiased}
 html,body{margin:0;padding:0}h1,h2,h3,p,ul,ol,li,figure,fieldset,legend,blockquote,form,details{margin:0;padding:0;border:0}
 figure,div,section,article,form,fieldset{min-width:0}
 ul,ol{list-style:none}button,input,output{font:inherit;color:inherit}
@@ -16,12 +16,7 @@ a .ico.out{margin-left:.08em}.ico.out{width:.93em;height:.93em}
 .skip,.sr{position:absolute;width:1px;height:1px;white-space:nowrap;clip-path:inset(50%);overflow:hidden}
 .skip:focus{z-index:15;clip-path:none;height:auto;width:auto;left:24px;top:20px;padding:12px;background:var(--ink);color:var(--paper)}
 .page{width:var(--page);margin-inline:auto}
-/* Keep the same margin and navigation height from the profile to the first study. */
-:root:is([data-leaf=home],[data-leaf=work],[data-leaf=g27]) .page{max-width:1080px}
-:is([data-leaf=home],[data-leaf=work],[data-leaf=g27]) .mast{min-height:68px;padding-block:11px}
-:is([data-leaf=home],[data-leaf=work],[data-leaf=g27]) .signature svg{width:32px}
 [data-leaf=home] .mast .email{display:none}
-:is([data-leaf=home],[data-leaf=work],[data-leaf=g27])[data-air=paper] .lighting{color:var(--dim)}
 #top{isolation:isolate;position:relative;color:var(--ink);overflow:clip}
 .hero{
  display:grid;grid-template-columns:minmax(0,1fr) 32%;

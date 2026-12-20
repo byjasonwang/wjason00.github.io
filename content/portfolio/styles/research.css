@@ -1,4 +1,4 @@
-.tissue-study .copy h1{font-size:clamp(45px,5.3vw,94px)}
+.tissue-study .copy h1{font-size:clamp(45px,5.3vw,68px)}
 .tissue .topline,.fly-chart .topline{gap:6px}
 .two-fields{display:grid;grid-template-columns:1fr 1fr;gap:5%;padding-block:16px 12px}
 .two-fields h2{font:530 clamp(15px,3.25cqw,24px)/1.22 var(--text);text-align:center;margin-bottom:.56em;letter-spacing:-.02em}
@@ -18,7 +18,7 @@
 .axes input,.playhead,.mesh-controls input[type=range]{min-width:0;margin:0;flex:1;height:42px;accent-color:var(--clay);cursor:pointer}
 .axes input{width:55px}
 .fly-cover,.pairing{display:grid;grid-template-columns:41% minmax(0,1fr);gap:7%;align-items:center;padding-block:clamp(34px,4.45vw,80px) clamp(60px,7vw,124px)}
-.fly-cover .opening h1{font-size:clamp(51px,6.1vw,107px)}
+.fly-cover .opening h1{font-size:clamp(51px,6.1vw,78px)}
 .fly-cover p+p{margin-top:1.08em;font-size:var(--copy);letter-spacing:-.02em}
 .fly-cover .text-link{margin-top:1.5em}.fly-cover figure{position:relative;isolation:isolate}
 .neutral-fly{position:relative;isolation:isolate}
@@ -27,7 +27,7 @@
 [data-light=night] .neutral-fly:before{background:var(--sand)}
 .fly-cover figcaption{color:var(--dim);font-size:clamp(14px,1.22vw,21px);letter-spacing:-.017em;max-width:53ch;margin:1.15em auto 0;text-wrap:pretty}
 .pairing{border-top:1px solid var(--hair);align-items:start}
-.pairing h2.section-type{font-size:clamp(42px,4.4vw,79px);margin:.38em 0 .46em}
+.pairing h2.section-type{font-size:clamp(42px,4.4vw,56px);margin:.38em 0 .46em}
 .key{justify-content:flex-end;gap:23px;color:var(--ink);margin-top:1.4em}
 .key span{display:inline-flex;align-items:center;gap:9px}
 .key span:before,.link-pair:before,.link-pair:after{content:"";box-sizing:border-box;width:.73em;height:.73em;border:2px solid var(--clay);border-radius:50%;background:var(--paper)}
@@ -66,6 +66,7 @@
  .fly-cover figcaption{font-size:14px;margin-top:14px}
  .pairing{padding-top:34px}.pairing h2.section-type{font-size:clamp(36px,9vw,55px)}
  .pairing .experiment{margin-top:29px}
+ .pairing .fly-chart{border-bottom:0;padding-bottom:0}
  .tissue-map{max-height:none}
  .spikes{padding-bottom:6px}
  .full-pairs th,.full-pairs td{font-size:14px}
