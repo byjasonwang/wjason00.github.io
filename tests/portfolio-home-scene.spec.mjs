@@ -26,7 +26,13 @@ test('the opening has an immediate print, no animation or eager worker and nativ
   await page.goto('/');
   await expect(page.getByRole('heading',{level:1})).toHaveText('Jason Wang');
   await expect(page.locator('.still .ink-only')).toHaveJSProperty('naturalWidth',1320);
-  expect((await page.locator('#turn').boundingBox()).width).toBeGreaterThan(400);
+  const illustration=await page.locator('#turn').boundingBox();
+  const profile=await page.locator('.intro').boundingBox();
+  expect(illustration.width).toBeGreaterThan(280);
+  expect(illustration.width).toBeLessThan(profile.width);
+  await expect(page.locator('#inspect')).toHaveAccessibleName('Explore atlas');
+  await expect(page.locator('.atlas-modes')).toBeHidden();
+  await expect(page.locator('#spin')).toBeHidden();
   await expect(page.locator('#turn canvas')).toBeHidden();
   expect(workers).toEqual([]);
   await expect(page.locator('main .front-more a[href="/work/"]')).toBeVisible();
@@ -50,6 +56,7 @@ test('drag and keyboard manipulate the same surface and Home cancels late draws'
 test('reduced motion keeps the direct controls and uses discrete steps',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
+  await page.locator('#inspect').press('Enter');
   await page.locator('#spin').click();
   await expect(page.locator('#turn')).toHaveAttribute('aria-valuenow','30');
   await ready(page);
@@ -79,26 +86,48 @@ for(const view of ['paper-day','sky-night']){
     await page.setViewportSize({width:360,height:800});await page.goto('/?view='+view);
     await expect(page.locator(view==='paper-day'?'.ink-only':'.sky-only').first()).toBeVisible();
     const section=page.locator('#section'),expand=page.locator('#inspect');
-    const s=await section.boundingBox(),e=await expand.boundingBox();
-    expect(e.x-s.x-s.width).toBeGreaterThanOrEqual(6);
-    await section.click();await ready(page);
-    await page.locator('#percent').press('ArrowRight');
-    await expect(page.locator('#depth output')).toHaveText('43%');
+    await expect(section).toBeHidden();
     await expand.click();await expect(page.locator('#studio')).toBeVisible();
     await expect(page.locator('#turn')).toBeFocused();
+    await expect(page.locator('#studio .sun')).toBeHidden();
+    await expect(page.locator('#studio .layer-help')).toBeVisible();
+    await section.click();await ready(page);
+    await expect(page.locator('#studio .layer-help')).toBeHidden();
+    await page.locator('#percent').press('ArrowRight');
+    await expect(page.locator('#depth output')).toHaveText('43%');
     await page.locator('#elevation').press('ArrowUp');
     await expect(page.locator('.pitch output')).toHaveText('1°');
+    await expect(page.locator('#studio #atlas-source a')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(expand).toBeFocused();await expect(page.locator('#depth')).toBeVisible();
+    await expect(page.locator('#top #atlas-source')).toContainText('White matter, week 36');
+    const reset=await page.locator('.origin').boundingBox(),e=await expand.boundingBox();
+    expect(e.x-reset.x-reset.width).toBeGreaterThanOrEqual(6);
   });
 }
 test('a failed worker returns to the unchanged atlas and offers the source',async({page})=>{
   await page.route('**/press-worker.js',route=>route.abort());
-  await page.goto('/');await page.locator('#spin').click();
+  await page.goto('/');
+  // Focusing the surface inside the dialog starts the worker, before a turn.
+  await page.locator('#inspect').press('Enter');
   await expect(page.locator('.handling')).toBeHidden();
   await expect(page.locator('.still')).toBeVisible();
   await expect(page.locator('.fallback a')).toHaveAttribute('href',/doi\.org/);
-  await expect(page.locator('#projects a')).toHaveCount(3);
+  await expect(page.locator('#studio')).toBeHidden();
+  await expect(page.locator('#atlas-source a')).toBeFocused();
+  await expect(page.locator('#projects .bridge')).toHaveCount(3);
+  await expect(page.locator('#projects .evidence')).toHaveCount(3);
+});
+test('a browser without modal dialogs keeps the layer and turn tools in the page',async({page})=>{
+  await page.addInitScript(()=>{HTMLDialogElement.prototype.showModal=undefined});
+  await page.setViewportSize({width:360,height:800});
+  await page.goto('/');
+  await expect(page.locator('#inspect')).toBeHidden();
+  await expect(page.locator('#spin')).toBeVisible();
+  await page.locator('#wire').press('Enter');
+  await ready(page);
+  await expect(page.locator('#atlas-source a')).toBeVisible();
+  await expect(page.locator('#wire')).toHaveAttribute('aria-pressed','true');
 });
 test('loading a saved legacy project address lands on the relevant full page',async({page})=>{
   for(const [id,path] of Object.entries({'work-fly':'work/fly-circuit','work-g27':'work/g27',

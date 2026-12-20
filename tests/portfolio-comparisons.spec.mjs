@@ -17,6 +17,7 @@ async function samples(page){
 test('the atlas reveals the same rotated surface from engraving to mesh to section',async({page})=>{
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
+  await page.locator('#inspect').click();
   const slider=page.locator('#progression');
   const reveal=async value=>{
     await slider.evaluate((el,n)=>{el.value=n;el.dispatchEvent(new Event('input'))},value);
@@ -46,6 +47,7 @@ test('the atlas reveals the same rotated surface from engraving to mesh to secti
 test('reversing an animated sweep and resetting cannot restore a stale frame',async({page})=>{
   await page.emulateMedia({reducedMotion:'no-preference'});
   await page.goto('/');
+  await page.locator('#inspect').click();
   await page.locator('#wire').click();await atlasReady(page);
   await page.locator('#section').click();
   await expect.poll(()=>page.locator('#progression').evaluate(el=>el.valueAsNumber)).toBeGreaterThan(50);
@@ -115,6 +117,8 @@ test('the static pages retain the two comparisons and atlas source',async({brows
     await expect(page.locator('.paper-fallback')).toContainText('Model B does the reverse');
     await page.goto('/work/g27/');
     await expect(page.locator('.measured strong')).toHaveText(['82','99']);
+    await expect(page.locator('.bands')).toContainText('Correct on training trials');
+    await expect(page.locator('#window-help')).toContainText('same 120 training trials we’d already inspected');
     await expect(page.locator('.time-guide')).toBeHidden();
     await expect(page.locator('#window-help')).toBeVisible();
   }finally{await page.close()}

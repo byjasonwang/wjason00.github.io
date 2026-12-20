@@ -1,32 +1,42 @@
-<div class="page library">
-<div class="work-spread">
-<header>
-<h1 class="display">Selected <i>work</i></h1>
+<div class="page library work-spread">
+<header class="work-summary">
+<div class="work-title">
+<h1 class="display">Work</h1>
 <div class="cabinet" aria-hidden="true">
 <div class="folio-graphic clock">{{dial}}</div>
 <div class="folio-graphic pair">{{twins}}</div>
 <div class="folio-graphic prints">{{rosette}}</div>
-</div></header>
+</div>
+</div>
+<p>At UCL, I work with <a href="#ucl">Lorenzo Fabrizi</a> on EEG source modelling. We relate electrical activity in the brain to signals recorded at the scalp.</p>
+<p>I’m also developing a proposal on language model evaluation through the <a href="#mentorship">NAACL 2027 Student Research Workshop mentorship programme</a>.</p>
+<a class="text-link" href="/work.html#selected-work">Full research accounts {{icon:right}}</a>
+</header>
 <div class="directory">
+<section aria-labelledby="studies">
+<h2 id="studies">Research projects</h2>
 <a href="#g27" class="index-item">
-<div><span class="lab">G27 · Team study</span><h2>EEG decoding</h2>
-<p>I helped score a decoder of imagined movement. Shifting the decision time changed what the model could see.</p></div>{{icon:right}}</a>
-<a href="#brainfm" class="index-item">
-<div><span class="lab">Open source · Merged</span><h2>BrainFMBench</h2>
-<p>I wrote checks for missing and repeated subjects in an MRI benchmark and set up its validator tests on GitHub.</p></div>{{icon:right}}</a>
-<a href="#rsa" class="index-item">
-<div><span class="lab">Open pull request</span><h2>rsatoolbox</h2>
-<p>I proposed a fix so that when a pattern gets sampled twice, you can still tell which one it was.</p></div>{{icon:right}}</a>
-</div>
-</div>
-<section class="earlier">
-<h2 class="section-type">Earlier <i>work</i></h2>
-<div class="past">
-<a href="#morphbrain"><span>MorphBrain</span><span>Two signals and a model of developing tissue</span>{{icon:right}}</a>
-<a href="#fly"><span>Fly circuit</span><span>Fifteen pairs of simulations with one connection change</span>{{icon:right}}</a>
-<a href="#morphliner"><span>Morphliner</span><span>A browser editor for 3D animation</span>{{icon:right}}</a>
-</div>
-<p class="rss"><a class="text-link" href="/work.html#selected-work">Full research accounts {{icon:right}}</a></p>
+<h3>EEG decoding</h3>
+<p>I contributed evaluation code and checked the scoring rules for our team’s study of imagined movement.</p>{{icon:right}}</a>
+<a href="#fly" class="index-item">
+<h3>Fly feeding circuit</h3>
+<p>I proposed and directed a simulation study of how disconnecting one neuron affects the firing of another.</p>{{icon:right}}</a>
+<a href="#morphbrain" class="index-item">
+<h3>MorphBrain</h3>
+<p>I modelled how the distribution of two signals, SHH and BMP, affects the regions that form in simulated tissue.</p>{{icon:right}}</a>
 </section>
+<section aria-labelledby="software">
+<h2 id="software">Software</h2>
+<a href="#brainfm" class="index-item benchmark">
+<h3>BrainFMBench</h3>
+<p>I added subject and feature checks to an MRI benchmark and set up automated tests. Both changes are merged.</p>{{icon:right}}</a>
+<a href="#rsa" class="index-item toolbox">
+<h3>rsatoolbox</h3>
+<p>My open pull request preserves pattern IDs so researchers can track repeated samples during bootstrapping.</p>{{icon:right}}</a>
+<a href="#morphliner" class="index-item">
+<h3>Morphliner</h3>
+<p>I built a browser editor for arranging 3D scenes, setting camera keyframes and exporting video.</p>{{icon:right}}</a>
+</section>
+</div>
 </div>
 {{next:writing}}

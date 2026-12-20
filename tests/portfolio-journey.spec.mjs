@@ -43,7 +43,7 @@ for(const width of [360,1280]){
   test('each study presents the scope of the claim alongside the interaction at '+width,async({page})=>{
     await page.setViewportSize({width,height:800});
     for(const [path,limit] of [
-      ['g27',/inspected these training trials/],['brainfmbench',/test what the model learned/],
+      ['g27',/120 training trials we’d already inspected/],['brainfmbench',/test what the model learned/],
       ['rsatoolbox',/pull request is open/],['morphbrain',/illustrative model units/],
       ['fly-circuit',/Whether a fly would eat less/],['morphliner',/same Blender camera/i]
     ]){

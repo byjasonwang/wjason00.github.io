@@ -6,7 +6,7 @@ import {posts} from '../content/writing.mjs';
 import {pages} from './portfolio/routes.mjs';
 import {locations,metadata,escape,favicon,bookmarks,origin} from './portfolio/documents.mjs';
 import {read,source,atlas,styles} from './portfolio/artwork.mjs';
-import {mark,ticks,units,radialPattern,icon} from './portfolio/symbols.mjs';
+import {mark,units,radialPattern,icon} from './portfolio/symbols.mjs';
 import {solar,stellar} from './portfolio/daylight.mjs';
 import {moon,idlines} from './portfolio/ornaments.mjs';
 import {panorama} from './portfolio/london.mjs';
@@ -65,7 +65,7 @@ function contents({panels},fly){
     .map(p=>'<a class="volume" href="/blog/'+p.slug+'/"><time datetime="'+p.date+'">'+p.date+
       '</time><div><h2>'+escape(p.title)+'</h2><p>'+escape(p.description)+'</p></div>'+icon('right')+'</a>').join('\n');
   return {
-    mark,graduations:ticks,units,solar,stellar,moon:moon(),intro:source('intro.html'),bookmarks,
+    mark,units,solar,stellar,moon:moon(),instrument:source('atlas.html'),bookmarks,
     byline:source('byline.html'),
     licences:licences(),predictions:source('predictions.html'),eeg:source('eeg.html'),filedemo:source('filedemo.html'),rsademo:source('rsademo.html'),
     panels,panorama:panorama(),...marks(),...fly,idlines:idlines(),additional,

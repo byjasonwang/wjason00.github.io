@@ -3,9 +3,11 @@ import {expect,test} from '@playwright/test';
 for(const width of [320,360,768,1280]){
   test('the six studies are ordinary keyboard links at '+width,async({page})=>{
     await page.setViewportSize({width,height:800});await page.goto('/work/');
-    const items=page.locator('.directory a,.past a');
+    const items=page.locator('.directory a');
+    await expect(page.locator('.work-summary [href="/about/#ucl"]')).toBeVisible();
+    await expect(page.locator('.work-summary [href="/research/naacl-mentorship/"]')).toBeVisible();
     await expect(items).toHaveCount(6);
-    for(const [i,path] of ['g27','brainfmbench','rsatoolbox','morphbrain','fly-circuit','morphliner'].entries()){
+    for(const [i,path] of ['g27','fly-circuit','morphbrain','brainfmbench','rsatoolbox','morphliner'].entries()){
       const a=items.nth(i);await expect(a).toHaveAttribute('href','/work/'+path+'/');
       await a.focus();await expect(a).toBeFocused();
       const box=await a.boundingBox();

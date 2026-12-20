@@ -39,7 +39,9 @@ test.describe('published writing', () => {
       await page.goto('/#about');
       await page.locator('#about').evaluate(section => section.scrollIntoView({ behavior: 'instant' }));
       await page.screenshot({ path: testInfo.outputPath('home-' + width + '.png') });
-      await page.locator('#about a[href="/about/"]').press('Enter');
+      await page.getByRole('link', { name: 'Lorenzo Fabrizi’s lab' }).press('Enter');
+      await expect(page).toHaveURL('/about/#ucl');
+      await expect(page.locator('#ucl')).toBeInViewport();
       await page.locator('main a[href="/research/naacl-mentorship/"]').press('Enter');
       await expect(page).toHaveURL('/' + mentorship[0]);
       await page.getByRole('link', { name: 'Writing', exact: true }).press('Enter');
