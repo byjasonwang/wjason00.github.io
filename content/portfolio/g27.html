@@ -1,14 +1,14 @@
-<div class="page way"><a class="previous" href="#work">{{icon:left}} All work</a><span>G27 · EEG decoding</span></div>
+<div class="page way"><a class="previous" href="#work">{{icon:left}} All work</a><span>EEG decoding</span></div>
 <div class="page opening study">
 <div class="copy">
-<span class="lab">Team study</span>
-<h1>Would you wait <i>another 750&nbsp;ms?</i></h1>
-<p>I helped a team score a decoder that used one second of EEG to tell which movement a person imagined. Moving that second later gave us 17 more correct decisions on the same 120 training trials.</p>
+<span class="lab">Team G27 · g.tec BR41N.IO</span>
+<h1>Timing an <i>EEG decoder</i></h1>
+<p>I contributed scoring code for a decoder that used one second of EEG to identify an imagined movement. Shifting that window 750&nbsp;ms later gave us 17 more correct decisions on the same 120 training trials.</p>
 </div>
 {{eeg}}
 <div class="copy follow">
 <p>By then, the person might have seen feedback. The decoder could be picking up their response to it.</p>
-<p class="by">We’d already inspected these training trials. The difference can’t tell us how well the decoder would do on new trials.</p>
+<p class="by">We’d already inspected these training trials. We don’t know whether the later window would help on new trials.</p>
 <div class="links"><a href="{{url:calibration}}">My evaluation code {{icon:out}}</a><a href="#g27-notes">How we scored it {{icon:down}}</a></div>
 </div>
 </div>
@@ -22,7 +22,7 @@
 <a href="{{url:plot}}" id="plot-wide" aria-label="Open the original G27 timing figure"><img src="{{asset:timing-original.png}}" width="1720" height="980" alt="Original timing curve, with 82 of 120 decisions correct at 3.5 seconds and 99 at 4.25 seconds. Each point uses a separate fit."></a>
 <figcaption>G27 team presentation, slide 6. The timing curve uses separate fits on previously inspected training trials from three participants across six sessions. <a href="{{url:plot}}">Original image {{icon:out}}</a></figcaption>
 </figure></section>
-<section class="page full-evidence">
+<section class="page full-evidence" id="decoder-selection">
 <header><span class="lab">A separate test</span><h2>Could we pick a better <i>decoder?</i></h2></header>
 <div class="prose"><p>We also tried using the first 60 calibration trials of each session to choose between two methods, common spatial patterns (CSP) and a Riemannian decoder.</p>
 <p>The selector got <strong>75 of 120</strong> later decisions right. Sticking with CSP gave <strong>82 of 120</strong> at the same time. The selector didn’t help on these trials.</p>

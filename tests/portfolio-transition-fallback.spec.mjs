@@ -30,7 +30,8 @@ test('a missing render API retains a print and all three primary work links',asy
   await page.addInitScript(()=>Object.defineProperty(window,'Worker',{value:undefined}));
   await page.goto('/');await expect(page.locator('.handling')).toBeHidden();
   await expect(page.locator('.still img:visible')).toHaveCount(1);
-  await expect(page.locator('#projects a')).toHaveCount(3);
+  await expect(page.locator('#projects .bridge')).toHaveCount(3);
+  await expect(page.locator('#projects .evidence')).toHaveCount(3);
   await page.locator('#work-g27').click();await expect(page.locator('#plot')).toBeVisible();
 });
 test('the static home still exposes each previous bookmark when scripts are off',async({browser,baseURL})=>{

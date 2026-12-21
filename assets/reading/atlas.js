@@ -45,11 +45,13 @@ function releaseWorker(){
  clearTimeout(guard);
 }
 function fail(){
+ const hadFocus=fig.contains(document.activeElement);
  releaseWorker();broken=true;active=waiting=null;
  stopMove();releaseDrag();tools.hidden=modes.hidden=true;plates=null;turn.removeAttribute('tabindex');
  for(const a of ['role','aria-valuemin','aria-valuemax','aria-valuetext','aria-valuenow','aria-describedby'])turn.removeAttribute(a);
  yaw=tilt=mode=0;revision++;setLabels();usePrint();
  if(view.open)view.close();
+ else if(hadFocus)$('#atlas-source a').focus({preventScroll:true});
  const note=fig.querySelector('.fallback');note.hidden=false;
  if(still.querySelector(air()?'.sky-only':'.ink-only').hidden)showSource();
 }
@@ -303,7 +305,10 @@ inspect.addEventListener('click',()=>{
 });
 view.addEventListener('close',()=>{
  releaseDrag();intro.append(fig);$('.adjustments').append($('#slice-tools'));inspect.hidden=broken;
- if(!broken&&!fig.closest('[hidden]'))inspect.focus({preventScroll:true});
+ if(!fig.closest('[hidden]')){
+  const returnTo=broken?$('#atlas-source a'):inspect;
+  returnTo.focus({preventScroll:true});
+ }
  if(hasMoved())settle();
 });
 window.addEventListener('resize',()=>{if(hasMoved()&&!down)settle()});

@@ -2,7 +2,7 @@
 .dispatch .skyline{position:absolute;overflow:hidden;inset:auto 0 0;z-index:-1;pointer-events:none}
 .river{width:100%;height:auto;aspect-ratio:1440/504}
 .dispatch header{margin-top:clamp(25px,2.95vw,78px)}
-.dispatch header h1{max-width:52%;font-size:clamp(40px,5.58vw,142px);letter-spacing:-.058em;margin:.27em 0 0 -.025em;line-height:.958;text-wrap:balance}
+.dispatch header h1{max-width:52%;font-size:clamp(40px,5.58vw,76px);letter-spacing:-.058em;margin:.27em 0 0 -.025em;line-height:.958;text-wrap:balance}
 .dispatch header h1 i{white-space:nowrap}
 [data-light=night] .dispatch{--water:#302620;--distance:#784c38;--dome:#a8704c;--pier:#d1956b;--orb:#faac77;--lamps:#fff1b4}
 [data-air=sky] .dispatch{background:#173657;--ink:#fff9ea;color:var(--ink);--clay:#ffe1a9;--dim:#fff6e1;--focus:#ffe1a9;--water:#93aeb9;--distance:#829aae;--dome:#304863;--pier:#162d44;--orb:#ffb36d;--lamps:#fff3c4}
@@ -48,7 +48,7 @@
 
 /* The mesh is a new sample at every step. No animation between the samples. */
 .morph-cover{display:grid;grid-template-columns:43% minmax(0,1fr);align-items:center;gap:9%;padding-block:clamp(34px,3.45vw,62px) clamp(42px,6.2vw,125px);border-bottom:1px solid var(--ink)}
-.morph-cover h1{font-size:clamp(50px,6.4vw,110px);margin:.35em 0 .29em -.026em}
+.morph-cover h1{font-size:clamp(50px,6.4vw,80px);margin:.35em 0 .29em -.026em}
 .morph-cover h1 i{display:block}
 .morph-cover .text-link{margin-top:1em}
 #cloud-plate{scroll-margin-block:28px}

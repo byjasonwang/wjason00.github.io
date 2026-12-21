@@ -13,7 +13,6 @@ const paths={
 };
 const icon=n=>{assert.ok(paths[n],n);return '<svg viewBox="0 0 24 24" class="ico '+(["turn","close"].includes(n)?n+"-icon":n)+'" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'};
 const mark='<svg aria-hidden="true" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="1.25"><g transform="translate(25 25)">'+Array.from({length:9},(_,i)=>'<ellipse rx="8.2" ry="22.4" transform="rotate('+20*i+')"/>').join('')+'<circle r="3.2" fill="currentColor"/></g></svg>';
-const ticks=Array.from({length:63},(_,i)=>{const a=(i*2.1+78)*Math.PI/180,delta=(i%5?5:10);const pt=r=>[(325+(319+r)*Math.cos(a)).toFixed(2),(267+(218+r)*Math.sin(a)).toFixed(2)].join(' ');return '<path class="'+(i%10?'stops':'marked')+'" d="M'+pt(3)+'L'+pt(delta+2)+'"/>'}).join('');
 const units=Array.from({length:51},(_,i)=>'<path d="M'+(i*10)+' 0v'+(i%10===0?100:i%5===0?22:11)+'M'+(i*10)+' 100v-'+(i%5===0?22:11)+'"/>').join('');
 function radialPattern(key){
  const kind=['a','b','c'].indexOf(key);assert(kind>=0);
@@ -26,7 +25,7 @@ function radialPattern(key){
  const shape=['<circle r="6"/>','<path d="M-8 6 0-8 8 6Z"/>','<rect x="-6" y="-6" width="12" height="12"/>'][kind];
  return '<svg viewBox="0 0 84 84" aria-hidden="true"><g transform="translate(42 42)" stroke-width="1.2" fill="none">'+lines+'<g fill="currentColor">'+shape+'</g></g></svg>';
 }
-export {mark,ticks,units,radialPattern,icon,paths};
+export {mark,units,radialPattern,icon,paths};
 
 Object.assign(paths,{
   moon:'M20.6 15.3A9.6 9.6 0 0 1 8.7 3.4a9.5 9.5 0 1 0 11.9 11.9ZM17 2v6m-3-3h6',

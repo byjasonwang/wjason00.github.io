@@ -13,6 +13,10 @@
 <header><span class="lab">Inside the patch</span><h2>What erased <i>the index?</i></h2></header>
 <div class="prose"><p>The toolbox creates a new result with a numbered index. In one path, <code>calc_rdm</code> and <code>calc_rkm</code> then replaced the whole set of labels with a copy from the input.</p>
 <p>If that copy had no index, a later bootstrap could stop with <code>KeyError: 'index'</code>.</p>
-<figure class="patch"><figcaption>Replacing the labels</figcaption><pre><code>rms.pattern_descriptors = deepcopy(ds.obs_descriptors)</code></pre><figcaption>Updating the existing labels</figcaption><pre><code>rms.pattern_descriptors.update(deepcopy(ds.obs_descriptors))</code></pre></figure>
+<figure class="patch"><figcaption>Replacing the labels</figcaption><pre><code>rms.pattern_descriptors = deepcopy(
+    ds.obs_descriptors
+)</code></pre><figcaption>Updating the existing labels</figcaption><pre><code>rms.pattern_descriptors.update(
+    deepcopy(ds.obs_descriptors)
+)</code></pre></figure>
 <p>Updating keeps the index that was already there. A supplied index still wins because it has the same key.</p></div></section>
 {{next:morphbrain}}

@@ -1,14 +1,6 @@
-.bridge{display:grid;align-items:center;grid-template-columns:22% 1fr auto;gap:16px;padding:clamp(24px,2.15vw,37px) 0;border-block:1px solid var(--ink)}
-.bridge-tag{display:grid;gap:4px;font-size:clamp(15px,1.25vw,20px);font-weight:500;letter-spacing:-.024em}
-.bridge .question{font:430 clamp(31px,3.13vw,56px)/1.06 var(--serif);letter-spacing:-.047em;padding-top:.14em}
 .round{display:grid;place-items:center;border:1px solid currentColor;color:var(--clay);border-radius:50%;width:clamp(44px,3.9vw,72px);aspect-ratio:1}
 .round svg{width:60%;height:60%;stroke-width:1.2}
 #work{min-height:560px}
-@media(max-width:760px){
- .bridge{grid-template-columns:1fr 44px;padding:18px 0;gap:10px 12px}
- .bridge-tag{display:flex;grid-column:1/-1;align-items:baseline;gap:17px;font-size:14px}.bridge-tag .lab{font-size:11px}
- .bridge .question{font-size:clamp(27px,7.8vw,42px);line-height:1.02;letter-spacing:-.04em;padding:.05em 0 0}
-}
 
 /* The project area reads as a continuous spread even without enhancement. */
 .projects{align-items:stretch;display:flex;justify-content:flex-start;gap:clamp(25px,5.2vw,95px);margin-top:clamp(58px,6.8vw,118px);border-bottom:1px solid var(--hair)}

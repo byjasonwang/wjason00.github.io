@@ -1,7 +1,7 @@
 // URL, section, browser title and search description. Keep unannounced work off this list.
 export const pages=[
  ['home','','Neuroscience and NeuroAI','Jason Wang, neuroscience at UCL. EEG decoding, model evaluation and tools for comparing representations.'],
- ['work','work','Work','EEG decoding, open-source contributions and earlier projects in modelling and animation.'],
+ ['work','work','Work','EEG source modelling at UCL, a language model evaluation proposal, neural circuit simulations and scientific software.'],
  ['g27','work','One second of EEG','Compare two decision times in the G27 team study and inspect the original timing figure.'],
  ['brainfm','work','BrainFMBench','Catch missing subjects and invalid values in a synthetic MRI feature file.'],
  ['rsa','work','A missing index in rsatoolbox','Resample three patterns and see what goes missing when a function replaces their labels.'],

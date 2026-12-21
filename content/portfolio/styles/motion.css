@@ -9,13 +9,22 @@ dialog h2{font:445 clamp(27px,2.52vw,48px)/1.08 var(--serif);letter-spacing:-.04
 #studio .frame{width:min(90%,1370px);margin-inline:auto;min-height:100%;display:flex;flex-direction:column;padding-block:22px}
 .studio-head{padding-bottom:15px;border-bottom:1px solid var(--hair)}
 #holder{margin-block:auto;container-type:inline-size}
-#studio .instrument{max-width:min(82%,max(475px,calc((100dvh - 318px)*1.33)));margin:17px auto 10px}
-#studio-slice{width:min(540px,82%);margin-inline:auto;min-height:49px}#studio #plane-note{display:none}
+#studio .instrument{max-width:min(86%,max(410px,calc((100dvh - 360px)*1.32)));margin:14px auto 8px}
+#studio-slice{width:min(540px,82%);margin-inline:auto;min-height:49px}
+#studio .sun,#studio #plane-note,#studio-slice:has(#slice-tools:not([hidden])) .layer-help{display:none}
+.layer-help{display:grid;align-items:center;min-height:49px;font-size:14px;color:var(--dim);text-align:center;text-wrap:balance}
 #studio #slice-tools{--fig:var(--clay)}
 @media(max-width:760px){#studio-slice{width:min(100%,540px)}}
 #studio #turn{touch-action:none}
-#studio .atlas-foot{margin-top:1.2cqw;padding:0}
-#studio .after-turn{margin-bottom:0}
+#studio figcaption{container-type:inline-size}
+#studio .atlas-foot{margin-top:9px}
+@container(min-width:560px){
+ #studio .atlas-foot{grid-template-columns:9rem 1fr 5rem auto;column-gap:10px}
+ #studio .atlas-modes{grid-area:1/2;margin:0}
+ #studio .after-turn{grid-area:1/3}
+ #studio .handling{grid-area:1/4}
+ #studio #pose{display:none}
+}
 #studio .pitch{width:min(540px,82%);margin:0 auto 16px;border-top:1px solid var(--hair);font-size:15px}
 .pitch input{flex:1;min-width:0;accent-color:var(--clay);height:44px;margin:0;cursor:ew-resize}
 .pitch output{min-width:36px;text-align:right;font-variant-numeric:tabular-nums}
@@ -44,17 +53,16 @@ dialog h2{font:445 clamp(27px,2.52vw,48px)/1.08 var(--serif);letter-spacing:-.04
 @media(prefers-reduced-motion:no-preference){
  button{transition:scale 150ms ease-out,color 130ms var(--ease)}
  button:active:not(:disabled){scale:.96}
- .bridge .round .ico,.posts .ico,.old .ico{transition:transform .24s var(--ease)}
+ .posts .ico,.old .ico{transition:transform .24s var(--ease)}
  .signature svg{transition:transform .8s var(--ease)}
  .handling button:after,.projects a:after{transition:transform .26s var(--ease)}
 }
 @media(hover:hover){
  .signature:hover svg{transform:rotate(40deg)}
  .mast nav a:hover,.metadata a:hover,.handling button:hover,.links a:hover,.change:hover,.origin:hover,.posts a:hover h3,.old a:hover,footer a:hover{ text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
- .bridge:hover .round .ico{transform:translateY(3px)}
- .bridge:hover .question,.posts a:hover h3,.links a:hover,.old a:hover{color:var(--clay)}
+ .posts a:hover h3,.links a:hover,.old a:hover{color:var(--clay)}
  .posts a:hover .ico,.old a:hover .ico{transform:translate(2px,-2px)}
  .close:hover{background:var(--ink);color:var(--paper)}[data-air=sky] #studio .close:hover{color:#102e48}
 }
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-@media(forced-colors:active){.sky-back,.sun,#top:before,.orbit{display:none}#sheet *,dialog *{text-shadow:none!important}a{text-decoration:underline}button{border:1px solid ButtonText}button[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}#turn{background:white;forced-color-adjust:none}}
+@media(forced-colors:active){.sky-back,.sun,#top:before{display:none}#sheet *,dialog *{text-shadow:none!important}a{text-decoration:underline}button{border:1px solid ButtonText}button[aria-pressed=true],[aria-selected=true]{outline:2px solid Highlight;outline-offset:-3px}#turn{background:white;forced-color-adjust:none}}
